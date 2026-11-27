@@ -1,36 +1,70 @@
 {
   "color": {
-    "kiln": "#151412",
-    "porcelain": "#F2F2EE",
-    "glaze": "#FBFBF8",
-    "brass": "#A27C43",
-    "brassDeep": "#7A5C2E",
-    "brassLight": "#C9A46A",
-    "walnut": "#4A3328",
-    "oak": "#B48A5E",
-    "oxblood": "#74302A",
-    "bottle": "#22403A",
-    "slate": "#3D5163",
-    "graphite": "#6B675F",
-    "graphiteOnDark": "#A39E94"
+    "glaze": {
+      "kiln": "#141312",
+      "porcelain": "#F4F3EF"
+    },
+    "metal": {
+      "brass": "#B08A4A",
+      "brassLight": "#CDA766",
+      "brassDeep": "#7E5F2C",
+      "nickel": "#A7A9AB"
+    },
+    "ground": {
+      "plaster": "#D9D6D0",
+      "plasterMid": "#8C8A86",
+      "graphite": "#5F5B55",
+      "ash": "#A8A39A"
+    },
+    "wood": {
+      "walnut": "#5A3A26",
+      "beech": "#D8B48A"
+    },
+    "braid": {
+      "oxblood": "#6E2620",
+      "bottle": "#1F3B33",
+      "slate": "#34485A",
+      "flax": "#CBB994"
+    }
+  },
+  "rangeBraids": {
+    "porcelain": [
+      "#141312",
+      "#F4F3EF"
+    ],
+    "joinery": [
+      "#5A3A26",
+      "#D8B48A"
+    ],
+    "surface": [
+      "#34485A",
+      "#CBB994"
+    ],
+    "lighting": [
+      "#6E2620",
+      "#CBB994"
+    ],
+    "atelier": [
+      "#1F3B33",
+      "#B08A4A"
+    ]
   },
   "font": {
-    "display": "'Libre Caslon Display', Georgia, serif",
-    "serif": "'Libre Caslon Text', Georgia, serif",
-    "sans": "'Instrument Sans', system-ui, sans-serif",
+    "display": "'Bodoni Moda', 'Didot', Georgia, serif",
+    "sans": "'Jost', 'Futura', system-ui, sans-serif",
     "mono": "'IBM Plex Mono', ui-monospace, monospace"
   },
   "typeScale": {
-    "d1": "96/88",
-    "d2": "64/64",
-    "d3": "40/44",
-    "lead": "22/33",
-    "body": "16/26",
-    "label": "12/16 mono caps +100"
+    "hero": "120/108",
+    "h1": "72/72",
+    "h2": "40/44",
+    "lead": "24/34 Jost 300",
+    "body": "17/26 Jost 400",
+    "label": "11 Plex Mono caps +140"
   },
-  "radius": {
-    "plate": "14% of short side",
-    "ui": "4px",
-    "pill": "999px"
+  "motion": {
+    "quarterTurn": "320ms cubic-bezier(.2,.8,.2,1)",
+    "warmUp": "600ms ease",
+    "snapOvershoot": "4%"
   }
 }

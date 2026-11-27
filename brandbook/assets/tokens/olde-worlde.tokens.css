@@ -1,19 +1,22 @@
 :root{
-  --ow-kiln:#151412;
-  --ow-porcelain:#F2F2EE;
-  --ow-glaze:#FBFBF8;
-  --ow-brass:#A27C43;
-  --ow-brassdeep:#7A5C2E;
-  --ow-brasslight:#C9A46A;
-  --ow-walnut:#4A3328;
-  --ow-oak:#B48A5E;
-  --ow-oxblood:#74302A;
-  --ow-bottle:#22403A;
-  --ow-slate:#3D5163;
-  --ow-graphite:#6B675F;
-  --ow-graphiteondark:#A39E94;
-  --ow-font-display:'Libre Caslon Display', Georgia, serif;
-  --ow-font-serif:'Libre Caslon Text', Georgia, serif;
-  --ow-font-sans:'Instrument Sans', system-ui, sans-serif;
+  --ow-kiln:#141312;
+  --ow-porcelain:#F4F3EF;
+  --ow-brass:#B08A4A;
+  --ow-brasslight:#CDA766;
+  --ow-brassdeep:#7E5F2C;
+  --ow-nickel:#A7A9AB;
+  --ow-plaster:#D9D6D0;
+  --ow-plastermid:#8C8A86;
+  --ow-graphite:#5F5B55;
+  --ow-ash:#A8A39A;
+  --ow-walnut:#5A3A26;
+  --ow-beech:#D8B48A;
+  --ow-oxblood:#6E2620;
+  --ow-bottle:#1F3B33;
+  --ow-slate:#34485A;
+  --ow-flax:#CBB994;
+  --ow-font-display:'Bodoni Moda', 'Didot', Georgia, serif;
+  --ow-font-sans:'Jost', 'Futura', system-ui, sans-serif;
   --ow-font-mono:'IBM Plex Mono', ui-monospace, monospace;
+  --ow-ease-turn:cubic-bezier(.2,.8,.2,1);
 }
