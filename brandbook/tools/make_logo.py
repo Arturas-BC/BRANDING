@@ -55,7 +55,10 @@ def dial_o(cx, cy, d, stem, angle):
 
 TRACK = 0.24 * UPM
 
-def wordmark(text="OLDE WORLDE", offs=(0, 90)):
+REG_SCALE = 0.34
+REG_GAP = 0.10 * 1000
+
+def wordmark(text="OLDE WORLDE", offs=(0, 90), reg=True):
     """Returns (svg_inner, width, height) in font units, baseline at y=CAP+overshoot."""
     parts, x = [], 0.0
     base = oymax  # top of O sits at y=0
@@ -72,6 +75,16 @@ def wordmark(text="OLDE WORLDE", offs=(0, 90)):
             parts.append(f'<path d="{glyph_path(ch, x, base)}"/>')
             x += adv(ch)
         if i < len(text) - 1: x += TRACK
+    if reg:
+        # Registered trade mark: OLDE WORLDE is registered in the UK and EU (owner URBN SPLY CO LTD).
+        # Jost's (R) is cap height; set it at REG_SCALE of cap height, top-aligned with the caps.
+        sc = REG_SCALE
+        x += REG_GAP
+        top = base - CAP                                  # SVG y of cap top
+        rb = BoundsPen(gs); gs[gname('®')].draw(rb)
+        gx0, gy0, gx1, gy1 = rb.bounds
+        parts.append(f'<path class="reg" d="{glyph_path("®", x - gx0 * sc, top + gy1 * sc, sc)}"/>')
+        x += (gx1 - gx0) * sc
     width = x
     height = oymax - oymin
     return "".join(parts), width, height
@@ -102,11 +115,11 @@ def symbol(cx=50, cy=50, d=100, plate='currentColor', detail='var(--ow-cut, #F4F
             f'<circle cx="{cx + r*0.62:.2f}" cy="{cy}" r="{d*0.045:.2f}" fill="{detail}"/>'
             f'<g fill="{detail}" transform="translate({cx} {cy}) rotate(90) scale({k:.4f}) translate(-50 -50)"><path d="{KNOB}"/><circle cx="50" cy="50" r="9"/></g>')
 
-def seal(text="OLDE WORLDE · PORCELAIN · BRASS · WOOD · MADE TO BE TOUCHED · ", R=1000):
+def seal(text="OLDE WORLDE® · PORCELAIN · BRASS · WOOD · MADE TO BE TOUCHED · ", R=1000):
     """Backstamp: outlined text around a ring, Dial in the centre. viewBox 0 0 2R 2R."""
     size = R * 0.118
     r_text = R * 0.80
-    total = sum((adv('space') if c == ' ' else (adv('periodcentered') if c == '·' else adv(c))) for c in text) * size / UPM
+    total = sum((adv('space') if c == ' ' else (adv('periodcentered') if c == '·' else adv(c) * (0.42 if c == '®' else 1))) for c in text) * size / UPM
     circ = 2 * math.pi * r_text
     track = (circ - total) / len(text)
     parts = [f'<circle cx="{R}" cy="{R}" r="{R*0.985}" fill="none" stroke="currentColor" stroke-width="{R*0.022}"/>',
@@ -114,7 +127,7 @@ def seal(text="OLDE WORLDE · PORCELAIN · BRASS · WOOD · MADE TO BE TOUCHED �
     s = 0.0
     for c in text:
         name = 'space' if c == ' ' else ('periodcentered' if c == '·' else gname(c))
-        a = f['hmtx'][name][0] * size / UPM
+        a = f['hmtx'][name][0] * size / UPM * (0.42 if c == '®' else 1)
         mid = s + a / 2
         theta = mid / r_text - math.pi / 2          # start at 12 o'clock, clockwise
         if c != ' ':
@@ -124,6 +137,8 @@ def seal(text="OLDE WORLDE · PORCELAIN · BRASS · WOOD · MADE TO BE TOUCHED �
             sc = size / UPM
             # local glyph origin: (-a/2, +CAP/2) relative to centre, rotated
             lx, ly = -a / 2, CAP * sc / 2
+            if c == '®':                                   # small, raised to the cap line
+                sc *= 0.42; lx = -a * 0.42 / 2; ly = -CAP * size / UPM / 2 + CAP * sc
             ox = px + lx * math.cos(rot) - ly * math.sin(rot)
             oy = py + lx * math.sin(rot) + ly * math.cos(rot)
             pen = SVGPathPen(gs)
@@ -172,7 +187,8 @@ for name, (fg, cut) in COLOURS.items():
 # Symbols for the brandbook HTML (currentColor based)
 lib['wordmark'] = {'viewBox': f'0 0 {W:.0f} {H:.0f}', 'inner': inner}
 lib['seal'] = {'viewBox': '0 0 2000 2000', 'inner': seal()}
-lib['metrics'] = {'W': W, 'H': H, 'O_D': O_D, 'STEM': STEM, 'track_em': 0.24}
+o_cx = [m for m in __import__('re').findall(r'<circle cx="([\d.]+)"', inner)]
+lib['metrics'] = {'W': W, 'H': H, 'O_D': O_D, 'STEM': STEM, 'track_em': 0.24, 'dial_cx': [float(v) for v in o_cx]}
 # Wordmark with both O's OFF (for the "before" frame of the animation story)
 lib['wordmark_off'] = {'viewBox': f'0 0 {W:.0f} {H:.0f}', 'inner': wordmark(offs=(0, 0))[0]}
 json.dump(lib, open(f'{OUT}/_symbols.json', 'w'))

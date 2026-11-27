@@ -130,7 +130,7 @@ th{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.14em;t
 td.r,th.r{text-align:right}
 
 #colour-use td,#colour-use th{padding-top:.38rem;padding-bottom:.38rem}
-#contents .toc a{padding:.14rem 0}
+#contents .toc a{padding:.1rem 0}#contents .toc .tt{font-size:clamp(16px,1.1vw,19px)}#contents .toc .ch{padding:.4rem 0 .1rem}
 /* Misc components */
 .chiprow{display:flex;flex-wrap:wrap;gap:.5rem}
 .chiprow span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:.25rem .7rem;opacity:.85}
@@ -287,34 +287,35 @@ td.r,th.r{text-align:right}
       <a href="#family"><span class="nn">3.4</span><span class="tt">Dial and seal</span><span class="pp">17</span></a>
       <a href="#inuse"><span class="nn">3.5</span><span class="tt">Logo in use</span><span class="pp">18</span></a>
       <a href="#rules"><span class="nn">3.6</span><span class="tt">Logo rules</span><span class="pp">19</span></a>
-      <a href="#colour"><span class="nn">3.7</span><span class="tt">Colour</span><span class="pp">20</span></a>
-      <a href="#colour-use"><span class="nn">3.8</span><span class="tt">Colour in use</span><span class="pp">21</span></a>
-      <a href="#type"><span class="nn">3.9</span><span class="tt">Typography</span><span class="pp">22</span></a>
-      <a href="#hierarchy"><span class="nn">3.10</span><span class="tt">Hierarchy</span><span class="pp">23</span></a>
-      <a href="#devices"><span class="nn">3.11</span><span class="tt">Graphic devices</span><span class="pp">24</span></a>
-      <a href="#photo"><span class="nn">3.12</span><span class="tt">Photography</span><span class="pp">25</span></a>
-      <a href="#gallery"><span class="nn">3.13</span><span class="tt">Photography in practice</span><span class="pp">26</span></a>
-      <a href="#packshots"><span class="nn">3.14</span><span class="tt">Packshot standard</span><span class="pp">27</span></a>
-      <a href="#sonic"><span class="nn">3.15</span><span class="tt">Sound and motion</span><span class="pp">28</span></a>
+      <a href="#trademark"><span class="nn">3.7</span><span class="tt">Trade mark</span><span class="pp">20</span></a>
+      <a href="#colour"><span class="nn">3.8</span><span class="tt">Colour</span><span class="pp">21</span></a>
+      <a href="#colour-use"><span class="nn">3.9</span><span class="tt">Colour in use</span><span class="pp">22</span></a>
+      <a href="#type"><span class="nn">3.10</span><span class="tt">Typography</span><span class="pp">23</span></a>
+      <a href="#hierarchy"><span class="nn">3.11</span><span class="tt">Hierarchy</span><span class="pp">24</span></a>
+      <a href="#devices"><span class="nn">3.12</span><span class="tt">Graphic devices</span><span class="pp">25</span></a>
+      <a href="#photo"><span class="nn">3.13</span><span class="tt">Photography</span><span class="pp">26</span></a>
+      <a href="#gallery"><span class="nn">3.14</span><span class="tt">Photography in practice</span><span class="pp">27</span></a>
+      <a href="#packshots"><span class="nn">3.15</span><span class="tt">Packshot standard</span><span class="pp">28</span></a>
+      <a href="#sonic"><span class="nn">3.16</span><span class="tt">Sound and motion</span><span class="pp">29</span></a>
       <span class="ch">IV · Voice</span>
-      <a href="#voice"><span class="nn">4.1</span><span class="tt">How we speak</span><span class="pp">29</span></a>
-      <a href="#tone"><span class="nn">4.2</span><span class="tt">Tone by channel</span><span class="pp">30</span></a>
-      <a href="#rewrites"><span class="nn">4.3</span><span class="tt">Before and after</span><span class="pp">31</span></a>
-      <a href="#naming"><span class="nn">4.4</span><span class="tt">Naming and lexicon</span><span class="pp">32</span></a>
+      <a href="#voice"><span class="nn">4.1</span><span class="tt">How we speak</span><span class="pp">30</span></a>
+      <a href="#tone"><span class="nn">4.2</span><span class="tt">Tone by channel</span><span class="pp">31</span></a>
+      <a href="#rewrites"><span class="nn">4.3</span><span class="tt">Before and after</span><span class="pp">32</span></a>
+      <a href="#naming"><span class="nn">4.4</span><span class="tt">Naming and lexicon</span><span class="pp">33</span></a>
       <span class="ch">V · Applications</span>
-      <a href="#campaign"><span class="nn">5.1</span><span class="tt">Launch campaign</span><span class="pp">33</span></a>
-      <a href="#campaign-lines"><span class="nn">5.2</span><span class="tt">Campaign lines</span><span class="pp">34</span></a>
-      <a href="#web"><span class="nn">5.3</span><span class="tt">Website</span><span class="pp">35</span></a>
-      <a href="#pdp"><span class="nn">5.4</span><span class="tt">Product page</span><span class="pp">36</span></a>
-      <a href="#packaging"><span class="nn">5.5</span><span class="tt">Packaging</span><span class="pp">37</span></a>
-      <a href="#unboxing"><span class="nn">5.6</span><span class="tt">Unboxing</span><span class="pp">38</span></a>
-      <a href="#social"><span class="nn">5.7</span><span class="tt">Social</span><span class="pp">39</span></a>
-      <a href="#stationery"><span class="nn">5.8</span><span class="tt">Stationery and email</span><span class="pp">40</span></a>
-      <a href="#space"><span class="nn">5.9</span><span class="tt">Trade fair stand</span><span class="pp">41</span></a>
+      <a href="#campaign"><span class="nn">5.1</span><span class="tt">Launch campaign</span><span class="pp">34</span></a>
+      <a href="#campaign-lines"><span class="nn">5.2</span><span class="tt">Campaign lines</span><span class="pp">35</span></a>
+      <a href="#web"><span class="nn">5.3</span><span class="tt">Website</span><span class="pp">36</span></a>
+      <a href="#pdp"><span class="nn">5.4</span><span class="tt">Product page</span><span class="pp">37</span></a>
+      <a href="#packaging"><span class="nn">5.5</span><span class="tt">Packaging</span><span class="pp">38</span></a>
+      <a href="#unboxing"><span class="nn">5.6</span><span class="tt">Unboxing</span><span class="pp">39</span></a>
+      <a href="#social"><span class="nn">5.7</span><span class="tt">Social</span><span class="pp">40</span></a>
+      <a href="#stationery"><span class="nn">5.8</span><span class="tt">Stationery and email</span><span class="pp">41</span></a>
+      <a href="#space"><span class="nn">5.9</span><span class="tt">Trade fair stand</span><span class="pp">42</span></a>
       <span class="ch">VI · Activation</span>
-      <a href="#journey"><span class="nn">6.1</span><span class="tt">Customer journey</span><span class="pp">42</span></a>
-      <a href="#roadmap"><span class="nn">6.2</span><span class="tt">Rollout</span><span class="pp">43</span></a>
-      <a href="#governance"><span class="nn">6.3</span><span class="tt">Measures and governance</span><span class="pp">44</span></a>
+      <a href="#journey"><span class="nn">6.1</span><span class="tt">Customer journey</span><span class="pp">43</span></a>
+      <a href="#roadmap"><span class="nn">6.2</span><span class="tt">Rollout</span><span class="pp">44</span></a>
+      <a href="#governance"><span class="nn">6.3</span><span class="tt">Measures and governance</span><span class="pp">45</span></a>
     </nav>
   </div>
   <footer class="folio"><span>Olde Worlde · Brand Book</span><span class="mid">Contents</span><span>{{N}}</span></footer>
@@ -563,7 +564,7 @@ td.r,th.r{text-align:right}
       <div class="stack"><div class="twist" style="--a:#1F3B33;--b:#B08A4A"></div><h3 class="t3">Atelier</h3><p class="small muted">Build your own: choose the insert, frame and cover separately. Replaces "Create Your Own".</p><span class="lab acc">Bottle and brass braid</span></div>
     </div>
     <div class="g3" style="border-top:1px solid #3A3835;padding-top:1.2rem">
-      <div class="stack"><span class="lab">Service brand</span><p class="t3">Olde Worlde Trade</p><p class="small muted">For designers, architects, hospitality and installers: samples, spec sheets, trade pricing and a named contact.</p></div>
+      <div class="stack"><span class="lab">Service brand</span><p class="t3">Olde Worlde® Trade</p><p class="small muted">For designers, architects, hospitality and installers: samples, spec sheets, trade pricing and a named contact.</p></div>
       <div class="stack"><span class="lab">Content brand</span><p class="t3">The Switch Library</p><p class="small muted">Fitting guides, plug-type explainers, wiring diagrams and room stories. It replaces the current blog.</p></div>
       <div class="stack"><span class="lab">Smart range</span><p class="t3">Switched On</p><p class="small muted">USB-C, thermostats, sensors and home automation in porcelain. It's a range label, not a sub-brand.</p></div>
     </div>
@@ -628,20 +629,22 @@ td.r,th.r{text-align:right}
         <defs><pattern id="gridp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#D9D6D0" stroke-width=".6"/></pattern></defs>
         <rect width="1000" height="220" fill="url(#gridp)"/>
         <line x1="0" y1="60" x2="1000" y2="60" stroke="#B08A4A" stroke-width=".8" stroke-dasharray="4 3"/>
-        <line x1="0" y1="137.3" x2="1000" y2="137.3" stroke="#B08A4A" stroke-width=".8" stroke-dasharray="4 3"/>
-        <svg x="20" y="60" width="960" height="77.3" viewBox="{{WM_VB}}" style="color:#141312;fill:#141312"><use href="#wm"/></svg>
+        <line x1="0" y1="131.5" x2="1000" y2="131.5" stroke="#B08A4A" stroke-width=".8" stroke-dasharray="4 3"/>
+        <svg x="20" y="60" width="960" height="71.5" viewBox="{{WM_VB}}" style="color:#141312;fill:#141312"><use href="#wm"/></svg>
         <text x="20" y="52" fill="#7E5F2C">CAP HEIGHT + OVERSHOOT = DIAL Ø</text>
-        <text x="20" y="160" fill="#7E5F2C">BASELINE</text>
-        <circle cx="58.7" cy="98.6" r="38.7" fill="none" stroke="#B08A4A" stroke-width=".8"/>
-        <circle cx="425.5" cy="98.6" r="38.7" fill="none" stroke="#B08A4A" stroke-width=".8"/>
-        <line x1="58.7" y1="40" x2="58.7" y2="190" stroke="#B08A4A" stroke-width=".6"/>
-        <line x1="425.5" y1="40" x2="425.5" y2="190" stroke="#B08A4A" stroke-width=".6"/>
-        <text x="64" y="205" fill="#7E5F2C">KNOB 0° · OFF</text><text x="431" y="205" fill="#7E5F2C">KNOB 90° · ON</text>
+        <text x="20" y="150" fill="#7E5F2C">BASELINE</text>
+        <circle cx="59.4" cy="95.75" r="35.75" fill="none" stroke="#B08A4A" stroke-width=".8"/>
+        <circle cx="581.7" cy="95.75" r="35.75" fill="none" stroke="#B08A4A" stroke-width=".8"/>
+        <line x1="59.4" y1="40" x2="59.4" y2="190" stroke="#B08A4A" stroke-width=".6"/>
+        <line x1="581.7" y1="40" x2="581.7" y2="190" stroke="#B08A4A" stroke-width=".6"/>
+        <rect x="959" y="62" width="17" height="17" fill="none" stroke="#B08A4A" stroke-width=".6"/>
+        <text x="976" y="52" fill="#7E5F2C" text-anchor="end">® 34% CAP · TOP-ALIGNED</text>
+        <text x="64" y="205" fill="#7E5F2C">KNOB 0° · OFF</text><text x="587" y="205" fill="#7E5F2C">KNOB 90° · ON</text>
         <text x="760" y="205" fill="#7E5F2C">TRACKING +240 · STROKE = FONT STEM</text>
       </svg>
     </div>
     <div class="g4">
-      <div class="stack"><span class="lab">Source glyphs</span><p class="small">Jost Medium (SIL Open Font License), outlined. A type designer should finalise the optical kerning of "LD" and "W·O" before trademark filing.</p></div>
+      <div class="stack"><span class="lab">Source glyphs</span><p class="small">Jost Medium (SIL Open Font License), outlined. A type designer should finalise the optical kerning of "LD" and "W·O" before the figurative filing.</p></div>
       <div class="stack"><span class="lab">The dial</span><p class="small">The ring stroke matches the stem. The butterfly knob has two flared wings around a round hub, taken from the brand's real rotary knob.</p></div>
       <div class="stack"><span class="lab">States</span><p class="small">The wordmark always shows off, then on. Never both off, both on, or the order reversed.</p></div>
       <div class="stack"><span class="lab">Files</span><p class="small">The wordmark, horizontal and stacked lockups, dial and seal come in Kiln, Porcelain and Brass in /assets/logo.</p></div>
@@ -708,6 +711,7 @@ td.r,th.r{text-align:right}
         <div><span class="lab">Clear space</span><span>One dial diameter on every side.</span></div>
         <div><span class="lab">Minimum size</span><span>Wordmark 30 mm / 120 px wide. Dial 5 mm / 16 px. Seal 20 mm / 80 px.</span></div>
         <div><span class="lab">Colours</span><span>Kiln, Porcelain or Brass, always in one colour.</span></div>
+        <div><span class="lab">Registration</span><span>The ® is part of the artwork. Never remove it (see 3.7).</span></div>
       </div>
     </div>
     <div class="plan" style="background:var(--plaster-lt);padding:2.4vw;border-radius:2px">
@@ -730,11 +734,47 @@ td.r,th.r{text-align:right}
   <footer class="folio"><span>Olde Worlde · Brand Book</span><span class="mid">III · Identity</span><span>{{N}}</span></footer>
 </section>
 
-<!-- ======================= 3.7 COLOUR ======================= -->
+<!-- ======================= 3.7 TRADE MARK ======================= -->
+<section class="pg k" id="trademark" data-sec="Trade mark">
+  <div class="in g2 wide-r">
+    <div class="stack" style="align-content:space-between">
+      <div class="stack">
+        <div class="sec"><b>3.7</b><span>Trade mark</span></div>
+        <h2 class="t1">Registered. So we mark it properly.</h2>
+        <p class="small muted">OLDE WORLDE is a registered trade mark in the United Kingdom and the European Union. Marking it correctly every time is what keeps it ours.</p>
+      </div>
+      <div class="stamp" style="color:var(--porcelain);font-size:10.5px;grid-template-columns:minmax(0,1fr);text-transform:none;letter-spacing:.04em">
+        <dd style="font-family:var(--sans);font-size:clamp(14px,1vw,17px);line-height:1.5">OLDE WORLDE is a registered trade mark of URBN SPLY CO LTD in the United Kingdom and the European Union.</dd>
+        <dd style="opacity:.6;margin-top:.4rem">UK REG. NO. [ADD FROM CERTIFICATE] · EU REG. NO. [ADD FROM CERTIFICATE]</dd>
+      </div>
+      <div class="stack" style="gap:.5rem">
+        <span class="lab acc">Notice goes on</span>
+        <div class="chiprow"><span>Website footer</span><span>Pack base panel</span><span>Fitting card</span><span>Order emails</span><span>Spec sheets</span><span>Catalogues</span><span>Trade ads</span><span>This book</span></div>
+      </div>
+      <div class="g2" style="gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="stack" style="gap:.3rem;background:#1F1E1C;padding:.9rem"><span class="lab" style="color:#7FBF93">✓ Correct</span><span style="font-family:var(--display);font-size:clamp(15px,1.15vw,20px)">Olde Worlde® porcelain switches</span></div>
+        <div class="stack" style="gap:.3rem;background:#1F1E1C;padding:.9rem"><span class="lab" style="color:#E0857C">✕ Possessive</span><span style="font-family:var(--display);font-size:clamp(15px,1.15vw,20px)">Olde Worlde's new range</span></div>
+        <div class="stack" style="gap:.3rem;background:#1F1E1C;padding:.9rem"><span class="lab" style="color:#E0857C">✕ Joined or abbreviated</span><span style="font-family:var(--display);font-size:clamp(15px,1.15vw,20px)">OldeWorlde® · OW®</span></div>
+        <div class="stack" style="gap:.3rem;background:#1F1E1C;padding:.9rem"><span class="lab" style="color:#E0857C">✕ Wrong symbol in UK/EU</span><span style="font-family:var(--display);font-size:clamp(15px,1.15vw,20px)">Olde Worlde™</span></div>
+      </div>
+    </div>
+    <div class="rows small">
+      <div><span class="lab acc">On the logo</span><span>The ® is built into the master artwork of the wordmark and every lockup. It sits top-right at 34% of cap height, aligned to the cap line. Never delete, move, resize or redraw it. If the wordmark would print below its 30 mm minimum, use the Dial alone instead.</span></div>
+      <div><span class="lab acc">In copy</span><span>Write "Olde Worlde®" at the first or most prominent mention in each piece, whether that's a web page, pack panel, email, post or ad. Repeats after that stay plain. Use the mark as an adjective before a product word: "Olde Worlde® rotary switch".</span></div>
+      <div><span class="lab acc">Never</span><span>Plural or possessive ("Olde Worldes", "Olde Worlde's"), joined ("OldeWorlde"), abbreviated ("OW") or in lower case in customer copy. The domain oldeworlde.eu, social handles and hashtags take no symbol.</span></div>
+      <div><span class="lab acc">Not covered</span><span>The Dial symbol, the seal design and the names Switched On, The Switch Library and Atelier are not registered. Never put ® on them. Using ® on an unregistered mark is an offence in the UK and several EU countries. "Olde Worlde® Trade" takes the ® from the word mark it contains.</span></div>
+      <div><span class="lab acc">Outside UK and EU</span><span>The store also sells to countries where the mark isn't registered, such as the US, Switzerland and Norway. Their localised copy uses ™ or no symbol until a registration is granted there.</span></div>
+      <div><span class="lab acc">Legal to-do</span><span>Confirm the UK and EU registrations are word marks that cover the new stylised logo, and that their classes cover the full range (for example switches and sockets, and lighting). Then file figurative applications for the new wordmark design and the Dial.</span></div>
+    </div>
+  </div>
+  <footer class="folio"><span>Olde Worlde · Brand Book</span><span class="mid">III · Identity</span><span>{{N}}</span></footer>
+</section>
+
+<!-- ======================= 3.8 COLOUR ======================= -->
 <section class="pg k" id="colour" data-sec="Colour">
   <div class="in">
     <div class="g2 wide-l" style="align-items:end">
-      <div class="stack"><div class="sec"><b>3.7</b><span>Colour</span></div><h2 class="t1">Glazes, metals, woods and braids.</h2></div>
+      <div class="stack"><div class="sec"><b>3.8</b><span>Colour</span></div><h2 class="t1">Glazes, metals, woods and braids.</h2></div>
       <p class="small muted end" style="max-width:46ch">Every colour is a material from the range or its wiring. There are four families, and each colour is named after the thing it comes from.</p>
     </div>
     <div class="g6">
@@ -760,7 +800,7 @@ td.r,th.r{text-align:right}
 <section class="pg p" id="colour-use" data-sec="Colour in use">
   <div class="in">
     <div class="g2 wide-l" style="align-items:end">
-      <div class="stack"><div class="sec"><b>3.8</b><span>Colour in use</span></div><h2 class="t2">Black and white glaze. A glint of brass.</h2></div>
+      <div class="stack"><div class="sec"><b>3.9</b><span>Colour in use</span></div><h2 class="t2">Black and white glaze. A glint of brass.</h2></div>
       <p class="small end" style="max-width:46ch">The proportions copy the product. Glazes carry the brand, wood and plaster ground it, and brass appears only as a detail. Braids are reserved for range coding and campaigns.</p>
     </div>
     <div style="display:flex;height:56px;border-radius:2px;overflow:hidden" role="img" aria-label="Colour proportions: Kiln 40, Porcelain 35, Plaster 10, Wood 7, Brass 4, Braids 4">
@@ -795,7 +835,7 @@ td.r,th.r{text-align:right}
 <!-- ======================= 3.9 TYPOGRAPHY ======================= -->
 <section class="pg k" id="type" data-sec="Typography">
   <div class="in">
-    <div class="sec"><b>3.9</b><span>Typography</span></div>
+    <div class="sec"><b>3.10</b><span>Typography</span></div>
     <div class="g3" style="align-items:end">
       <div class="stack"><span style="font-family:var(--display);font-size:clamp(90px,11vw,200px);line-height:.85">Ag</span><span class="lab acc" style="margin-top:1.2rem">Display · Bodoni Moda</span><p class="small muted">High contrast, like light on a glaze. Use it for headlines, product names and quotes. Its optical sizes keep it sharp from 24 px to billboard. Italic is for the one word that matters.</p></div>
       <div class="stack"><span style="font-family:var(--sans);font-weight:400;font-size:clamp(90px,11vw,200px);line-height:.85">Ag</span><span class="lab acc" style="margin-top:1.2rem">Text · Jost</span><p class="small muted">A 1920s geometric sans, the same family as the wordmark. Use it for body copy, UI, navigation and buttons, at weights 300, 400 and 500. Set wide capitals only for short labels.</p></div>
@@ -813,7 +853,7 @@ td.r,th.r{text-align:right}
 <section class="pg p" id="hierarchy" data-sec="Hierarchy">
   <div class="in g2 wide-r">
     <div class="stack">
-      <div class="sec"><b>3.10</b><span>Hierarchy</span></div>
+      <div class="sec"><b>3.11</b><span>Hierarchy</span></div>
       <h2 class="t1">Set like a maker's catalogue.</h2>
       <p class="small">Display type stays big and sparse, and text stays small and generous. Specs always sit in a stamp. One italic word per page at most.</p>
       <div class="stamp" style="margin-top:1rem;max-width:360px"><dt>Model</dt><dd>Rotary · Intermediate</dd><dt>Finish</dt><dd>Black porcelain</dd><dt>Mount</dt><dd>Flush · 1-gang</dd><dt>Ref</dt><dd>OW-RT-IN-BK</dd></div>
@@ -838,7 +878,7 @@ td.r,th.r{text-align:right}
 <section class="pg pl" id="devices" data-sec="Graphic devices">
   <div class="in">
     <div class="g2 wide-l" style="align-items:end">
-      <div class="stack"><div class="sec"><b>3.11</b><span>Graphic devices</span></div><h2 class="t1">Four devices. All from the wall.</h2></div>
+      <div class="stack"><div class="sec"><b>3.12</b><span>Graphic devices</span></div><h2 class="t1">Four devices. All from the wall.</h2></div>
       <p class="small end" style="max-width:46ch">The system has no stock ornaments. Each device comes from the product, and they are used one at a time.</p>
     </div>
     <div class="g4" style="align-items:stretch">
@@ -882,7 +922,7 @@ td.r,th.r{text-align:right}
 <section class="pg k" id="photo" data-sec="Photography">
   <div class="in g2 wide-r" style="align-items:stretch">
     <div class="stack" style="align-content:space-between">
-      <div class="stack"><div class="sec"><b>3.12</b><span>Photography</span></div><h2 class="t1">One light. One wall. One hand.</h2></div>
+      <div class="stack"><div class="sec"><b>3.13</b><span>Photography</span></div><h2 class="t1">One light. One wall. One hand.</h2></div>
       <ul class="ins small">
         <li><span><b>A single light source.</b> Raking window light so glaze shines and plaster shows its texture. No ring lights or bounce-everything flatness.</span></li>
         <li><span><b>Real walls.</b> Limewash, plaster, tile, stone and panelling, in braid colours where possible. Never a plain studio sweep except for packshots.</span></li>
@@ -911,14 +951,14 @@ td.r,th.r{text-align:right}
   </div>
   <style>@media (min-width:1000px){#gallery .gal-grid{grid-template-columns:2fr 1fr 1fr!important;height:62.5vw}#gallery .gal-grid figure{aspect-ratio:auto!important;height:100%}#gallery .gal-grid figure:first-child{grid-column:auto!important}}
   @media print{#gallery .gal-grid{grid-template-columns:2fr 1fr 1fr!important;height:1000px}#gallery .gal-grid figure{aspect-ratio:auto!important;height:100%}#gallery .gal-grid figure:first-child{grid-column:auto!important}}</style>
-  <footer class="folio" style="color:var(--porcelain)"><span>Olde Worlde · Brand Book</span><span class="mid">3.13 Photography in practice</span><span>{{N}}</span></footer>
+  <footer class="folio" style="color:var(--porcelain)"><span>Olde Worlde · Brand Book</span><span class="mid">3.14 Photography in practice</span><span>{{N}}</span></footer>
 </section>
 
 <!-- ======================= 3.14 PACKSHOTS ======================= -->
 <section class="pg pl" id="packshots" data-sec="Packshot standard">
   <div class="in g2 wide-r" style="align-items:center">
     <div class="stack">
-      <div class="sec"><b>3.14</b><span>Packshot standard</span></div>
+      <div class="sec"><b>3.15</b><span>Packshot standard</span></div>
       <h2 class="t1">Formalise what already works.</h2>
       <div class="rows small">
         <div><span class="lab">Backdrop</span><span>The same mid-grey trowelled plaster board for every product, across the whole catalogue.</span></div>
@@ -942,7 +982,7 @@ td.r,th.r{text-align:right}
 <section class="pg k" id="sonic" data-sec="Sound and motion">
   <div class="in">
     <div class="g2 wide-l" style="align-items:end">
-      <div class="stack"><div class="sec"><b>3.15</b><span>Sound and motion</span></div><h2 class="t1">The click is the logo you can hear.</h2></div>
+      <div class="stack"><div class="sec"><b>3.16</b><span>Sound and motion</span></div><h2 class="t1">The click is the logo you can hear.</h2></div>
       <div class="stack"><p class="small muted">The sonic logo is a single porcelain toggle click recorded in a quiet plaster room, with no music or jingle. It closes every video and plays on order confirmation where the platform allows sound.</p><button class="btn noprint" type="button" id="playClick2" style="justify-self:start">▶ Play the click</button></div>
     </div>
     <div class="frames">
@@ -1010,7 +1050,7 @@ td.r,th.r{text-align:right}
       <div><span class="lab">Collection</span><div class="g2" style="gap:1.4rem"><p class="small muted" style="text-decoration:line-through">Experience the Timeless Allure of Our Most Popular Pieces</p><p><span class="t3" style="display:block">Most chosen</span><span class="small">The switches people come back for when they start the next room.</span></p></div></div>
       <div><span class="lab">Promo bar</span><div class="g2" style="gap:1.4rem"><p class="small muted" style="text-decoration:line-through">BLACK FRIDAY WEEK 15% DISCOUNT ON ALL ORDERS (AUTOMATICALLY APPLIES IN CHECKOUT)</p><p><span class="t3" style="display:block">15% off this week</span><span class="small">It comes off at checkout, no code needed.</span></p></div></div>
       <div><span class="lab">Product title</span><div class="g2" style="gap:1.4rem"><p class="small muted" style="text-decoration:line-through">Flush Mount Crossing / Intermediate Rotary Light Switch Insert - Single in Black Porcelain</p><p><span class="t3" style="display:block">Rotary Switch, Intermediate</span><span class="small">A quarter turn and a firm stop. Black glazed porcelain. It's the middle switch when three or more control one light.</span></p></div></div>
-      <div><span class="lab">About</span><div class="g2" style="gap:1.4rem"><p class="small muted" style="text-decoration:line-through">Born from a deep love for the past… bringing the enchanting charm of history into contemporary homes around the globe.</p><p><span class="t3" style="display:block">Why porcelain</span><span class="small">The switch is the thing you touch most in a house, and usually the cheapest thing in it. We think it should be cool, heavy, glazed and built to last. [Add true facts: where you're based, who designs the range, since when.]</span></p></div></div>
+      <div><span class="lab">About</span><div class="g2" style="gap:1.4rem"><p class="small muted" style="text-decoration:line-through">Born from a deep love for the past… bringing the enchanting charm of history into contemporary homes around the globe.</p><p><span class="t3" style="display:block">Why porcelain</span><span class="small">Olde Worlde® exists because the switch is the thing you touch most in a house, and usually the cheapest thing in it. We think it should be cool, heavy, glazed and built to last. [Add true facts: where you're based, who designs the range, since when.]</span></p></div></div>
     </div>
   </div>
   <footer class="folio"><span>Olde Worlde · Brand Book</span><span class="mid">IV · Voice</span><span>{{N}}</span></footer>
@@ -1033,7 +1073,7 @@ td.r,th.r{text-align:right}
     <div class="tw"><table>
       <thead><tr><th>Term</th><th>We write</th><th>In customer words</th></tr></thead>
       <tbody>
-        <tr><td>Brand</td><td>Olde Worlde</td><td>Two words, both capitalised. Never "Ye Olde", "Olde World" or "OldeWorlde".</td></tr>
+        <tr><td>Brand</td><td>Olde Worlde®</td><td>Two words, both capitalised, ® at the first or most prominent mention. Never "Ye Olde", "Olde World", "OldeWorlde" or possessive.</td></tr>
         <tr><td>Gang</td><td>1-gang, 2-gang</td><td>How many switches or sockets sit on one plate.</td></tr>
         <tr><td>Way</td><td>1-way, 2-way, intermediate</td><td>How many switches control one light: one place, two, or three or more.</td></tr>
         <tr><td>Insert</td><td>insert</td><td>The working mechanism that sits in the wall box.</td></tr>
@@ -1112,6 +1152,7 @@ td.r,th.r{text-align:right}
       <div class="site-hero">
         <img src="img/hero-plaster.jpg" alt="Website hero: black porcelain toggle on plaster" style="object-position:70% 50%">
         <div class="nav"><svg viewBox="{{WM_VB}}" style="width:clamp(120px,18%,260px);fill:#141312"><use href="#wm"/></svg><div class="links"><span>Switches</span><span>Sockets</span><span>Lighting</span><span>Atelier</span><span>Trade</span></div><span class="links"><span>EUR € · Schuko</span><span>Basket 0</span></span></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(20,19,18,.86);color:#A8A39A;font-family:var(--mono);font-size:clamp(6px,.55vw,9.5px);letter-spacing:.08em;padding:.7% 4%;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><span>© 2026 URBN SPLY CO LTD</span><span>OLDE WORLDE is a registered trade mark of URBN SPLY CO LTD in the UK and EU</span></div>
         <div class="copyblk"><h4>The old world,<br><span style="font-style:italic">switched on.</span></h4><p>Porcelain switches and sockets with a proper click, wired for the way you live now.</p><div style="display:flex;gap:.5rem;margin-top:1.1em;flex-wrap:wrap"><span class="btn kiln" style="font-size:clamp(9px,.8vw,13px);padding:.6em 1.1em">Shop switches</span><span class="btn" style="font-size:clamp(9px,.8vw,13px);padding:.6em 1.1em;border-color:#141312">Build your own</span></div></div>
       </div>
     </div>
@@ -1129,7 +1170,7 @@ td.r,th.r{text-align:right}
     <div class="pdp">
       <div class="gal"><img class="main" src="img/hero-plaster.jpg" alt="" style="object-position:72% 50%"><img src="img/pack-toggle-black.jpg" alt=""><img src="img/hand-toggle.jpg" alt=""><img src="img/rotary-macro.jpg" alt=""><img src="img/hotel.jpg" alt="" style="object-position:28% 50%"></div>
       <div class="info">
-        <span class="lab" style="color:var(--graphite)">Porcelain · Switches</span>
+        <span class="lab" style="color:var(--graphite)">Olde Worlde® · Porcelain · Switches</span>
         <h4 style="font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,46px);line-height:1">Toggle Switch, 2-Way</h4>
         <span style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--graphite)">FLUSH · 1-GANG · BLACK PORCELAIN · BRASS LEVER</span>
         <p class="small">A heavy brass lever with a clean, audible click. Black glazed porcelain plate. It switches one light from two places.</p>
@@ -1166,10 +1207,10 @@ td.r,th.r{text-align:right}
         <svg viewBox="0 0 100 100" width="38" style="color:#141312;--cut:#F4F3EF"><use href="#dial"/></svg>
         <div class="stack" style="gap:.5rem"><span style="font-family:var(--display);font-size:clamp(20px,1.7vw,30px);line-height:1.05">Before you fit it</span>
           <ol class="small" style="padding-left:1.1rem;display:grid;gap:.3rem;font-size:clamp(11px,.78vw,13px)"><li>Switch off the circuit at the consumer unit.</li><li>Have a qualified electrician fit it to local rules.</li><li>Scan for this model's wiring diagram.</li><li>Hand-tighten only. Porcelain is strong but doesn't flex.</li></ol></div>
-        <span class="lab" style="color:#5F5B55">Made to be touched · oldeworlde.eu</span>
+        <span style="font-family:var(--mono);font-size:8.5px;line-height:1.5;color:#5F5B55;letter-spacing:.04em">MADE TO BE TOUCHED · OLDEWORLDE.EU<br>OLDE WORLDE is a registered trade mark of URBN SPLY CO LTD in the UK and EU.</span>
       </div>
     </div>
-    <p class="small muted">Get quotes from at least two rigid-box suppliers, including an FSC-certified board option and a plastic-free tray.</p>
+    <p class="small muted">Get quotes from at least two rigid-box suppliers, including an FSC-certified board option and a plastic-free tray. The base panel of every box carries the full trade mark notice, the company name and the address.</p>
   </div>
   <footer class="folio"><span>Olde Worlde · Brand Book</span><span class="mid">V · Applications</span><span>{{N}}</span></footer>
 </section>
@@ -1204,7 +1245,7 @@ td.r,th.r{text-align:right}
         <div><span class="lab acc">Explainer</span><span>Plex Mono on a braid colour, answering one fitting question per post. This builds trust with installers and specifiers.</span></div>
         <div><span class="lab acc">Room</span><span>Customer installs, reposted with permission. This becomes the brand's best proof.</span></div>
       </div>
-      <p class="small muted">Captions name the material in the first line. No emoji. At most three hashtags, in the first comment.</p>
+      <p class="small muted">Captions name the material in the first line. The first mention of Olde Worlde® in a caption or bio takes the ®, and hashtags and handles don't. No emoji. At most three hashtags, in the first comment.</p>
     </div>
     <div class="ig" style="max-width:640px;justify-self:end;width:100%">
       <div><img src="img/rotary-macro.jpg" alt=""></div>
@@ -1249,7 +1290,7 @@ td.r,th.r{text-align:right}
           <p class="small" style="color:#3A3835">Your parcel left us today. Before fitting, have a look at the wiring diagram for each model. It's on the card in every box.</p>
           <span class="btn kiln" style="justify-self:start;font-size:13px">Track parcel</span>
         </div>
-        <div style="background:#141312;color:#A8A39A;padding:.9rem 1.8rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em"><span>MADE TO BE TOUCHED</span><span>WECARE@OLDEWORLDE.EU</span></div>
+        <div style="background:#141312;color:#A8A39A;padding:.9rem 1.8rem;display:grid;gap:.5rem;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em"><div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><span>MADE TO BE TOUCHED</span><span>WECARE@OLDEWORLDE.EU</span></div><span style="letter-spacing:.04em;font-size:9px;opacity:.8">OLDE WORLDE is a registered trade mark of URBN SPLY CO LTD in the United Kingdom and the European Union.</span></div>
       </div>
     </div>
   </div>
@@ -1317,7 +1358,7 @@ td.r,th.r{text-align:right}
     </div>
     <div class="g3" style="align-items:stretch">
       <div class="stack" style="border-top:2px solid var(--brass-lt);padding-top:1rem"><span class="lab acc">Days 1–30 · Foundations</span>
-        <ul class="ins small"><li><span>Management sign-off on this book</span></li><li><span>Trademark search for the wordmark and Dial; a type designer finalises the master artwork</span></li><li><span>Customer email moves to @oldeworlde.eu</span></li><li><span>Fonts, colours and logo go into the store theme</span></li><li><span>Top 50 product names rewritten to the naming system</span></li></ul></div>
+        <ul class="ins small"><li><span>Management sign-off on this book</span></li><li><span>Legal confirms the UK and EU registrations cover the new logo and the full range, and files for the Dial; a type designer finalises the master artwork</span></li><li><span>Customer email moves to @oldeworlde.eu</span></li><li><span>Fonts, colours and logo go into the store theme</span></li><li><span>Top 50 product names rewritten to the naming system</span></li></ul></div>
       <div class="stack" style="border-top:2px solid var(--brass-lt);padding-top:1rem"><span class="lab acc">Days 31–60 · Make</span>
         <ul class="ins small"><li><span>Two-day commissioned shoot using this book's images as the brief</span></li><li><span>Record the real click for the sonic logo</span></li><li><span>Packaging prototypes in three sizes, plus supplier quotes</span></li><li><span>Atelier (build your own) rebuilt in three steps</span></li><li><span>EU storefront set to EUR, with the plug-type finder</span></li></ul></div>
       <div class="stack" style="border-top:2px solid var(--brass-lt);padding-top:1rem"><span class="lab acc">Days 61–90 · Launch</span>
@@ -1378,7 +1419,8 @@ td.r,th.r{text-align:right}
         <li><span>Master files (logo, fonts, templates and photography) live on the company shared drive, not in personal folders or chats.</span></li>
         <li><span>A person reviews every AI-assisted text and image before it is published.</span></li>
         <li><span>Compliance approves all product claims and certification wording.</span></li>
-        <li><span>Legal clears the trademark before the wordmark is registered or printed at scale.</span></li>
+        <li><span>Legal (for URBN SPLY CO LTD) keeps the UK and EU registrations renewed, runs a watch service, and files figurative marks for the new wordmark design and the Dial.</span></li>
+        <li><span>Every asset with the wordmark carries the ®, and every pack, site and email carries the trade mark notice (3.7).</span></li>
         <li><span>The book is reviewed yearly, and each change is published as a new edition.</span></li>
       </ul>
       <p class="quote" style="margin-top:1rem">If a piece of work could carry another company's logo and still make sense, it isn't finished.</p>
@@ -1393,6 +1435,7 @@ td.r,th.r{text-align:right}
     <img src="assets/logo/olde-worlde-seal-kiln.svg" alt="Olde Worlde seal" style="width:min(46vw,300px)">
     <p class="t2 it">Made to be touched.</p>
     <p class="lab">oldeworlde.eu · Brand Book Edition 01 · 2026</p>
+    <p class="small" style="max-width:52ch;opacity:.8">OLDE WORLDE is a registered trade mark of URBN SPLY CO LTD in the United Kingdom and the European Union. The Dial symbol and seal are trade marks of URBN SPLY CO LTD. Confidential: for internal use and approved partners only.</p>
   </div>
   <footer class="folio" style="color:var(--kiln)"><span>Olde Worlde</span><span class="mid">Type: Bodoni Moda, Jost, IBM Plex Mono (SIL OFL)</span><span>{{N}}</span></footer>
 </section>
