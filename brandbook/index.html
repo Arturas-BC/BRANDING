@@ -1,0 +1,1026 @@
+<title>Olde Worlde Brandbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a manufacturer's specification binder. Each chapter opens with a backstamp-style spec plate;
+   content sits on a 12-column grid with a narrow index rail; artwork panels are fixed-colour "proof plates". */
+:root{
+  /* Fixed brand colours (never change with theme) */
+  --c-kiln:#151412; --c-porcelain:#F2F2EE; --c-glaze:#FBFBF8; --c-brass:#A27C43; --c-brass-deep:#7A5C2E; --c-brass-light:#C9A46A;
+  --c-walnut:#4A3328; --c-oak:#B48A5E; --c-oxblood:#74302A; --c-bottle:#22403A; --c-slate:#3D5163; --c-graphite:#6B675F;
+  /* Theme tokens: light = porcelain */
+  --bg:#F2F2EE; --surface:#FBFBF8; --fg:#151412; --muted:#6B675F; --line:#D9D7D0; --line-strong:#151412;
+  --accent:#7A5C2E; --accent-decor:#A27C43; --plate:#FBFBF8; --plate-edge:#D3D0C8; --slot:#F2F2EE;
+  --display:"Libre Caslon Display","Libre Caslon Text",Georgia,"Times New Roman",serif;
+  --serif:"Libre Caslon Text",Georgia,serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;--s7:3rem;--s8:4.5rem;--s9:7rem;
+  --measure:64ch; --wrap:1240px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121110;--surface:#1B1A18;--fg:#ECEAE4;--muted:#A39E94;--line:#2E2C29;--line-strong:#ECEAE4;
+  --accent:#C9A46A;--accent-decor:#C9A46A;--plate:#22211E;--plate-edge:#3A3834;--slot:#121110;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121110;--surface:#1B1A18;--fg:#ECEAE4;--muted:#A39E94;--line:#2E2C29;--line-strong:#ECEAE4;
+  --accent:#C9A46A;--accent-decor:#C9A46A;--plate:#22211E;--plate-edge:#3A3834;--slot:#121110;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,h4{text-wrap:balance;margin:0;font-weight:400}
+p{margin:0;max-width:var(--measure)}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:760px){.wrap{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}}
+
+/* Top index */
+.index{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.index .wrap{display:flex;align-items:center;gap:var(--s5);height:3.5rem}
+.index .brand{display:flex;align-items:center;gap:.55rem;font-family:var(--display);font-size:1.05rem;letter-spacing:.16em;white-space:nowrap;text-decoration:none}
+.index .brand svg{width:22px;height:22px}
+.index nav{display:flex;gap:var(--s4);overflow-x:auto;scrollbar-width:none;min-width:0;mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.index nav::-webkit-scrollbar{display:none}
+.index nav a{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--muted);white-space:nowrap;padding-block:.4rem}
+.index nav a:hover{color:var(--fg)}
+
+/* Type */
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.d1{font-family:var(--display);font-size:clamp(3.2rem,11vw,9.5rem);line-height:.92;letter-spacing:-.01em}
+.d2{font-family:var(--display);font-size:clamp(2.4rem,6.2vw,5rem);line-height:1}
+.d3{font-family:var(--display);font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.08}
+.h4{font-family:var(--sans);font-weight:600;font-size:1.05rem;letter-spacing:-.005em}
+.lede{font-family:var(--serif);font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.5;max-width:52ch}
+.small{font-size:.875rem;color:var(--muted)}
+.mono{font-family:var(--mono);font-size:.8rem;letter-spacing:.02em}
+.num{font-variant-numeric:tabular-nums}
+em.it{font-family:var(--serif);font-style:italic}
+
+/* Cover */
+.cover{border-bottom:1px solid var(--line)}
+.cover .wrap{padding-block:var(--s8) var(--s7);display:grid;gap:var(--s7)}
+.cover-top{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
+.cover-mark{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s6);align-items:end}
+@media (min-width:900px){.cover-mark{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.cover h1 .row2{display:block;padding-left:.9em}
+.cover-seal{justify-self:start;width:min(320px,70vw);color:var(--fg)}
+@media (min-width:900px){.cover-seal{justify-self:end}}
+.cover-foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--s5);border-top:1px solid var(--line-strong);padding-top:var(--s4)}
+.cover-foot div{display:grid;gap:.2rem}
+
+/* Chapter */
+.chapter{border-bottom:1px solid var(--line);padding-block:var(--s8)}
+.plate{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s5);align-items:start;margin-bottom:var(--s7)}
+.plate .no{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;border:1px solid var(--line-strong);border-radius:999px;padding:.35rem .8rem;white-space:nowrap}
+.plate .t{display:grid;gap:var(--s4)}
+.plate .meta{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:600px){.plate{grid-template-columns:minmax(0,1fr)}.plate .no{justify-self:start}}
+.sub{margin-top:var(--s8);display:grid;gap:var(--s5)}
+.sub>.head{display:flex;gap:var(--s4);align-items:baseline;border-top:1px solid var(--line-strong);padding-top:var(--s3)}
+.sub>.head .eyebrow{min-width:4.5rem}
+
+.grid{display:grid;gap:var(--s5)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.split{display:grid;gap:var(--s6);grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.split.even{grid-template-columns:1fr 1fr}}
+.stack{display:grid;gap:var(--s4);align-content:start}
+.stack>*{min-width:0}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:var(--s5);display:grid;gap:var(--s3);align-content:start}
+.rule-list{list-style:none;margin:0;padding:0;display:grid}
+.rule-list li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:var(--s3);padding-block:var(--s4);border-top:1px solid var(--line)}
+.rule-list li:last-child{border-bottom:1px solid var(--line)}
+.rule-list .k{font-family:var(--mono);font-size:.75rem;color:var(--muted);padding-top:.2rem}
+.callout{border-left:2px solid var(--accent-decor);padding:var(--s2) 0 var(--s2) var(--s5);font-family:var(--serif);font-size:1.25rem;line-height:1.45;max-width:46ch}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;border-top:1px solid var(--line-strong)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+th,td{text-align:left;padding:.75rem .9rem .75rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Audit */
+.audit{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.audit-row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);padding-block:var(--s5);border-top:1px solid var(--line)}
+@media (min-width:800px){.audit-row{grid-template-columns:9rem minmax(0,1fr) minmax(0,1fr)}}
+.sev{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.45rem}
+.sev::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:currentColor}
+.sev.high{color:#B4483F}.sev.med{color:var(--accent)}.sev.low{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}
+.facts div{padding:var(--s4) var(--s4) var(--s4) 0;display:grid;gap:.15rem}
+.facts b{font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
+
+/* Proof plates: fixed-colour artwork panels */
+.proof{border-radius:4px;overflow:hidden;position:relative;display:grid;place-items:center;min-height:220px;padding:var(--s6)}
+.proof.p{background:var(--c-porcelain);color:var(--c-kiln);--slot:var(--c-porcelain);border:1px solid #D9D7D0}
+.proof.k{background:var(--c-kiln);color:var(--c-porcelain);--slot:var(--c-kiln)}
+.proof.b{background:var(--c-brass);color:var(--c-kiln);--slot:var(--c-brass)}
+.proof.w{background:var(--c-walnut);color:var(--c-porcelain);--slot:var(--c-walnut)}
+.proof.g{background:var(--c-bottle);color:var(--c-porcelain);--slot:var(--c-bottle)}
+.proof.o{background:var(--c-oxblood);color:var(--c-porcelain);--slot:var(--c-oxblood)}
+.proof .tag{position:absolute;left:var(--s4);bottom:var(--s3);font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.proof .tag.r{left:auto;right:var(--s4)}
+
+/* Logo */
+.wm{font-family:var(--display);letter-spacing:.2em;line-height:1;white-space:nowrap}
+.lockup-h{display:flex;align-items:center;gap:.5em}
+.lockup-h svg{width:1.25em;height:1.25em;flex:none}
+.lockup-v{display:grid;justify-items:center;gap:.55em;text-align:center}
+.lockup-v .desc{font-family:var(--mono);font-size:.24em;letter-spacing:.32em;text-transform:uppercase;opacity:.75}
+.misuse{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--s4)}
+.misuse figure{margin:0;display:grid;gap:var(--s2)}
+.misuse .proof{min-height:140px;padding:var(--s4)}
+.misuse .proof::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),#B4483F calc(50% - 1px),#B4483F calc(50% + 1px),transparent calc(50% + 1px))}
+figcaption{font-size:.82rem;color:var(--muted)}
+
+/* Construction drawing */
+.construct svg{width:100%;height:auto;display:block}
+.construct text{font-family:var(--mono);font-size:7px;fill:var(--muted);letter-spacing:.04em}
+
+/* Colour */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--s4)}
+.sw{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface);display:grid}
+.sw .chip{height:150px;padding:var(--s4);display:flex;flex-direction:column;justify-content:space-between}
+.sw .chip .nm{font-family:var(--display);font-size:1.7rem;line-height:1}
+.sw .chip .role{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.sw dl{margin:0;padding:var(--s4);display:grid;grid-template-columns:auto minmax(0,1fr);gap:.25rem var(--s4);font-family:var(--mono);font-size:.74rem}
+.sw dt{color:var(--muted)}.sw dd{margin:0;font-variant-numeric:tabular-nums}
+.sw.big .chip{height:220px}
+.ratio{display:flex;height:56px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.ratio span{display:flex;align-items:flex-end;padding:.4rem .5rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em}
+.copy-btn{font:inherit;font-family:var(--mono);font-size:.7rem;background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:.15rem .55rem;cursor:pointer}
+.copy-btn:hover{border-color:var(--fg)}
+.pairs td:first-child{width:10rem}
+.pair-chip{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:1.6rem;border-radius:3px;font-family:var(--display);font-size:1rem;margin-right:.5rem;vertical-align:middle;border:1px solid var(--line)}
+.ok{color:#3E7A52}.no-ok{color:#B4483F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ok{color:#7FBF93}:root:not([data-theme="light"]) .no-ok{color:#E0857C}}
+:root[data-theme="dark"] .ok{color:#7FBF93}:root[data-theme="dark"] .no-ok{color:#E0857C}
+
+/* Typography specimens */
+.specimen{border-top:1px solid var(--line-strong);padding-top:var(--s4);display:grid;gap:var(--s4)}
+.specimen .big{font-size:clamp(3.5rem,9vw,7.5rem);line-height:1;overflow-wrap:anywhere}
+.scale{display:grid}
+.scale>div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:var(--s4);align-items:baseline;padding-block:var(--s3);border-bottom:1px solid var(--line)}
+.scale>div>*{min-width:0;overflow-wrap:anywhere}
+.alphabet{font-size:1.6rem;line-height:1.35;overflow-wrap:anywhere}
+
+/* Product illustrations */
+.fp{width:100%;height:auto;display:block}
+.fp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--s4)}
+.fp-row figure{margin:0;display:grid;gap:var(--s2);justify-items:center;text-align:center}
+.fp-row figure svg{max-width:150px}
+
+/* Icons */
+.icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.icons figure{margin:0;padding:var(--s5) var(--s3);display:grid;gap:var(--s3);justify-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.icons svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* Voice */
+.before-after{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line-strong)}
+.ba{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);padding-block:var(--s5);border-bottom:1px solid var(--line)}
+@media (min-width:800px){.ba{grid-template-columns:9rem minmax(0,1fr) minmax(0,1fr)}}
+.ba .was{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 60%,transparent)}
+.ba .now{font-family:var(--serif)}
+.ba .now strong{font-family:var(--display);font-weight:400;font-size:1.6rem;display:block;line-height:1.1;margin-bottom:.3rem}
+.isnot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s4)}
+.isnot div{border-top:1px solid var(--line-strong);padding-top:var(--s3);display:grid;gap:.2rem}
+.isnot .y{font-family:var(--display);font-size:1.5rem}
+.isnot .n{font-size:.9rem;color:var(--muted)}
+.name-anatomy{display:grid;gap:var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:var(--s5)}
+.name-anatomy .n1{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.05}
+.name-anatomy .n2{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;color:var(--muted)}
+.anno{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.anno span{font-family:var(--mono);font-size:.68rem;border:1px solid var(--line);border-radius:999px;padding:.15rem .6rem;color:var(--muted)}
+pre.block{font-family:var(--mono);font-size:.8rem;line-height:1.6;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:var(--s5);overflow-x:auto;white-space:pre;margin:0}
+
+/* Photography direction tiles (drawn, not photographed) */
+.shot{aspect-ratio:4/5;max-width:100%;border-radius:4px;overflow:hidden;position:relative}
+.shot svg{width:100%;height:100%;display:block}
+.shot .lbl{position:absolute;left:.8rem;top:.7rem;font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#F2F2EE;mix-blend-mode:normal}
+
+/* Applications */
+.app{display:grid;gap:var(--s3)}
+.app>.frame{border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.site{background:var(--c-kiln);color:var(--c-porcelain);--slot:var(--c-kiln);font-family:var(--sans)}
+.site .bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.4rem;border-bottom:1px solid #2E2C29;font-size:.72rem;flex-wrap:wrap}
+.site .bar .links{display:flex;gap:1.1rem;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#A39E94;flex-wrap:wrap}
+.site .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;padding:2.2rem 1.4rem 2.4rem;align-items:center}
+@media (min-width:760px){.site .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding:3.2rem 2.4rem}}
+.site .hero h3{font-family:var(--display);font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:.98}
+.site .hero p{color:#CFCBC2;max-width:36ch;margin-top:.9rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--sans);font-weight:600;font-size:.85rem;padding:.75rem 1.2rem;border-radius:999px;text-decoration:none;border:1px solid transparent}
+.btn.brass{background:var(--c-brass-light);color:var(--c-kiln)}
+.btn.ghost{border-color:#5A5650;color:var(--c-porcelain)}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+.wall{background:linear-gradient(160deg,#D8D2C6,#BDB5A6);border-radius:4px;aspect-ratio:5/4;display:grid;place-items:center;position:relative;overflow:hidden}
+.wall::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.35),transparent 45%,rgba(0,0,0,.18))}
+.wall svg{width:38%;position:relative;z-index:1;filter:drop-shadow(6px 10px 10px rgba(0,0,0,.25))}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--s4)}
+.pcard{background:var(--c-glaze);color:var(--c-kiln);border:1px solid #D9D7D0;border-radius:4px;overflow:hidden;display:grid}
+.pcard .img{background:#ECEBE6;aspect-ratio:1;display:grid;place-items:center;padding:16%}
+.pcard .img.dark{background:#DAD6CD}
+.pcard .body{padding:.9rem 1rem 1.1rem;display:grid;gap:.25rem}
+.pcard .t{font-family:var(--display);font-size:1.3rem;line-height:1.1}
+.pcard .s{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:#6B675F}
+.pcard .pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:.4rem;font-variant-numeric:tabular-nums}
+.pcard .pr span:last-child{font-family:var(--mono);font-size:.66rem;color:#6B675F}
+.dots{display:flex;gap:.3rem}
+.dots i{width:.75rem;height:.75rem;border-radius:50%;border:1px solid #BEBAB1;display:block}
+
+/* Packaging */
+.pack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s4)}
+.box{aspect-ratio:1;border-radius:4px;position:relative;display:grid;place-items:center;overflow:hidden}
+.box.lid{background:var(--c-kiln);color:var(--c-brass-light);--slot:var(--c-kiln)}
+.box.lid .seal{width:46%;opacity:.95}
+.box.lid .band{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-family:var(--mono);font-size:.62rem;letter-spacing:.28em;color:#A39E94;text-transform:uppercase}
+.box.side{background:var(--c-kiln);color:var(--c-porcelain);padding:1.4rem;place-items:stretch;display:grid;grid-template-rows:auto 1fr auto;gap:1rem;--slot:var(--c-kiln)}
+.box.side .specrow{display:grid;grid-template-columns:auto 1fr;gap:.2rem .9rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;color:#CFCBC2;align-self:end}
+.box.side .specrow b{font-weight:500;color:#A39E94;text-transform:uppercase;letter-spacing:.1em}
+.box.card{background:var(--c-porcelain);color:var(--c-kiln);padding:1.4rem;place-items:stretch;display:grid;grid-template-rows:auto 1fr auto;gap:.8rem;border:1px solid #D9D7D0;--slot:var(--c-porcelain)}
+.box.card ol{margin:0;padding-left:1.1rem;font-size:.78rem;display:grid;gap:.35rem}
+
+/* Stationery */
+.bcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s4)}
+.bc{aspect-ratio:85/55;border-radius:3px;padding:1.2rem 1.3rem;display:grid;position:relative;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px -18px rgba(0,0,0,.35)}
+.bc.front{background:var(--c-kiln);color:var(--c-porcelain);place-items:center;--slot:var(--c-kiln)}
+.bc.back{background:var(--c-glaze);color:var(--c-kiln);grid-template-rows:1fr auto;border:1px solid #D9D7D0;--slot:var(--c-glaze)}
+.bc.back .n{font-family:var(--display);font-size:1.35rem;line-height:1.1}
+.bc.back .r{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#6B675F;margin-top:.2rem}
+.bc.back .c{font-family:var(--mono);font-size:.62rem;line-height:1.7;color:#3A3834;display:flex;justify-content:space-between;align-items:end;gap:.5rem}
+
+/* Social grid */
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:520px}
+.ig>div{aspect-ratio:4/5;display:grid;place-items:center;position:relative;overflow:hidden;padding:10%}
+.ig .t{font-family:var(--display);font-size:clamp(.85rem,2.6vw,1.4rem);line-height:1.05;text-align:center}
+.ig .m{position:absolute;left:8%;bottom:6%;font-family:var(--mono);font-size:clamp(.42rem,1.1vw,.58rem);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+
+/* Email */
+.email{background:var(--c-glaze);color:var(--c-kiln);border:1px solid #D9D7D0;border-radius:4px;max-width:560px;width:100%;overflow:hidden;--slot:var(--c-glaze)}
+.email .eh{display:flex;justify-content:center;padding:1.2rem;border-bottom:1px solid #E4E2DC}
+.email .eb{padding:1.6rem 1.6rem 2rem;display:grid;gap:.9rem}
+.email .eb h4{font-family:var(--display);font-size:2rem;line-height:1.05}
+.email .eb p{font-size:.92rem;color:#3A3834}
+.email .ef{padding:1rem 1.6rem;background:var(--c-kiln);color:#A39E94;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Roadmap */
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s5)}
+.phase{border-top:2px solid var(--line-strong);padding-top:var(--s4);display:grid;gap:var(--s3);align-content:start}
+.phase ul{margin:0;padding-left:1.1rem;display:grid;gap:.4rem;font-size:.93rem}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.checklist li{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.6rem;padding-block:.7rem;border-bottom:1px solid var(--line);font-size:.93rem}
+.checklist li::before{content:"";width:.9rem;height:.9rem;border:1px solid var(--fg);border-radius:2px;margin-top:.3rem}
+
+footer.end{padding-block:var(--s8)}
+footer.end .wrap{display:grid;gap:var(--s5);justify-items:start}
+.colophon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--s5);width:100%;border-top:1px solid var(--line);padding-top:var(--s4)}
+</style>
+
+<!-- ============ SVG LIBRARY ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Primary symbol: The Dial (a rotary switch set to ON) -->
+    <symbol id="dial" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46.5" fill="none" stroke="currentColor" stroke-width="3"/>
+      <line x1="23.84" y1="23.84" x2="19.24" y2="19.24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <line x1="76.16" y1="23.84" x2="80.76" y2="19.24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="29" fill="currentColor"/>
+      <rect x="46.25" y="25.5" width="7.5" height="49" rx="3.75" style="fill:var(--slot)" transform="rotate(45 50 50)"/>
+    </symbol>
+    <!-- Backstamp seal -->
+    <path id="ring" d="M100,100 m-79,0 a79,79 0 1,1 158,0 a79,79 0 1,1 -158,0"/>
+    <symbol id="seal" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="100" cy="100" r="66" fill="none" stroke="currentColor" stroke-width="1"/>
+      <text font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor"><textPath href="#ring" startOffset="0" textLength="490" lengthAdjust="spacing">OLDE WORLDE · PORCELAIN SWITCHES &amp; SOCKETS · MADE TO BE TOUCHED ·</textPath></text>
+      <use href="#dial" x="62" y="62" width="76" height="76"/>
+    </symbol>
+
+    <!-- Faceplates (120 x 120). Colours come from CSS vars on the parent. -->
+    <symbol id="fp-frame" viewBox="0 0 120 120">
+      <rect x="3" y="3" width="114" height="114" rx="16" style="fill:var(--fp-frame,#FBFBF8);stroke:var(--fp-edge,#CFCBC2)" stroke-width="1.5"/>
+      <rect x="9" y="9" width="102" height="102" rx="12" fill="none" style="stroke:var(--fp-edge,#CFCBC2)" stroke-width=".8" opacity=".7"/>
+      <circle cx="60" cy="60" r="36" style="fill:var(--fp-insert,#F4F3EF);stroke:var(--fp-edge,#CFCBC2)" stroke-width="1"/>
+      <ellipse cx="48" cy="44" rx="16" ry="7" fill="#fff" opacity=".35" transform="rotate(-30 48 44)"/>
+    </symbol>
+    <symbol id="fp-toggle" viewBox="0 0 120 120">
+      <use href="#fp-frame"/>
+      <circle cx="60" cy="60" r="11" style="fill:var(--fp-hw,#A27C43)"/>
+      <rect x="55.5" y="30" width="9" height="32" rx="4.5" style="fill:var(--fp-hw,#A27C43)" transform="rotate(-8 60 60)"/>
+      <circle cx="56" cy="31" r="6" style="fill:var(--fp-hw,#A27C43)"/>
+    </symbol>
+    <symbol id="fp-rotary" viewBox="0 0 120 120">
+      <use href="#fp-frame"/>
+      <circle cx="60" cy="60" r="21" style="fill:var(--fp-knob,#151412)"/>
+      <rect x="56.5" y="41" width="7" height="38" rx="3.5" style="fill:var(--fp-insert,#F4F3EF)" transform="rotate(45 60 60)"/>
+    </symbol>
+    <symbol id="fp-rocker" viewBox="0 0 120 120">
+      <use href="#fp-frame"/>
+      <rect x="45" y="36" width="30" height="48" rx="6" style="fill:var(--fp-insert,#F4F3EF);stroke:var(--fp-edge,#CFCBC2)" stroke-width="1.4"/>
+      <line x1="45" y1="60" x2="75" y2="60" style="stroke:var(--fp-edge,#CFCBC2)" stroke-width="1.2"/>
+      <rect x="49" y="40" width="22" height="18" rx="3" fill="#000" opacity=".06"/>
+    </symbol>
+    <symbol id="fp-push" viewBox="0 0 120 120">
+      <use href="#fp-frame"/>
+      <circle cx="60" cy="47" r="9" style="fill:var(--fp-hw,#A27C43)"/>
+      <circle cx="60" cy="73" r="9" style="fill:var(--fp-knob,#151412)"/>
+    </symbol>
+    <symbol id="fp-schuko" viewBox="0 0 120 120">
+      <use href="#fp-frame"/>
+      <circle cx="60" cy="60" r="25" fill="#000" opacity=".08"/>
+      <circle cx="49" cy="60" r="3.6" style="fill:var(--fp-knob,#151412)"/>
+      <circle cx="71" cy="60" r="3.6" style="fill:var(--fp-knob,#151412)"/>
+      <rect x="56" y="35.5" width="8" height="4" rx="1" style="fill:var(--fp-hw,#A27C43)"/>
+      <rect x="56" y="80.5" width="8" height="4" rx="1" style="fill:var(--fp-hw,#A27C43)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="index" aria-label="Brandbook index">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Olde Worlde brandbook, back to top"><svg aria-hidden="true"><use href="#dial"/></svg>OLDE WORLDE</a>
+    <nav aria-label="Chapters">
+      <a href="#audit">01 Audit</a><a href="#strategy">02 Strategy</a><a href="#platform">03 Platform</a><a href="#logo">04 Logo</a><a href="#colour">05 Colour</a><a href="#type">06 Type</a><a href="#graphics">07 Graphics</a><a href="#voice">08 Voice</a><a href="#imagery">09 Imagery</a><a href="#applications">10 Applications</a><a href="#experience">11 Experience</a><a href="#rollout">12 Rollout</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="wrap">
+    <div class="cover-top">
+      <span class="eyebrow">Brand guidelines · Edition 1.0 · November 2026</span>
+      <span class="eyebrow">oldeworlde.eu</span>
+    </div>
+    <div class="cover-mark">
+      <h1 class="d1">Made to be<span class="row2"><em class="it" style="font-family:var(--display)">touched.</em></span></h1>
+      <svg class="cover-seal" viewBox="0 0 200 200" role="img" aria-label="Olde Worlde backstamp seal"><use href="#seal"/></svg>
+    </div>
+    <div class="cover-foot">
+      <div><span class="eyebrow">Brand</span><span>Olde Worlde</span></div>
+      <div><span class="eyebrow">Category</span><span>Porcelain switches, sockets &amp; lighting fittings</span></div>
+      <div><span class="eyebrow">Markets</span><span>Europe and the UK</span></div>
+      <div><span class="eyebrow">Status</span><span>Proposal for management review</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 AUDIT ============ -->
+<section class="chapter" id="audit">
+  <div class="wrap">
+    <div class="plate"><span class="no">§ 01</span><div class="t"><span class="meta">Audit · Where the brand stands today</span><h2 class="d2">A good product in a borrowed suit.</h2><p class="lede">The range is broad, consistent and well priced. The brand around it looks like a default store theme, so the porcelain does all the work and gets no help from anything else.</p></div></div>
+
+    <div class="facts">
+      <div><b class="num">250</b><span class="small">products in the live catalogue</span></div>
+      <div><b class="num">122</b><span class="small">in black porcelain</span></div>
+      <div><b class="num">108</b><span class="small">in white porcelain</span></div>
+      <div><b class="num">30</b><span class="small">in dark, light or natural wood</span></div>
+      <div><b class="num">£0.99–89.99</b><span class="small">price range, single items</span></div>
+    </div>
+    <p class="small" style="margin-top:var(--s3)">Source: public storefront catalogue, read 27 November 2026. Counts are by product title.</p>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">1.1</span><h3 class="d3">What we found</h3></div>
+      <div class="audit">
+        <div class="audit-row"><span class="sev high">High</span><div class="stack"><span class="h4">The identity has no owner</span><p class="small">The mark is a small gold badge (#FFD08C with #775B33) and all type is Raleway, the theme default. Nothing would identify an Olde Worlde box, email or post with the logo removed.</p></div><p>Replace with a proprietary system: the Dial symbol, a Caslon wordmark, and a palette taken from the product's own materials.</p></div>
+        <div class="audit-row"><span class="sev high">High</span><div class="stack"><span class="h4">Customer email is on another domain</span><p class="small">The site lists wecare@urbnsplyco.com. A customer paying £50 for a switch set sees a different company name at the moment of trust.</p></div><p>Move all customer mail to an @oldeworlde.eu address and keep the old one forwarding.</p></div>
+        <div class="audit-row"><span class="sev high">High</span><div class="stack"><span class="h4">The copy sells nostalgia, not the object</span><p class="small">"Echoes of the past in Every Detail" and "the enchanting charm of history" could describe any antique shop. Nothing mentions the click, the weight or the porcelain glaze.</p></div><p>Lead with touch and materials. The name already carries the nostalgia, so the rest of the copy can be plain and exact.</p></div>
+        <div class="audit-row"><span class="sev med">Medium</span><div class="stack"><span class="h4">The storefront defaults to UK and GBP on a .eu domain</span><p class="small">Of the socket titles, 52 are continental (Schuko Type F and French Type E) and 26 are UK Type G. Most of the socket range is built for continental Europe.</p></div><p>Default to EUR for EU visitors. Show plug type as the first filter on every socket collection.</p></div>
+        <div class="audit-row"><span class="sev med">Medium</span><div class="stack"><span class="h4">Product titles do the job of a spec sheet</span><p class="small">For example: "Flush Mount 1-Gang 2-Way Rocker Light Switch - Single in White Porcelain". Good for search, hard to read on a product card.</p></div><p>Split each title into a short display name and a spec line. The long title stays in the SEO title tag. See §08.</p></div>
+        <div class="audit-row"><span class="sev med">Medium</span><div class="stack"><span class="h4">Lifestyle photography is stock</span><p class="small">Image file names point to stock photo libraries. Anyone can license the same rooms.</p></div><p>Commission one shoot of real installations in three interior styles. See §09.</p></div>
+        <div class="audit-row"><span class="sev low">Low</span><div class="stack"><span class="h4">Small finish issues</span><p class="small">The promo bar is set in full capitals. "Create Your Own" sits next to "Shop (Ready-to-use)" in the menu, which is hard to scan. A blog image file is named "Procelain".</p></div><p>Covered by the voice rules and the navigation proposal in §11.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 STRATEGY ============ -->
+<section class="chapter" id="strategy">
+  <div class="wrap">
+    <div class="plate"><span class="no">§ 02</span><div class="t"><span class="meta">Strategy · Why we exist and who for</span><h2 class="d2">Bring back the pleasure of the things we touch every day.</h2></div></div>
+
+    <div class="split">
+      <div class="stack">
+        <span class="eyebrow">The insight</span>
+        <p class="lede">A light switch is the object in a house that gets touched most often, and it gets the least thought.</p>
+      </div>
+      <div class="stack">
+        <p>People restore oak floors, plaster walls and cast-iron radiators, then finish the room with a white plastic switch from the hardware store. That last plastic plate shows up in every photo of the room. Olde Worlde exists for the people who notice it.</p>
+        <p>Our category is easy to read as "vintage" or "retro", and those words bring a price ceiling and a kitsch risk with them. We position the brand on <strong>touch and material</strong>. Porcelain is cool, heavy and glazed. A toggle has a mechanical throw you can hear. Those are physical facts, they are hard to copy cheaply, and they still matter in a new-build flat as much as in a farmhouse.</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">2.1</span><h3 class="d3">Positioning statement</h3></div>
+      <p class="callout">For people building or restoring rooms with character, Olde Worlde is the porcelain switch and socket maker that turns the most-touched object in the house into a considered detail. Every piece is made from glazed porcelain or real wood, fits the sockets and wiring of the country it goes into, and can be configured part by part to suit the room.</p>
+      <p class="small">Claims to confirm before external use: wiring and certification wording (CE / UKCA marking and the applicable standards per SKU) must be signed off by compliance.</p>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">2.2</span><h3 class="d3">Four customers</h3></div>
+      <div class="grid g4">
+        <div class="card"><span class="eyebrow">Primary</span><span class="h4">The Restorer</span><p class="small">Owns or is renovating a period house or apartment, usually aged 35–60. Researches for weeks and buys a whole house's worth at once. Needs certainty about fit and finish.</p><p class="mono">Wants: matching sets, plug-type clarity</p></div>
+        <div class="card"><span class="eyebrow">Growth</span><span class="h4">The Specifier</span><p class="small">An interior designer or architect who specifies fittings for clients. Rarely installs them. Needs samples, specification sheets, lead times and trade pricing.</p><p class="mono">Wants: spec PDFs, samples, trade terms</p></div>
+        <div class="card"><span class="eyebrow">Growth</span><span class="h4">The Hospitality Fit-out</span><p class="small">Boutique hotels, cafés, bars and restaurants where guests touch every surface. Orders in volume and repeats across sites.</p><p class="mono">Wants: volume pricing, consistency, delivery dates</p></div>
+        <div class="card"><span class="eyebrow">Enabler</span><span class="h4">The Installer</span><p class="small">The electrician who fits the product, and often the person who steers the customer towards or away from a brand. Needs wiring diagrams and back-box compatibility.</p><p class="mono">Wants: diagrams, dimensions, no surprises</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">2.3</span><h3 class="d3">Where we play</h3></div>
+      <div class="split even">
+        <div class="construct">
+          <svg viewBox="0 0 320 260" role="img" aria-label="Positioning map. The horizontal axis runs from reproduction to contemporary craft; the vertical axis runs from accessible to luxury price. Olde Worlde moves from the accessible reproduction quadrant towards accessible-premium contemporary craft.">
+            <line x1="40" y1="130" x2="300" y2="130" stroke="var(--line)" stroke-width="1"/>
+            <line x1="170" y1="14" x2="170" y2="240" stroke="var(--line)" stroke-width="1"/>
+            <text x="40" y="252">REPRODUCTION / KITSCH</text><text x="300" y="252" text-anchor="end">CONTEMPORARY CRAFT</text>
+            <text x="176" y="20">LUXURY / BESPOKE</text><text x="176" y="238">ACCESSIBLE</text>
+            <circle cx="236" cy="48" r="20" fill="none" stroke="var(--muted)" stroke-dasharray="2 3"/><text x="236" y="80" text-anchor="middle">bespoke ateliers</text>
+            <circle cx="88" cy="196" r="22" fill="none" stroke="var(--muted)" stroke-dasharray="2 3"/><text x="88" y="230" text-anchor="middle">marketplace look-alikes</text>
+            <circle cx="98" cy="72" r="18" fill="none" stroke="var(--muted)" stroke-dasharray="2 3"/><text x="98" y="102" text-anchor="middle">heritage reproductions</text>
+            <circle cx="122" cy="168" r="6" fill="var(--muted)"/><text x="132" y="165" style="fill:var(--fg)">OW today</text>
+            <line x1="127" y1="163" x2="220" y2="108" stroke="var(--accent-decor)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle cx="226" cy="104" r="8" style="fill:var(--accent-decor)"/><text x="238" y="101" style="fill:var(--fg);font-size:8px">OW target</text>
+          </svg>
+        </div>
+        <div class="stack">
+          <p>Today the brand sits close to marketplace look-alikes. The product is similar and the presentation is generic, so price becomes the main reason to choose.</p>
+          <p><strong>The move:</strong> keep accessible prices (most of the range sits between £25 and £55) and take the presentation, voice and service up to the level of the bespoke ateliers. That gives us <em class="it">accessible premium</em>: the experience of a €150 switch at a third of the price.</p>
+          <p class="small">Competitor groups are shown as archetypes rather than named brands. A named competitor review is recommended as a separate exercise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 PLATFORM ============ -->
+<section class="chapter" id="platform">
+  <div class="wrap">
+    <div class="plate"><span class="no">§ 03</span><div class="t"><span class="meta">Brand platform · What we stand on</span><h2 class="d2">The name does the nostalgia. Everything else does the work.</h2><p class="lede">"Olde Worlde" is warm, memorable and a little theatrical. We keep it. If the brand leans on the theatre as well, it tips into kitsch, so everything around the name is calm, exact and modern.</p></div></div>
+
+    <div class="grid g3">
+      <div class="card"><span class="eyebrow">Purpose</span><p class="d3" style="font-size:1.5rem">Bring back the pleasure of the things we touch every day.</p></div>
+      <div class="card"><span class="eyebrow">Vision</span><p class="d3" style="font-size:1.5rem">Europe's best-known name for porcelain switches and sockets, recommended by designers and trusted by electricians.</p></div>
+      <div class="card"><span class="eyebrow">Mission</span><p class="d3" style="font-size:1.5rem">Make it simple to fit every room with switches that feel as good as they look.</p></div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">3.1</span><h3 class="d3">Brand idea and signature</h3></div>
+      <div class="split">
+        <div class="proof k" style="min-height:300px"><div class="lockup-v" style="font-size:clamp(1.6rem,4vw,2.6rem)"><svg viewBox="0 0 100 100" width="1.6em" height="1.6em" aria-hidden="true"><use href="#dial"/></svg><span class="wm">OLDE WORLDE</span><span style="font-family:var(--display);font-style:italic;letter-spacing:0;font-size:.55em;opacity:.9">Made to be touched.</span></div><span class="tag">Signature lockup</span></div>
+        <div class="stack">
+          <p class="lede"><strong style="font-weight:400;font-family:var(--display);font-size:1.5em">The proper click.</strong></p>
+          <p>This is the internal brand idea. It is the moment a porcelain toggle snaps over, or a rotary turns a quarter and lands. Everything we make, write and photograph should help someone imagine that moment before they buy.</p>
+          <p>The customer-facing line is <strong>Made to be touched.</strong> It sits under the logo on the cover, packaging, email footer and trade materials. It never appears as a headline on a product page.</p>
+          <p class="small">Alternative lines tested in this edition: "Switch on something lasting" (too punny), "Porcelain, properly" (good for social, kept as a secondary line), "The detail you touch first" (kept for trade).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">3.2</span><h3 class="d3">Values, and how they show up</h3></div>
+      <ul class="rule-list">
+        <li><span class="k">V1</span><div class="stack"><span class="h4">Honest materials</span><p class="small">We name what things are made of and never imply more. Porcelain is called porcelain, wood is called wood, and if a part is plastic we say so. Photography shows the real glaze, grain and screws.</p></div></li>
+        <li><span class="k">V2</span><div class="stack"><span class="h4">Exact, not technical</span><p class="small">Every listing answers fit, function and finish in plain words. The full specification is always one tap away and is never the first thing a shopper reads.</p></div></li>
+        <li><span class="k">V3</span><div class="stack"><span class="h4">Made for rooms, not catalogues</span><p class="small">We show products in situ and in sets, because nobody buys one switch for a house. Configuration (insert, frame, cover) is presented as design freedom.</p></div></li>
+        <li><span class="k">V4</span><div class="stack"><span class="h4">Quiet confidence</span><p class="small">No superlatives, no exclamation marks, no countdown timers. The product is good, and we show it.</p></div></li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">3.3</span><h3 class="d3">Personality: the restorer-engineer</h3></div>
+      <p>Picture the person who restores old houses for a living and also wires them. They know the history and the regulations, they speak plainly, and they enjoy the craft.</p>
+      <div class="isnot">
+        <div><span class="y">Heritage-minded</span><span class="n">not nostalgic, not "ye olde"</span></div>
+        <div><span class="y">Precise</span><span class="n">not jargon-heavy</span></div>
+        <div><span class="y">Warm</span><span class="n">not twee or cute</span></div>
+        <div><span class="y">Confident</span><span class="n">not boastful or salesy</span></div>
+        <div><span class="y">Tactile</span><span class="n">not decorative for its own sake</span></div>
+        <div><span class="y">European</span><span class="n">not only British in reference</span></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">3.4</span><h3 class="d3">Brand architecture</h3></div>
+      <p>One master brand. Product families are named for how the product is used. They are never sub-brands with their own logos.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Family</th><th>Replaces today</th><th>What it covers</th><th>Line</th></tr></thead>
+        <tbody>
+          <tr><td><strong>The Porcelain Range</strong></td><td>Flush Mounted Range</td><td>Flush-mounted switches, sockets and frames in black or white porcelain</td><td>The core.</td></tr>
+          <tr><td><strong>The Wood Range</strong></td><td>Flush Mounted Wooden</td><td>Porcelain mechanisms set in dark, light or natural wood frames</td><td>Porcelain, set in wood.</td></tr>
+          <tr><td><strong>The Surface Range</strong></td><td>Surface Mounted Range</td><td>Surface-mounted pieces for exposed wiring, stone and log walls</td><td>For walls you won't cut.</td></tr>
+          <tr><td><strong>Lighting Fittings</strong></td><td>Lamp Holders, Ceiling Roses &amp; Cups, Pulleys</td><td>Lamp holders, ceiling roses, pulleys and counterweights, insulators</td><td>The rest of the circuit.</td></tr>
+          <tr><td><strong>Build Your Own</strong></td><td>Create Your Own</td><td>Inserts, frames and covers sold separately, chosen in three steps</td><td>Your switch, part by part.</td></tr>
+          <tr><td><strong>Trade</strong></td><td>none today</td><td>Designer and installer programme: samples, spec sheets, trade pricing</td><td>The detail you touch first.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 LOGO ============ -->
+<section class="chapter" id="logo">
+  <div class="wrap">
+    <div class="plate"><span class="no">§ 04</span><div class="t"><span class="meta">Logo system · Symbol, wordmark, seal</span><h2 class="d2">A switch, turned on.</h2><p class="lede">The symbol is the Dial: a rotary switch seen from the front, set to the ON position at half past one. It is a simple circle, it is drawn from the product itself, and it works from a 16-pixel favicon to a foil stamp.</p></div></div>
+
+    <div class="grid g2">
+      <div class="proof p" style="min-height:320px"><div class="lockup-h" style="font-size:clamp(1.4rem,3.6vw,2.4rem)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#dial"/></svg><span class="wm">OLDE WORLDE</span></div><span class="tag">Primary · horizontal</span></div>
+      <div class="proof k" style="min-height:320px"><div class="lockup-v" style="font-size:clamp(1.6rem,3.6vw,2.4rem)"><svg viewBox="0 0 100 100" width="1.8em" height="1.8em" aria-hidden="true"><use href="#dial"/></svg><span class="wm">OLDE WORLDE</span><span class="desc">Porcelain switches &amp; sockets</span></div><span class="tag">Stacked · with descriptor</span></div>
+      <div class="proof b"><svg viewBox="0 0 200 200" width="190" height="190" role="img" aria-label="Backstamp seal"><use href="#seal"/></svg><span class="tag">Seal · packaging, stamps, stickers</span></div>
+      <div class="proof w"><svg viewBox="0 0 100 100" width="120" height="120" role="img" aria-label="Dial symbol"><use href="#dial"/></svg><span class="tag">Symbol · avatar, favicon, emboss</span></div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">4.1</span><h3 class="d3">Construction</h3></div>
+      <div class="split">
+        <div class="construct card" style="padding:var(--s4)">
+          <svg viewBox="0 0 220 200" role="img" aria-label="Construction drawing of the Dial: outer ring, two position ticks at 45 degrees, knob at 62 percent of the ring diameter, slot at 45 degrees.">
+            <g transform="translate(10 0)">
+              <circle cx="100" cy="100" r="93" fill="none" stroke="var(--line)" stroke-dasharray="2 3"/>
+              <line x1="100" y1="0" x2="100" y2="200" stroke="var(--line)" stroke-width=".6"/>
+              <line x1="0" y1="100" x2="200" y2="100" stroke="var(--line)" stroke-width=".6"/>
+              <line x1="20" y1="20" x2="180" y2="180" stroke="var(--line)" stroke-width=".6"/>
+              <line x1="180" y1="20" x2="20" y2="180" stroke="var(--line)" stroke-width=".6"/>
+              <svg x="0" y="0" width="200" height="200" viewBox="0 0 100 100" style="color:var(--fg);--slot:var(--surface)"><use href="#dial"/></svg>
+              <text x="104" y="9">Ø 100 u · ring 3 u</text>
+              <text x="104" y="60">knob Ø 58 u</text>
+              <text x="150" y="40">tick 45°</text>
+              <text x="122" y="142">slot 7.5 × 49 u @ 45°</text>
+            </g>
+          </svg>
+        </div>
+        <div class="stack">
+          <p>The Dial is drawn on a 100-unit square. The ring is 3 units thick. The knob is 58 units across. The two position ticks sit at 315° (OFF) and 45° (ON), and the slot always points at ON.</p>
+          <p>The wordmark is OLDE WORLDE in Libre Caslon Display capitals, tracked at +200. In the horizontal lockup the symbol is 1.25× the cap height, and the space between symbol and wordmark is 0.5× the symbol width.</p>
+          <p><strong>Production note.</strong> The wordmark in these files is set in live type. Before print or trademark filing, a type designer should outline it, correct the spacing of the pair "LD" and both "E"s optically, and draw a heavier cut for sizes under 20 px. A trademark search is required before registration.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">4.2</span><h3 class="d3">Clear space and minimum size</h3></div>
+      <div class="grid g3">
+        <div class="card"><span class="eyebrow">Clear space</span><p>Keep a margin equal to the diameter of the knob (0.58 × symbol height) on every side. Nothing else goes inside it, including text, edges and other logos.</p></div>
+        <div class="card"><span class="eyebrow">Minimum size</span><p class="num">Horizontal lockup: 28 mm / 110 px wide.<br>Symbol alone: 6 mm / 16 px.<br>Seal: 18 mm / 72 px, or the ring text won't read.</p></div>
+        <div class="card"><span class="eyebrow">Approved grounds</span><p>Kiln, Porcelain, Brass, Walnut, Bottle and Oxblood, or a calm area of a photograph. Use the logo in a single colour only: Kiln, Porcelain or Brass.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">4.3</span><h3 class="d3">Never do this</h3></div>
+      <div class="misuse">
+        <figure><div class="proof p"><div class="lockup-h" style="font-size:1.1rem;transform:scaleX(1.35)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#dial"/></svg><span class="wm">OLDE WORLDE</span></div></div><figcaption>Don't stretch or condense it.</figcaption></figure>
+        <figure><div class="proof p"><div class="lockup-h" style="font-size:1.1rem;color:#C0392B"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#dial"/></svg><span class="wm" style="color:#2E86C1">OLDE WORLDE</span></div></div><figcaption>Don't recolour it outside the palette or use two colours.</figcaption></figure>
+        <figure><div class="proof p"><div class="lockup-h" style="font-size:1.1rem"><svg viewBox="0 0 100 100" aria-hidden="true" style="transform:rotate(-90deg)"><use href="#dial"/></svg><span class="wm">OLDE WORLDE</span></div></div><figcaption>Don't rotate the Dial. It always reads ON.</figcaption></figure>
+        <figure><div class="proof p"><div class="lockup-h" style="font-size:1.1rem"><span class="wm" style="font-family:'Brush Script MT',cursive;letter-spacing:0;font-size:1.4em">Ye Olde Worlde</span></div></div><figcaption>Don't add "Ye", script fonts or faux-aged effects.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 COLOUR ============ -->
+<section class="chapter" id="colour">
+  <div class="wrap">
+    <div class="plate"><span class="no">§ 05</span><div class="t"><span class="meta">Colour · Taken from the product</span><h2 class="d2">Fired, oiled, polished.</h2><p class="lede">Every colour in the palette is a material the range is made from or wired with: two porcelain glazes, the brass of the terminals, the wood of the frames, and the cloth-braided cable used in period installations.</p></div></div>
+
+    <div class="swatches">
+      <div class="sw big"><div class="chip" style="background:var(--c-kiln);color:var(--c-porcelain)"><span class="role">Core · glaze</span><span class="nm">Kiln</span></div><dl><dt>HEX</dt><dd>#151412 <button class="copy-btn" data-copy="#151412">Copy</button></dd><dt>RGB</dt><dd>21 20 18</dd><dt>CMYK</dt><dd>0 5 14 92</dd><dt>PMS</dt><dd>Black 6 C</dd></dl></div>
+      <div class="sw big"><div class="chip" style="background:var(--c-porcelain);color:var(--c-kiln);border-bottom:1px solid #D9D7D0"><span class="role">Core · glaze</span><span class="nm">Porcelain</span></div><dl><dt>HEX</dt><dd>#F2F2EE <button class="copy-btn" data-copy="#F2F2EE">Copy</button></dd><dt>RGB</dt><dd>242 242 238</dd><dt>CMYK</dt><dd>2 1 3 0</dd><dt>Print</dt><dd>Uncoated bright white stock, no ink</dd></dl></div>
+      <div class="sw big"><div class="chip" style="background:var(--c-brass);color:var(--c-kiln)"><span class="role">Accent · hardware</span><span class="nm">Brass</span></div><dl><dt>HEX</dt><dd>#A27C43 <button class="copy-btn" data-copy="#A27C43">Copy</button></dd><dt>RGB</dt><dd>162 124 67</dd><dt>CMYK</dt><dd>20 38 76 14</dd><dt>PMS</dt><dd>7562 C · foil: matte gold</dd></dl></div>
+    </div>
+    <div class="swatches" style="margin-top:var(--s4)">
+      <div class="sw"><div class="chip" style="background:var(--c-walnut);color:var(--c-porcelain)"><span class="role">Material · frame</span><span class="nm">Walnut</span></div><dl><dt>HEX</dt><dd>#4A3328 <button class="copy-btn" data-copy="#4A3328">Copy</button></dd><dt>RGB</dt><dd>74 51 40</dd><dt>PMS</dt><dd>4625 C</dd></dl></div>
+      <div class="sw"><div class="chip" style="background:var(--c-oxblood);color:var(--c-porcelain)"><span class="role">Cable · braid</span><span class="nm">Oxblood</span></div><dl><dt>HEX</dt><dd>#74302A <button class="copy-btn" data-copy="#74302A">Copy</button></dd><dt>RGB</dt><dd>116 48 42</dd><dt>PMS</dt><dd>7623 C</dd></dl></div>
+      <div class="sw"><div class="chip" style="background:var(--c-bottle);color:var(--c-porcelain)"><span class="role">Cable · braid</span><span class="nm">Bottle</span></div><dl><dt>HEX</dt><dd>#22403A <button class="copy-btn" data-copy="#22403A">Copy</button></dd><dt>RGB</dt><dd>34 64 58</dd><dt>PMS</dt><dd>5605 C</dd></dl></div>
+      <div class="sw"><div class="chip" style="background:var(--c-slate);color:var(--c-porcelain)"><span class="role">Cable · braid</span><span class="nm">Slate</span></div><dl><dt>HEX</dt><dd>#3D5163 <button class="copy-btn" data-copy="#3D5163">Copy</button></dd><dt>RGB</dt><dd>61 81 99</dd><dt>PMS</dt><dd>7545 C</dd></dl></div>
+      <div class="sw"><div class="chip" style="background:var(--c-graphite);color:var(--c-porcelain)"><span class="role">Neutral · text</span><span class="nm">Graphite</span></div><dl><dt>HEX</dt><dd>#6B675F <button class="copy-btn" data-copy="#6B675F">Copy</button></dd><dt>RGB</dt><dd>107 103 95</dd><dt>PMS</dt><dd>Warm Gray 10 C</dd></dl></div>
+    </div>
+    <p class="small" style="margin-top:var(--s3)">Pantone and CMYK values are the nearest matches. Confirm them against a physical swatch book and a press proof before the first print run.</p>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">5.1</span><h3 class="d3">Proportion</h3></div>
+      <p>The range is black and white porcelain, so the brand is too. Brass is the polish on the screw, so keep it small. The cable colours are for seasonal campaigns, collection codes and packaging inserts, never for the core identity.</p>
+      <div class="ratio" role="img" aria-label="Colour proportion: Porcelain 50 percent, Kiln 35 percent, Walnut 7 percent, Brass 5 percent, cable colours 3 percent">
+        <span style="flex:50;background:var(--c-porcelain);color:var(--c-kiln)">Porcelain 50</span>
+        <span style="flex:35;background:var(--c-kiln);color:var(--c-porcelain)">Kiln 35</span>
+        <span style="flex:7;background:var(--c-walnut);color:var(--c-porcelain)">7</span>
+        <span style="flex:5;background:var(--c-brass);color:var(--c-kiln)">5</span>
+        <span style="flex:1;background:var(--c-oxblood)"></span><span style="flex:1;background:var(--c-bottle)"></span><span style="flex:1;background:var(--c-slate)"></span>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">5.2</span><h3 class="d3">Text pairs (WCAG)</h3></div>
+      <div class="tbl-wrap"><table class="pairs">
+        <thead><tr><th>Pair</th><th>Text on ground</th><th class="num">Contrast</th><th>Use for</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pair-chip" style="background:#F2F2EE;color:#151412">Aa</span></td><td>Kiln on Porcelain</td><td class="num ok">16.4 : 1</td><td>All text</td></tr>
+          <tr><td><span class="pair-chip" style="background:#151412;color:#F2F2EE">Aa</span></td><td>Porcelain on Kiln</td><td class="num ok">16.4 : 1</td><td>All text</td></tr>
+          <tr><td><span class="pair-chip" style="background:#F2F2EE;color:#6B675F">Aa</span></td><td>Graphite on Porcelain</td><td class="num ok">5.0 : 1</td><td>Secondary text, captions</td></tr>
+          <tr><td><span class="pair-chip" style="background:#F2F2EE;color:#7A5C2E">Aa</span></td><td>Brass Deep (#7A5C2E) on Porcelain</td><td class="num ok">5.5 : 1</td><td>Links and accent text on light grounds</td></tr>
+          <tr><td><span class="pair-chip" style="background:#F2F2EE;color:#A27C43">Aa</span></td><td>Brass on Porcelain</td><td class="num no-ok">3.4 : 1</td><td>Large display text (24 px+) and graphics only</td></tr>
+          <tr><td><span class="pair-chip" style="background:#151412;color:#C9A46A">Aa</span></td><td>Brass Light (#C9A46A) on Kiln</td><td class="num ok">7.9 : 1</td><td>Accent text and buttons on dark grounds</td></tr>
+          <tr><td><span class="pair-chip" style="background:#A27C43;color:#151412">Aa</span></td><td>Kiln on Brass</td><td class="num ok">4.8 : 1</td><td>Labels and buttons</td></tr>
+          <tr><td><span class="pair-chip" style="background:#4A3328;color:#F2F2EE">Aa</span></td><td>Porcelain on Walnut</td><td class="num ok">10.4 : 1</td><td>All text</td></tr>
+          <tr><td><span class="pair-chip" style="background:#22403A;color:#F2F2EE">Aa</span></td><td>Porcelain on Bottle / Oxblood / Slate</td><td class="num ok">10.1 / 8.5 / 7.3 : 1</td><td>All text</td></tr>
+          <tr><td><span class="pair-chip" style="background:#151412;color:#6B675F">Aa</span></td><td>Graphite on Kiln</td><td class="num no-ok">3.3 : 1</td><td>Avoid for text. Use #A39E94 instead.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 TYPE ============ -->
+<section class="chapter" id="type">
+  <div class="wrap">
+    <div class="plate"><span class="no">§ 06</span><div class="t"><span class="meta">Typography · Three faces, three jobs</span><h2 class="d2">Set like a maker's catalogue.</h2><p class="lede">Caslon was the type of English printing for two hundred years and still reads as crafted rather than antique. A clean grotesque does the everyday work, and a monospace sets specifications the way they are stamped on the back of a fitting.</p></div></div>
+
+    <div class="grid g3">
+      <div class="specimen"><span class="eyebrow">Display · Libre Caslon Display</span><span class="big" style="font-family:var(--display)">Aa</span><p class="small">Headlines, the wordmark, product names. Regular weight only, and never smaller than 24 px. Italic (from Libre Caslon Text) is reserved for the signature line and single-word emphasis.</p></div>
+      <div class="specimen"><span class="eyebrow">Text · Instrument Sans</span><span class="big" style="font-family:var(--sans);font-weight:500">Aa</span><p class="small">Body copy, UI, buttons, navigation. Use 400, 500 and 600. Sentence case everywhere, including buttons.</p></div>
+      <div class="specimen"><span class="eyebrow">Specification · IBM Plex Mono</span><span class="big" style="font-family:var(--mono)">Aa</span><p class="small">Spec lines, SKUs, prices in tables, labels and eyebrows. Capitals tracked at +100 for labels. Use it for data, never for sentences.</p></div>
+    </div>
+    <p class="small" style="margin-top:var(--s3)">All three families are free under the SIL Open Font License, which covers web, print, packaging and commercial use. Fallback: Georgia, system sans, system mono.</p>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">6.1</span><h3 class="d3">Scale</h3></div>
+      <div class="scale">
+        <div><span class="mono">D1 · 96/88</span><span style="font-family:var(--display);font-size:clamp(2.4rem,6vw,4.5rem);line-height:1">Made to be touched.</span></div>
+        <div><span class="mono">D2 · 64/64</span><span style="font-family:var(--display);font-size:clamp(2rem,4.5vw,3.3rem);line-height:1">The Porcelain Range</span></div>
+        <div><span class="mono">D3 · 40/44</span><span style="font-family:var(--display);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.1">Rotary Switch, Black Porcelain</span></div>
+        <div><span class="mono">Lead · 22/33</span><span style="font-family:var(--serif);font-size:1.3rem">A quarter turn, a clean click, and the room is lit.</span></div>
+        <div><span class="mono">Body · 16/26</span><span>Fits a standard 60 mm European back box. Supplied with insert, frame and cover, ready to install.</span></div>
+        <div><span class="mono">Label · 12/16</span><span class="mono" style="letter-spacing:.12em;text-transform:uppercase">Flush · 1-gang · 2-way · insert + cover</span></div>
+      </div>
+      <p class="small">The back-box figure above is a sample line. Confirm dimensions for each SKU before publishing.</p>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">6.2</span><h3 class="d3">Character set</h3></div>
+      <p class="alphabet" style="font-family:var(--display)">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789 £€ &amp;</p>
+      <p class="small">Check the Lithuanian, Polish, Czech and German diacritics (ą č ę ė į š ų ū ž ł ř ß) in every face before a market launch. Instrument Sans and IBM Plex Mono cover them. Test Libre Caslon Display headlines for each language.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 GRAPHICS ============ -->
+<section class="chapter" id="graphics">
+  <div class="wrap">
+    <div class="plate"><span class="no">§ 07</span><div class="t"><span class="meta">Graphic language · Plate, stamp, cable</span><h2 class="d2">Three devices, all from the product.</h2></div></div>
+
+    <div class="grid g3">
+      <div class="stack"><div class="proof p" style="min-height:240px"><svg viewBox="0 0 200 160" width="100%" style="max-width:240px" aria-hidden="true"><rect x="20" y="10" width="160" height="140" rx="22" fill="none" stroke="#151412" stroke-width="1.5"/><text x="100" y="72" text-anchor="middle" font-family="Libre Caslon Display, serif" font-size="22" fill="#151412">The</text><text x="100" y="98" text-anchor="middle" font-family="Libre Caslon Display, serif" font-size="22" fill="#151412">Wood Range</text></svg></div><span class="h4">The Plate</span><p class="small">A rounded rectangle at the same corner radius as a switch frame (14% of the short side). Use it to frame headlines, prices and product crops. It always has a hairline stroke and is never filled with a gradient.</p></div>
+      <div class="stack"><div class="proof k" style="min-height:240px"><div style="border:1px solid #CFCBC2;padding:.9rem 1.1rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;line-height:1.8;text-transform:uppercase;color:#CFCBC2;display:grid;grid-template-columns:auto auto;gap:0 1.2rem"><span style="color:#A39E94">Model</span><span>Rotary · 2-way</span><span style="color:#A39E94">Finish</span><span>Black porcelain</span><span style="color:#A39E94">Mount</span><span>Flush</span><span style="color:#A39E94">Ref</span><span>OW-RT-2W-BK</span></div></div><span class="h4">The Stamp</span><p class="small">A spec plate set in Plex Mono capitals inside a hairline box, like the markings on the back of a fitting. Use it on packaging, product pages, social captions and spec sheets. The SKU code shown is an example format.</p></div>
+      <div class="stack"><div class="proof p" style="min-height:240px"><svg viewBox="0 0 240 120" width="100%" aria-hidden="true"><defs><pattern id="braid" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="#74302A"/><rect x="6" width="6" height="12" fill="#5A241F"/></pattern></defs><path d="M-5 80 C 50 80, 70 30, 120 40 S 190 90, 245 50" fill="none" stroke="url(#braid)" stroke-width="10" stroke-linecap="round"/></svg></div><span class="h4">The Cable</span><p class="small">One continuous braided line in a cable colour, used to join two things: a step to the next step, a product to its frame. Use it once per layout at most. It is the only illustrative flourish in the system.</p></div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">7.1</span><h3 class="d3">Product drawings</h3></div>
+      <p>Flat, front-on drawings of each mechanism for filters, the configurator and packaging. Each drawing uses the same 120-unit frame, the same light from the upper left, and real finishes.</p>
+      <div class="fp-row" style="--fp-frame:#FBFBF8;--fp-insert:#F4F3EF;--fp-edge:#CFCBC2;--fp-hw:#A27C43;--fp-knob:#151412">
+        <figure><svg class="fp" viewBox="0 0 120 120" role="img" aria-label="Toggle switch"><use href="#fp-toggle"/></svg><figcaption>Toggle</figcaption></figure>
+        <figure><svg class="fp" viewBox="0 0 120 120" role="img" aria-label="Rotary switch"><use href="#fp-rotary"/></svg><figcaption>Rotary</figcaption></figure>
+        <figure><svg class="fp" viewBox="0 0 120 120" role="img" aria-label="Rocker switch"><use href="#fp-rocker"/></svg><figcaption>Rocker</figcaption></figure>
+        <figure><svg class="fp" viewBox="0 0 120 120" role="img" aria-label="Push-button switch"><use href="#fp-push"/></svg><figcaption>Push button</figcaption></figure>
+        <figure><svg class="fp" viewBox="0 0 120 120" role="img" aria-label="Schuko socket"><use href="#fp-schuko"/></svg><figcaption>Schuko (Type F)</figcaption></figure>
+      </div>
+      <div class="fp-row" style="--fp-frame:#4A3328;--fp-insert:#1E1D1B;--fp-edge:#2C201A;--fp-hw:#C9A46A;--fp-knob:#F2F2EE;margin-top:var(--s4)">
+        <figure><svg class="fp" viewBox="0 0 120 120" aria-hidden="true"><use href="#fp-toggle"/></svg><figcaption>Black porcelain, dark wood</figcaption></figure>
+        <figure><svg class="fp" viewBox="0 0 120 120" aria-hidden="true"><use href="#fp-rotary"/></svg><figcaption>Black porcelain, dark wood</figcaption></figure>
+        <figure style="--fp-frame:#B48A5E;--fp-edge:#8E6B47"><svg class="fp" viewBox="0 0 120 120" aria-hidden="true"><use href="#fp-rocker"/></svg><figcaption>Black porcelain, light wood</figcaption></figure>
+        <figure style="--fp-frame:#1E1D1B;--fp-edge:#3A3834"><svg class="fp" viewBox="0 0 120 120" aria-hidden="true"><use href="#fp-push"/></svg><figcaption>Black porcelain</figcaption></figure>
+        <figure style="--fp-frame:#1E1D1B;--fp-edge:#3A3834"><svg class="fp" viewBox="0 0 120 120" aria-hidden="true"><use href="#fp-schuko"/></svg><figcaption>Black porcelain</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">7.2</span><h3 class="d3">Icons</h3></div>
+      <p>Drawn on a 24-unit grid with a 1.5-unit stroke, round caps and no fills. They are used for navigation, filters and the installation guide.</p>
+      <div class="icons">
+        <figure><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="2"/><path d="M12 12 11 6"/></svg><figcaption>Toggle</figcaption></figure>
+        <figure><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="5"/><path d="m9.5 14.5 5-5"/></svg><figcaption>Rotary</figcaption></figure>
+        <figure><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="9" y="7" width="6" height="10" rx="1"/><path d="M9 12h6"/></svg><figcaption>Rocker</figcaption></figure>
+        <figure><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="1.8"/><circle cx="12" cy="15" r="1.8"/></svg><figcaption>Push button</figcaption></figure>
+        <figure><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="5.5"/><circle cx="9.8" cy="12" r=".7"/><circle cx="14.2" cy="12" r=".7"/></svg><figcaption>Socket</figcaption></figure>
+        <figure><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="8" y="8" width="8" height="3" rx=".6"/><rect x="9.5" y="13" width="5" height="3" rx="1.5"/></svg><figcaption>USB</figcaption></figure>
+        <figure><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v5l-1.5 2h-5L8 8z"/><path d="M9.5 10v3h5v-3"/><path d="M12 13v2"/><path d="M8.5 15h7l-1 6h-5z"/></svg><figcaption>Lamp holder</figcaption></figure>
+        <figure><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="9" r="2"/><path d="M12 15v6"/></svg><figcaption>Ceiling rose</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 VOICE ============ -->
+<section class="chapter" id="voice">
+  <div class="wrap">
+    <div class="plate"><span class="no">§ 08</span><div class="t"><span class="meta">Verbal identity · How we write</span><h2 class="d2">Say what it is, what it does, and how it feels.</h2><p class="lede">We write like the restorer-engineer talks: short sentences, real nouns, one sensory detail, then the facts. British English throughout. "You" for the customer, "we" for the company.</p></div></div>
+
+    <ul class="rule-list">
+      <li><span class="k">R1</span><div class="stack"><span class="h4">Lead with touch, then the fact</span><p class="small">Do: "A heavy toggle with a clean click. 2-way, flush mount." Don't: "Experience the timeless allure of vintage elegance."</p></div></li>
+      <li><span class="k">R2</span><div class="stack"><span class="h4">Name the material every time</span><p class="small">Do: "Black porcelain, dark oak frame." Don't: "Premium finish." Only write "oak" if it is oak; otherwise "dark wood".</p></div></li>
+      <li><span class="k">R3</span><div class="stack"><span class="h4">One idea per sentence, under 20 words</span><p class="small">Product descriptions run 40–80 words. Collection intros run 25–40 words. Headlines run 2–6 words.</p></div></li>
+      <li><span class="k">R4</span><div class="stack"><span class="h4">Make the history concrete</span><p class="small">Do: "The rotary switch was standard in European homes before the rocker took over." Don't: "Echoes of the past", "bygone era", "enchanting charm".</p></div></li>
+      <li><span class="k">R5</span><div class="stack"><span class="h4">No shouting</span><p class="small">No full-capital sentences, no exclamation marks, no "!!!", no fake urgency. Capitals are only for Plex Mono labels.</p></div></li>
+      <li><span class="k">R6</span><div class="stack"><span class="h4">Claim only what we can prove</span><p class="small">No "best", "No.1", "award-winning", "handmade" or "made in [country]" without written proof on file. Certification wording comes from compliance.</p></div></li>
+    </ul>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">8.1</span><h3 class="d3">Rewrites from the current site</h3></div>
+      <div class="before-after">
+        <div class="ba"><span class="eyebrow">Home hero</span><div class="was">Echoes of the past in Every Detail. Step into a world where the beauty of vintage craftsmanship meets modern elegance.</div><div class="now"><strong>Made to be touched.</strong>Porcelain switches and sockets with a proper click. Choose toggle, rotary or rocker, then set it in porcelain or wood.</div></div>
+        <div class="ba"><span class="eyebrow">Collection</span><div class="was">Experience the Timeless Allure of Our Most Popular Pieces</div><div class="now"><strong>Most chosen</strong>The switches people come back for when they do the next room.</div></div>
+        <div class="ba"><span class="eyebrow">Promo bar</span><div class="was">BLACK FRIDAY WEEK 15% DISCOUNT ON ALL ORDERS (AUTOMATICALLY APPLIES IN CHECKOUT)</div><div class="now"><strong>15% off everything this week</strong>Taken off at checkout. No code needed.</div></div>
+        <div class="ba"><span class="eyebrow">About</span><div class="was">Born from a deep love for the past… bringing the enchanting charm of history into contemporary homes around the globe.</div><div class="now"><strong>Why porcelain</strong>We started Olde Worlde because the switch is the thing you touch most in a house, and it is usually the cheapest thing in it. Porcelain is cool, heavy and glazed, and it lasts. [Add: where you are based, who designs the range and since when, using facts only.]</div></div>
+        <div class="ba"><span class="eyebrow">Product</span><div class="was">Flush Mount Crossing / Intermediate Rotary Light Switch Insert - Single in Black Porcelain</div><div class="now"><strong>Rotary Switch, Intermediate</strong>A quarter turn and a firm stop. Black glazed porcelain with a contrasting slot. For the middle switch where three or more control one light.</div></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">8.2</span><h3 class="d3">Product naming</h3></div>
+      <div class="split">
+        <div class="name-anatomy">
+          <span class="eyebrow">Product card and page</span>
+          <span class="n1">Toggle Switch, 2-Way</span>
+          <span class="n2">FLUSH · 1-GANG · BLACK PORCELAIN · INSERT + COVER</span>
+          <div class="anno"><span>Mechanism</span><span>Function</span><span>Mount</span><span>Gangs</span><span>Finish</span><span>Parts included</span></div>
+        </div>
+        <div class="stack">
+          <p><strong>Display name:</strong> [Mechanism] [Product], [Function]. Use at most four words.</p>
+          <p><strong>Spec line:</strong> [Mount] · [Gangs] · [Finish] · [Parts], in Plex Mono capitals.</p>
+          <p><strong>SEO title:</strong> keep today's long title, but in the page title tag and product feed only.</p>
+          <p><strong>Finishes:</strong> always "Black Porcelain", "White Porcelain", "Dark Wood", "Light Wood" or "Natural Wood". Don't use "Ebony", "Ivory" or "Cream".</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">8.3</span><h3 class="d3">House style and glossary</h3></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Term</th><th>We write</th><th>Meaning, in customer words</th></tr></thead>
+        <tbody>
+          <tr><td>Brand name</td><td>Olde Worlde</td><td>Two words, both capitalised. Never "OldeWorlde", "Olde World" or "Ye Olde".</td></tr>
+          <tr><td>Gang</td><td>1-gang, 2-gang</td><td>How many switches or sockets sit on one plate.</td></tr>
+          <tr><td>Way</td><td>1-way, 2-way, intermediate</td><td>How many switches control one light: one place, two places, or three or more.</td></tr>
+          <tr><td>Insert</td><td>insert</td><td>The working mechanism that goes into the wall box.</td></tr>
+          <tr><td>Frame / Cover</td><td>frame, cover</td><td>The surround that sits against the wall, and the centre plate around the mechanism.</td></tr>
+          <tr><td>Flush / Surface</td><td>flush mount, surface mount</td><td>Set into the wall, or fixed on top of it for exposed wiring.</td></tr>
+          <tr><td>Plug types</td><td>Schuko (Type F), French (Type E), UK (Type G)</td><td>Germany and most of Europe; France and Belgium; UK and Ireland.</td></tr>
+          <tr><td>Prices</td><td>£34.99 / €39.99</td><td>Symbol before the number, two decimals, no "from" unless there are variants.</td></tr>
+          <tr><td>Measurements</td><td>60 mm, 86 × 86 mm</td><td>Metric, with a space before the unit and a true multiplication sign.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 IMAGERY ============ -->
+<section class="chapter" id="imagery">
+  <div class="wrap">
+    <div class="plate"><span class="no">§ 09</span><div class="t"><span class="meta">Photography and art direction</span><h2 class="d2">One light, one wall, one hand.</h2><p class="lede">Three kinds of picture, always lit by a single raking window light so that the glaze shines and the wall texture shows. No stock rooms, no sepia, no props that pretend to be old.</p></div></div>
+
+    <div class="grid g3">
+      <div class="stack">
+        <div class="shot"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7E3DA"/><stop offset="1" stop-color="#B9B1A2"/></linearGradient></defs><rect width="400" height="500" fill="url(#g1)"/><g transform="translate(130 170)" style="--fp-frame:#FBFBF8;--fp-insert:#F4F3EF;--fp-edge:#CFCBC2;--fp-hw:#A27C43;--fp-knob:#151412"><svg width="140" height="140" viewBox="0 0 120 120"><use href="#fp-rotary"/></svg></g><ellipse cx="205" cy="330" rx="80" ry="10" fill="#000" opacity=".12"/></svg><span class="lbl" style="color:#151412">A · Object</span></div>
+        <span class="h4">Object</span><p class="small">The product alone, front-on or at 30°, on limewash, plaster, slate or stone. Use 4:5 for the shop and 1:1 for marketplaces. The shadow falls to the lower right.</p>
+      </div>
+      <div class="stack">
+        <div class="shot"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="500" fill="#2A2623"/><rect x="0" y="0" width="400" height="500" fill="url(#g1)" opacity=".12"/><g transform="translate(110 150)" style="--fp-frame:#4A3328;--fp-insert:#1E1D1B;--fp-edge:#2C201A;--fp-hw:#C9A46A;--fp-knob:#F2F2EE"><svg width="180" height="180" viewBox="0 0 120 120"><use href="#fp-toggle"/></svg></g><path d="M400 210 C 330 200, 290 215, 262 228 C 250 234, 240 246, 236 258 C 246 262, 262 258, 274 252 L 400 260 Z" fill="#C79A7A"/><path d="M400 238 C 340 238, 300 250, 272 262 L 400 290Z" fill="#B38665"/></svg><span class="lbl">B · Hand</span></div>
+        <span class="h4">Hand</span><p class="small">The moment of touch: a hand turning a rotary or pushing a toggle, cropped at the wrist. No faces, no rings, no manicure. This is where "Made to be touched" is shown rather than said.</p>
+      </div>
+      <div class="stack">
+        <div class="shot"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="500" fill="#D9D2C4"/><rect x="0" y="330" width="400" height="170" fill="#4A3328"/><rect x="0" y="322" width="400" height="10" fill="#3A281F"/><rect x="250" y="60" width="120" height="260" fill="#EFEBE3" opacity=".6"/><g transform="translate(70 190)" style="--fp-frame:#FBFBF8;--fp-insert:#F4F3EF;--fp-edge:#CFCBC2;--fp-hw:#A27C43;--fp-knob:#151412"><svg width="60" height="60" viewBox="0 0 120 120"><use href="#fp-toggle"/></svg></g><path d="M100 0 V 120" stroke="#74302A" stroke-width="3"/><circle cx="100" cy="128" r="10" fill="#151412"/></svg><span class="lbl" style="color:#151412">C · Room</span></div>
+        <span class="h4">Room</span><p class="small">Real installs in three settings: a European apartment with plaster and herringbone, a farmhouse kitchen with tile, and a hospitality interior. The switch sits in the lower third with space left for copy.</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:var(--s3)">The tiles above are layout diagrams, not photographs.</p>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">9.1</span><h3 class="d3">Launch shot list</h3></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>#</th><th>Shot</th><th>Type</th><th>Ratio</th><th>Used on</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Rotary in black porcelain on limewash, raking light</td><td>Object</td><td>4:5, 16:9</td><td>Home hero, social</td></tr>
+          <tr><td class="num">2</td><td>Hand flicking a white toggle, dark wood frame</td><td>Hand</td><td>4:5, 9:16</td><td>Home, Reels/Stories, ads</td></tr>
+          <tr><td class="num">3</td><td>Full set (switch + Schuko + USB) along a skirting line</td><td>Room</td><td>16:9</td><td>Collection header</td></tr>
+          <tr><td class="num">4</td><td>Exploded view: insert, frame, cover on slate</td><td>Object</td><td>1:1</td><td>Build Your Own, packaging</td></tr>
+          <tr><td class="num">5</td><td>Back of the fitting with terminals and cloth cable</td><td>Object</td><td>4:5</td><td>Trade, installer guide</td></tr>
+          <tr><td class="num">6</td><td>Café wall with two switches and a pendant on braided cable</td><td>Room</td><td>3:2</td><td>Trade, hospitality page</td></tr>
+          <tr><td class="num">7</td><td>Every product: front, 30°, and in hand for scale</td><td>Object</td><td>1:1, white #F2F2EE</td><td>All product pages, marketplaces</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">9.2</span><h3 class="d3">AI image prompt block</h3></div>
+      <p>Paste this block into every AI image prompt for moodboards, ad concepts and backgrounds. For product imagery, always pass a real product photo as the reference image, so the product itself is never invented. AI images are for concepts and backgrounds only. Product pages use real photography.</p>
+      <div style="display:flex;justify-content:flex-end"><button class="copy-btn" data-copy-target="promptblock">Copy block</button></div>
+<pre class="block" id="promptblock">BRAND PROMPT BLOCK: Olde Worlde
+Palette: Kiln #151412 (dark grounds), Porcelain #F2F2EE (light grounds), Brass #A27C43 (one small accent per frame), Walnut #4A3328 (wood)
+Style: single raking window light from the left, glazed porcelain highlights, limewashed plaster walls, close crops at hand height, matte stone and oiled wood
+Imagery: photography; porcelain switches and sockets on real walls; subject off-centre in a third with calm negative space for text
+Mood: calm, tactile, exact
+Avoid: text, logos, watermarks, sepia or faux-aged filters, cobwebs, clutter, chrome, glossy plastic, other brands' marks, living artists' styles</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 APPLICATIONS ============ -->
+<section class="chapter" id="applications">
+  <div class="wrap">
+    <div class="plate"><span class="no">§ 10</span><div class="t"><span class="meta">Applications · The system at work</span><h2 class="d2">From the homepage to the box.</h2></div></div>
+
+    <div class="app">
+      <span class="eyebrow">10.1 · Website, home hero</span>
+      <div class="frame site">
+        <div class="bar"><div class="lockup-h" style="font-size:.95rem"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#dial"/></svg><span class="wm">OLDE WORLDE</span></div><div class="links"><span>Switches</span><span>Sockets</span><span>Lighting</span><span>Build your own</span><span>Trade</span></div><span class="mono" style="color:#A39E94">EUR € · Basket 0</span></div>
+        <div class="hero">
+          <div><span class="mono" style="letter-spacing:.12em;color:#C9A46A">THE PORCELAIN RANGE</span><h3 style="margin-top:.8rem">Made to be<br>touched.</h3><p>Porcelain switches and sockets with a proper click. Choose toggle, rotary or rocker, then set it in porcelain or wood.</p><div class="btns"><a class="btn brass" href="#applications">Shop switches</a><a class="btn ghost" href="#applications">Build your own</a></div></div>
+          <div class="wall"><svg viewBox="0 0 120 120" style="--fp-frame:#1E1D1B;--fp-insert:#151412;--fp-edge:#2E2C29;--fp-hw:#C9A46A;--fp-knob:#F2F2EE" aria-hidden="true"><use href="#fp-rotary"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app" style="margin-top:var(--s7)">
+      <span class="eyebrow">10.2 · Product cards</span>
+      <div class="pcards">
+        <div class="pcard"><div class="img" style="--fp-frame:#FBFBF8;--fp-insert:#F4F3EF;--fp-edge:#CFCBC2;--fp-hw:#A27C43;--fp-knob:#151412"><svg class="fp" viewBox="0 0 120 120" aria-hidden="true"><use href="#fp-toggle"/></svg></div><div class="body"><span class="t">Toggle Switch, 2-Way</span><span class="s">FLUSH · 1-GANG · WHITE PORCELAIN</span><div class="dots" aria-label="Also in black porcelain"><i style="background:#F2F2EE"></i><i style="background:#151412"></i></div><div class="pr"><span>£29.99</span><span>In stock</span></div></div></div>
+        <div class="pcard"><div class="img dark" style="--fp-frame:#1E1D1B;--fp-insert:#151412;--fp-edge:#3A3834;--fp-hw:#C9A46A;--fp-knob:#F2F2EE"><svg class="fp" viewBox="0 0 120 120" aria-hidden="true"><use href="#fp-rotary"/></svg></div><div class="body"><span class="t">Rotary Switch, Intermediate</span><span class="s">FLUSH · 1-GANG · BLACK PORCELAIN</span><div class="dots"><i style="background:#151412"></i><i style="background:#F2F2EE"></i></div><div class="pr"><span>£34.99</span><span>In stock</span></div></div></div>
+        <div class="pcard"><div class="img" style="--fp-frame:#4A3328;--fp-insert:#F4F3EF;--fp-edge:#2C201A;--fp-hw:#A27C43;--fp-knob:#151412"><svg class="fp" viewBox="0 0 120 120" aria-hidden="true"><use href="#fp-schuko"/></svg></div><div class="body"><span class="t">Schuko Socket</span><span class="s">FLUSH · TYPE F · WHITE PORCELAIN · DARK WOOD</span><div class="dots"><i style="background:#4A3328"></i><i style="background:#B48A5E"></i></div><div class="pr"><span>£39.99</span><span>In stock</span></div></div></div>
+        <div class="pcard"><div class="img" style="--fp-frame:#FBFBF8;--fp-insert:#F4F3EF;--fp-edge:#CFCBC2;--fp-hw:#A27C43;--fp-knob:#151412"><svg class="fp" viewBox="0 0 120 120" aria-hidden="true"><use href="#fp-push"/></svg></div><div class="body"><span class="t">Push-Button Switch</span><span class="s">FLUSH · MOMENTARY · WHITE PORCELAIN</span><div class="dots"><i style="background:#F2F2EE"></i><i style="background:#151412"></i></div><div class="pr"><span>£34.99</span><span>In stock</span></div></div></div>
+      </div>
+      <p class="small">Prices shown are from the current catalogue for comparable items. Stock labels are illustrative.</p>
+    </div>
+
+    <div class="app" style="margin-top:var(--s7)">
+      <span class="eyebrow">10.3 · Packaging: lid, side panel, fitting card</span>
+      <div class="pack">
+        <div class="box lid"><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><use href="#seal"/></svg><span class="band">Matte gold foil on soft-touch black</span></div>
+        <div class="box side">
+          <div class="lockup-h" style="font-size:.9rem"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#dial"/></svg><span class="wm">OLDE WORLDE</span></div>
+          <div><div style="font-family:var(--display);font-size:2rem;line-height:1">Rotary Switch</div><div style="font-family:var(--display);font-style:italic;font-size:1.1rem;color:#C9A46A;margin-top:.3rem">Intermediate</div></div>
+          <div class="specrow"><b>Finish</b><span>Black porcelain</span><b>Mount</b><span>Flush · 1-gang</span><b>Contents</b><span>Insert, frame, cover</span><b>Ref</b><span>OW-RT-IN-BK</span></div>
+        </div>
+        <div class="box card">
+          <div class="lockup-h" style="font-size:.8rem"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#dial"/></svg><span class="wm">OLDE WORLDE</span></div>
+          <div><div style="font-family:var(--display);font-size:1.5rem;line-height:1.1;margin-bottom:.7rem">Before you fit it</div><ol><li>Switch off the circuit at the consumer unit.</li><li>Have a qualified electrician fit it to local regulations.</li><li>Scan the code for the wiring diagram for this model.</li><li>Fit the frame, then the cover. Hand-tighten only. Porcelain is strong, not flexible.</li></ol></div>
+          <span class="mono" style="font-size:.62rem;color:#6B675F;letter-spacing:.08em">MADE TO BE TOUCHED · OLDEWORLDE.EU</span>
+        </div>
+      </div>
+      <p class="small">Packaging spec: two-piece rigid box in three sizes (single insert, framed single, multi-frame). Black soft-touch wrap, seal in matte gold foil, porcelain-white tissue, and one fitting card per box. Get supplier quotes against a reusable or FSC-certified board option.</p>
+    </div>
+
+    <div class="grid g2" style="margin-top:var(--s7);align-items:start">
+      <div class="app">
+        <span class="eyebrow">10.4 · Business cards (85 × 55 mm)</span>
+        <div class="bcards">
+          <div class="bc front"><div class="lockup-v" style="font-size:1.05rem;color:#C9A46A"><svg viewBox="0 0 100 100" width="2em" height="2em" aria-hidden="true"><use href="#dial"/></svg><span class="wm" style="color:#F2F2EE">OLDE WORLDE</span></div></div>
+          <div class="bc back"><div><div class="n">Firstname Lastname</div><div class="r">Trade &amp; specification</div></div><div class="c"><span>name@oldeworlde.eu<br>+00 000 000 000<br>oldeworlde.eu/trade</span><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><use href="#dial"/></svg></div></div>
+        </div>
+      </div>
+      <div class="app">
+        <span class="eyebrow">10.5 · Email header and footer</span>
+        <div class="email">
+          <div class="eh"><div class="lockup-h" style="font-size:.95rem"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#dial"/></svg><span class="wm">OLDE WORLDE</span></div></div>
+          <div class="eb"><span class="mono" style="letter-spacing:.12em;color:#7A5C2E">YOUR ORDER IS ON ITS WAY</span><h4>Three switches, packed by hand.</h4><p>Your parcel left us today. Before fitting, have a look at the wiring diagram for each model. The link is on the card in every box.</p><a class="btn" href="#applications" style="background:#151412;color:#F2F2EE;justify-self:start">Track parcel</a></div>
+          <div class="ef"><span>Made to be touched.</span><span>wecare@oldeworlde.eu</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app" style="margin-top:var(--s7)">
+      <span class="eyebrow">10.6 · Social grid: 3 templates in rotation</span>
+      <div class="split">
+        <div class="ig" aria-label="Instagram grid example">
+          <div style="background:#D4CDBF;--fp-frame:#FBFBF8;--fp-insert:#F4F3EF;--fp-edge:#CFCBC2;--fp-hw:#A27C43;--fp-knob:#151412"><svg viewBox="0 0 120 120" width="70%" aria-hidden="true"><use href="#fp-rotary"/></svg><span class="m" style="color:#151412">Object</span></div>
+          <div style="background:#151412;color:#F2F2EE"><span class="t">A quarter turn, and the room is lit.</span><span class="m">Line</span></div>
+          <div style="background:#4A3328;--fp-frame:#4A3328;--fp-insert:#1E1D1B;--fp-edge:#2C201A;--fp-hw:#C9A46A;--fp-knob:#F2F2EE"><svg viewBox="0 0 120 120" width="70%" aria-hidden="true"><use href="#fp-toggle"/></svg><span class="m" style="color:#F2F2EE">Object</span></div>
+          <div style="background:#22403A;color:#F2F2EE"><span class="t" style="font-family:var(--mono);font-size:clamp(.5rem,1.4vw,.75rem);letter-spacing:.1em;text-transform:uppercase;line-height:1.8">2-way:<br>two switches,<br>one light.</span><span class="m">Explainer</span></div>
+          <div style="background:#F2F2EE;color:#151412;--slot:#F2F2EE"><svg viewBox="0 0 200 200" width="80%" aria-hidden="true"><use href="#seal"/></svg></div>
+          <div style="background:#74302A;color:#F2F2EE"><span class="t">Porcelain, properly.</span><span class="m">Line</span></div>
+          <div style="background:#151412;--fp-frame:#1E1D1B;--fp-insert:#151412;--fp-edge:#3A3834;--fp-hw:#C9A46A;--fp-knob:#F2F2EE"><svg viewBox="0 0 120 120" width="70%" aria-hidden="true"><use href="#fp-schuko"/></svg><span class="m" style="color:#F2F2EE">Object</span></div>
+          <div style="background:#E6E2D9;color:#151412"><span class="t">Black or white?</span><span class="m">Question</span></div>
+          <div style="background:#3D5163;color:#F2F2EE"><span class="t" style="font-family:var(--mono);font-size:clamp(.5rem,1.4vw,.75rem);letter-spacing:.1em;text-transform:uppercase;line-height:1.8">Schuko · French · UK<br>Know your plug.</span><span class="m">Explainer</span></div>
+        </div>
+        <div class="stack">
+          <p><strong>Object</strong>: product on a material ground, no text. Use it for every third post.</p>
+          <p><strong>Line</strong>: one sentence in Caslon on Kiln or a cable colour, taken from real product copy.</p>
+          <p><strong>Explainer</strong>: Plex Mono on a cable colour, answering one fitting question per post. This builds the trust installers and specifiers look for.</p>
+          <p>Captions follow §08: no hashtags in the copy (at most three in the first comment), no emoji, and the material named in the first line.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 EXPERIENCE ============ -->
+<section class="chapter" id="experience">
+  <div class="wrap">
+    <div class="plate"><span class="no">§ 11</span><div class="t"><span class="meta">Customer experience · Where the brand is felt</span><h2 class="d2">Make choosing as satisfying as switching.</h2></div></div>
+
+    <div class="split">
+      <div class="stack">
+        <span class="eyebrow">11.1 · Navigation, proposed</span>
+        <div class="tbl-wrap"><table style="min-width:0">
+          <thead><tr><th>Today</th><th>Proposed</th></tr></thead>
+          <tbody>
+            <tr><td>Shop (Ready-to-use)</td><td>Switches · Sockets · Lighting</td></tr>
+            <tr><td>Create Your Own</td><td>Build your own</td></tr>
+            <tr><td>Best Sellers</td><td>Most chosen</td></tr>
+            <tr><td>none</td><td>Trade</td></tr>
+            <tr><td>Contact Us</td><td>Help (fitting guides, delivery, contact)</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="stack">
+        <span class="eyebrow">11.2 · Build your own, in three steps</span>
+        <ol class="rule-list" style="counter-reset:none">
+          <li><span class="k">1</span><div class="stack"><span class="h4">Choose the mechanism</span><p class="small">Toggle, rotary, rocker, push, socket or USB. The drawings from §07 are used as large tap targets.</p></div></li>
+          <li><span class="k">2</span><div class="stack"><span class="h4">Choose the frame</span><p class="small">Single to fivefold, in porcelain or wood. The preview updates live on a plaster-wall background.</p></div></li>
+          <li><span class="k">3</span><div class="stack"><span class="h4">Choose the cover and check fit</span><p class="small">Plug type and back-box check, then add the set to the basket as a single line item.</p></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">11.3</span><h3 class="d3">Moments that carry the brand</h3></div>
+      <div class="grid g4">
+        <div class="card"><span class="eyebrow">Before purchase</span><p>A sample service for trade buyers: one black and one white porcelain cover, plus a wood frame offcut, in a small seal-stamped box.</p></div>
+        <div class="card"><span class="eyebrow">Product page</span><p>Plug type and finish first, a "What's in the box" stamp, a wiring diagram download, and a picture of the product in hand for scale.</p></div>
+        <div class="card"><span class="eyebrow">Unboxing</span><p>Lift the lid to see the seal, the tissue, and the fitting card on top. The product sits in a moulded pulp tray.</p></div>
+        <div class="card"><span class="eyebrow">After fitting</span><p>An email 14 days later asking for a photo of the installed switch. With permission, the best ones become the "Room" library.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 ROLLOUT ============ -->
+<section class="chapter" id="rollout">
+  <div class="wrap">
+    <div class="plate"><span class="no">§ 12</span><div class="t"><span class="meta">Rollout and governance</span><h2 class="d2">Ninety days to a brand that looks like the product.</h2></div></div>
+
+    <div class="phases">
+      <div class="phase"><span class="eyebrow">Days 1–30 · Foundations</span><span class="h4">Sign off and fix the basics</span><ul><li>Management review of this brandbook</li><li>Trademark search for the Dial and wordmark; brief a type designer to finalise the vector files</li><li>Move customer email to @oldeworlde.eu</li><li>Swap the site theme fonts and colours to the new tokens</li><li>Rename and rewrite the top 50 products to the naming system</li></ul></div>
+      <div class="phase"><span class="eyebrow">Days 31–60 · Make</span><span class="h4">Photography and packaging</span><ul><li>Two-day shoot covering the launch shot list (§09)</li><li>Packaging supplier quotes and prototypes in three sizes</li><li>Rename "Create Your Own" to Build Your Own and rebuild it in three steps</li><li>Set EUR as the default currency for EU visitors and put plug type first in filters</li></ul></div>
+      <div class="phase"><span class="eyebrow">Days 61–90 · Launch</span><span class="h4">Go public</span><ul><li>Relaunch the site with the new hero, collections and About page</li><li>Launch the trade programme: samples, spec sheets, trade pricing</li><li>Restart social with the three-template grid</li><li>Roll the remaining ~200 product titles over to the naming system</li></ul></div>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">12.1</span><h3 class="d3">Measures to track</h3></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Measure</th><th>Why it matters</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>Average order value</td><td>Shows whether people buy sets rather than single parts</td><td>Monthly</td></tr>
+          <tr><td>Build Your Own completion rate</td><td>Shows whether the configurator is easy</td><td>Weekly after launch</td></tr>
+          <tr><td>Share of EU orders in EUR</td><td>Shows whether localisation works</td><td>Monthly</td></tr>
+          <tr><td>Trade accounts and sample requests</td><td>Tracks growth of the Specifier and Hospitality segments</td><td>Monthly</td></tr>
+          <tr><td>Returns marked "not as expected"</td><td>Checks that photography and naming are honest</td><td>Quarterly</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Set a baseline from the last 90 days of store data before relaunch, then compare.</p>
+    </div>
+
+    <div class="sub">
+      <div class="head"><span class="eyebrow">12.2</span><h3 class="d3">Governance</h3></div>
+      <div class="split even">
+        <ul class="checklist">
+          <li>Name one brand owner who approves anything customer-facing that uses the logo.</li>
+          <li>Store master files (logo, fonts, templates, photography) on the company shared drive, not in personal folders or chats.</li>
+          <li>A person reviews all AI-generated copy and images before publication.</li>
+          <li>Compliance approves product claims and certification wording.</li>
+          <li>Review this brandbook once a year and record changes as a new edition.</li>
+        </ul>
+        <div class="callout">If a new piece of work could carry any other company's logo and still make sense, it isn't finished.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <div class="lockup-h" style="font-size:1.6rem"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#dial"/></svg><span class="wm">OLDE WORLDE</span></div>
+    <div class="colophon">
+      <div class="stack"><span class="eyebrow">Edition</span><span class="small">1.0, November 2026. A proposal for management review.</span></div>
+      <div class="stack"><span class="eyebrow">Type</span><span class="small">Libre Caslon Display, Libre Caslon Text, Instrument Sans and IBM Plex Mono, all under the SIL Open Font License.</span></div>
+      <div class="stack"><span class="eyebrow">Files</span><span class="small">Logo SVGs, colour tokens (CSS and JSON) and this document are in the brand repository under /brandbook.</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.copy-btn'); if(!b) return;
+  var txt=b.dataset.copy || (document.getElementById(b.dataset.copyTarget)||{}).textContent || '';
+  var done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1400)};
+  try{navigator.clipboard.writeText(txt).then(done,function(){selectFallback(b)})}catch(err){selectFallback(b)}
+  function selectFallback(btn){var t=document.getElementById(btn.dataset.copyTarget);if(t){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected';}}
+});
+</script>

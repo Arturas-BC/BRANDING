@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<defs><path id="ring" d="M100,100 m-79,0 a79,79 0 1,1 158,0 a79,79 0 1,1 -158,0"/></defs>
+<circle cx="100" cy="100" r="97" fill="none" stroke="#F2F2EE" stroke-width="2"/>
+<circle cx="100" cy="100" r="66" fill="none" stroke="#F2F2EE" stroke-width="1"/>
+<text font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#F2F2EE"><textPath href="#ring" textLength="490" lengthAdjust="spacing">OLDE WORLDE · PORCELAIN SWITCHES &amp; SOCKETS · MADE TO BE TOUCHED ·</textPath></text>
+<g transform="translate(62 62) scale(.76)"><circle cx="50" cy="50" r="46.5" fill="none" stroke="#F2F2EE" stroke-width="3"/>
+<line x1="23.84" y1="23.84" x2="19.24" y2="19.24" stroke="#F2F2EE" stroke-width="3" stroke-linecap="round"/>
+<line x1="76.16" y1="23.84" x2="80.76" y2="19.24" stroke="#F2F2EE" stroke-width="3" stroke-linecap="round"/>
+<circle cx="50" cy="50" r="29" fill="#F2F2EE"/>
+<rect x="46.25" y="25.5" width="7.5" height="49" rx="3.75" fill="#151412" transform="rotate(45 50 50)"/></g>
+</svg>

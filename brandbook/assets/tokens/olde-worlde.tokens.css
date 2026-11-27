@@ -1,0 +1,19 @@
+:root{
+  --ow-kiln:#151412;
+  --ow-porcelain:#F2F2EE;
+  --ow-glaze:#FBFBF8;
+  --ow-brass:#A27C43;
+  --ow-brassdeep:#7A5C2E;
+  --ow-brasslight:#C9A46A;
+  --ow-walnut:#4A3328;
+  --ow-oak:#B48A5E;
+  --ow-oxblood:#74302A;
+  --ow-bottle:#22403A;
+  --ow-slate:#3D5163;
+  --ow-graphite:#6B675F;
+  --ow-graphiteondark:#A39E94;
+  --ow-font-display:'Libre Caslon Display', Georgia, serif;
+  --ow-font-serif:'Libre Caslon Text', Georgia, serif;
+  --ow-font-sans:'Instrument Sans', system-ui, sans-serif;
+  --ow-font-mono:'IBM Plex Mono', ui-monospace, monospace;
+}

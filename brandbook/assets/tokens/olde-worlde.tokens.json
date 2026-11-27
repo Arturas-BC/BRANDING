@@ -1,0 +1,36 @@
+{
+  "color": {
+    "kiln": "#151412",
+    "porcelain": "#F2F2EE",
+    "glaze": "#FBFBF8",
+    "brass": "#A27C43",
+    "brassDeep": "#7A5C2E",
+    "brassLight": "#C9A46A",
+    "walnut": "#4A3328",
+    "oak": "#B48A5E",
+    "oxblood": "#74302A",
+    "bottle": "#22403A",
+    "slate": "#3D5163",
+    "graphite": "#6B675F",
+    "graphiteOnDark": "#A39E94"
+  },
+  "font": {
+    "display": "'Libre Caslon Display', Georgia, serif",
+    "serif": "'Libre Caslon Text', Georgia, serif",
+    "sans": "'Instrument Sans', system-ui, sans-serif",
+    "mono": "'IBM Plex Mono', ui-monospace, monospace"
+  },
+  "typeScale": {
+    "d1": "96/88",
+    "d2": "64/64",
+    "d3": "40/44",
+    "lead": "22/33",
+    "body": "16/26",
+    "label": "12/16 mono caps +100"
+  },
+  "radius": {
+    "plate": "14% of short side",
+    "ui": "4px",
+    "pill": "999px"
+  }
+}
