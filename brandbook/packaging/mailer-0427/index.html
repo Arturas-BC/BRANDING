@@ -1,0 +1,356 @@
+<title>Olde Worlde Mailer 0427</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a packaging proof sheet. Full-width 3D stage on plaster, then the production spec and flat dielines. Single committed dark look. */
+:root{
+  --kiln:#141312; --porcelain:#F4F3EF; --plaster:#D9D6D0; --ash:#A8A39A; --graphite:#5F5B55; --line:#2E2C29;
+  --brass:#B08A4A; --brass-lt:#CDA766;
+  --display:"Bodoni Moda",Didot,Georgia,serif; --sans:"Jost",Futura,system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kiln);color:var(--porcelain);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--kiln)}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2{text-wrap:balance}
+.wrap{max-width:1320px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:760px){.wrap{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}}
+.lab{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+.acc{color:var(--brass-lt)}
+:focus-visible{outline:2px solid var(--brass-lt);outline-offset:3px}
+
+header.top .wrap{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;padding-block:clamp(28px,4vw,56px) clamp(18px,2vw,28px)}
+header.top h1{font-family:var(--display);font-size:clamp(36px,5.2vw,78px);line-height:.95;letter-spacing:-.01em}
+header.top h1 i{color:var(--brass-lt)}
+header.top .meta{display:grid;gap:.3rem;text-align:right}
+@media (max-width:700px){header.top .meta{text-align:left}}
+
+.stage{position:relative;background:radial-gradient(120% 90% at 50% 20%,#E6E3DD,#C9C5BD);color:var(--kiln);overflow:hidden}
+#view{display:block;width:100%;height:min(72vh,760px);min-height:420px;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+.hud{position:absolute;left:0;right:0;bottom:0;padding:14px max(16px,env(safe-area-inset-left,0px)) 16px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;justify-content:center;pointer-events:none}
+.hud>*{pointer-events:auto}
+.pill{display:flex;align-items:center;gap:.25rem;background:rgba(20,19,18,.88);color:var(--porcelain);border-radius:999px;padding:5px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.pill button{font:500 13px var(--sans);letter-spacing:.02em;color:var(--porcelain);background:transparent;border:0;border-radius:999px;padding:.5rem .9rem;cursor:pointer}
+.pill button[aria-pressed="true"]{background:var(--porcelain);color:var(--kiln)}
+.pill label{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ash);padding:0 .4rem 0 .8rem}
+.pill input[type=range]{width:min(42vw,220px);accent-color:var(--brass-lt);margin-right:.6rem}
+.status{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:14px;font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#3A3835}
+.hint{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:14px;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#5F5B55}
+
+section.blk{border-top:1px solid var(--line)}
+section.blk .wrap{padding-block:clamp(40px,5vw,72px);display:grid;gap:clamp(20px,2.4vw,36px)}
+.two{display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,1fr)}
+@media (min-width:960px){.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+h2{font-family:var(--display);font-size:clamp(30px,3.4vw,52px);line-height:1}
+.lead{font-weight:300;font-size:clamp(17px,1.3vw,21px);max-width:44ch;color:#DAD6CE}
+.tw{overflow-x:auto}
+table{color:inherit;font-family:inherit;border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line)}
+th{font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+td:first-child{color:var(--ash);font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding-top:.8rem;white-space:nowrap}
+.panels{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.panels figure{margin:0;display:grid;gap:.5rem}
+.panels img{width:100%;height:auto;display:block;border-radius:2px;box-shadow:0 0 0 1px var(--line)}
+figcaption{font:10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ash)}
+figcaption b{color:var(--porcelain);font-weight:500}
+.sheets{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:960px){.sheets{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sheets figure{margin:0;display:grid;gap:.6rem;background:#FFFFFF;padding:10px;border-radius:2px}
+.sheets figure img{width:100%;height:auto;display:block}
+.sheets figcaption{color:var(--graphite)}
+.notes{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.notes li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:.8rem;font-size:15px}
+.notes li::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--brass-lt);margin-top:.45em;background:radial-gradient(circle,var(--brass-lt) 0 1.6px,transparent 2px)}
+footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;color:var(--ash)}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div style="display:grid;gap:.6rem">
+      <span class="lab">Olde Worlde® · Packaging · Shipping mailer</span>
+      <h1>The mailer, <i>FEFCO 0427</i></h1>
+    </div>
+    <div class="meta">
+      <span class="lab">Internal 200 × 125 × 75 mm</span>
+      <span class="lab">E-flute · white-top board</span>
+      <span class="lab">Flat sheet <span id="sheetSize">510.5 × 546.0</span> mm</span>
+    </div>
+  </div>
+</header>
+
+<div class="stage">
+  <canvas id="view" aria-label="3D model of the Olde Worlde mailer box. Drag to rotate, scroll or pinch to zoom."></canvas>
+  <span class="status" id="status">Loading artwork…</span>
+  <span class="hint">Drag to turn · scroll to zoom</span>
+  <div class="hud">
+    <div class="pill" role="group" aria-label="Finish">
+      <button type="button" id="finPremium" aria-pressed="true">Premium · black</button>
+      <button type="button" id="finKraft" aria-pressed="false">Kraft · 1 colour</button>
+    </div>
+    <div class="pill"><label for="open">Open</label><input id="open" type="range" min="0" max="100" value="0"></div>
+    <div class="pill" role="group" aria-label="View">
+      <button type="button" id="vFront">Front</button>
+      <button type="button" id="vTop">Lid</button>
+      <button type="button" id="vOpen">Unbox</button>
+      <button type="button" id="vSpin" aria-pressed="false">Spin</button>
+    </div>
+  </div>
+</div>
+
+<section class="blk">
+  <div class="wrap two">
+    <div style="display:grid;gap:1rem;align-content:start">
+      <span class="lab acc">The design</span>
+      <h2>Black outside. A note inside.</h2>
+      <p class="lead">The courier sees a calm black box with the seal on the lid and "Porcelain inside · handle with care" on both ends. The customer opens it to a white interior that says "Made to be touched", with the wiring-diagram QR code where their hands already are.</p>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Panel</th><th>Premium</th><th>Kraft</th></tr></thead>
+      <tbody>
+        <tr><td>Lid</td><td>Seal in brass, 78 mm. "Made to be touched" in Plex Mono, reading from the front.</td><td>Seal in Kiln.</td></tr>
+        <tr><td>Front</td><td>Wordmark with ® in Porcelain, 128 mm wide, and the "Porcelain switches &amp; sockets" descriptor.</td><td>Kiln.</td></tr>
+        <tr><td>Back</td><td>"The old world, switched on." in Bodoni italic, with oldeworlde.eu in brass.</td><td>Kiln.</td></tr>
+        <tr><td>Ends</td><td>The Dial, "Porcelain inside · handle with care", and a Twist band in porcelain and brass.</td><td>Kiln Twist on kraft.</td></tr>
+        <tr><td>Base</td><td>Wordmark, the trade mark notice for URBN SPLY CO LTD, address, "Please recycle this box", pack reference and an FSC placeholder.</td><td>Same, in Kiln.</td></tr>
+        <tr><td>Inside lid</td><td>"Made to be touched." in Bodoni italic, a Twist band, and a QR code placeholder for wiring diagrams.</td><td>Unprinted.</td></tr>
+        <tr><td>Inside base</td><td>The Dial and "Fitted it? We'd love to see the wall.", revealed when the product is lifted out.</td><td>Unprinted.</td></tr>
+        <tr><td>Rolled walls</td><td>Black inside the box, from the outside print, with a Twist band and "Turn gently the first time".</td><td>Kraft.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap two">
+    <div style="display:grid;gap:1rem;align-content:start">
+      <span class="lab acc">Print specification</span>
+      <h2>Two options for the quote.</h2>
+      <p class="lead">Ask converters to quote both. Premium is the launch pack, and Kraft is the volume or marketplace pack.</p>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Item</th><th>Premium</th><th>Kraft</th></tr></thead>
+      <tbody>
+        <tr><td>Style</td><td colspan="2">FEFCO 0427 roll-end tuck-front mailer, internal 200 × 125 × 75 mm</td></tr>
+        <tr><td>Board</td><td>E-flute, white-top liner outside, white inside liner</td><td>E-flute, kraft both sides</td></tr>
+        <tr><td>Outside</td><td>2 colours: Kiln flood (Black 6 C) with Porcelain knock-outs, plus Brass PMS 7562 C. Optional matte gold foil on the seal.</td><td>1 colour: Kiln (Black 6 C)</td></tr>
+        <tr><td>Inside</td><td>1 colour: Kiln and Brass details (2nd colour optional) on the white liner</td><td>None</td></tr>
+        <tr><td>Finish</td><td>Matte water-based varnish to protect the flood from scuffing in transit</td><td>None</td></tr>
+        <tr><td>Bleed</td><td colspan="2">3 mm on all printed edges. Artwork is all vector, with all text outlined.</td></tr>
+        <tr><td>Insert</td><td colspan="2">Moulded pulp or folded board insert to hold the product. Size it per SKU group.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <div style="display:grid;gap:.6rem"><span class="lab acc">Flat dielines</span><h2>Print side, inside and kraft.</h2></div>
+    <div class="sheets">
+      <figure><img src="dieline-outside-premium.svg" alt="Outside dieline, premium black finish"><figcaption><b>Outside · premium</b> · red cut, blue dashed crease, 3 mm bleed</figcaption></figure>
+      <figure><img src="dieline-inside.svg" alt="Inside dieline, mirrored, white liner"><figcaption><b>Inside · premium</b> · mirrored, as seen from the liner side</figcaption></figure>
+      <figure><img src="dieline-outside-kraft.svg" alt="Outside dieline, kraft one colour"><figcaption><b>Outside · kraft</b> · one colour</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <div style="display:grid;gap:.6rem"><span class="lab acc">Panels</span><h2>Every face, the right way up.</h2></div>
+    <div class="panels">
+      <figure><img src="panels/premium/lid.svg" alt="Lid panel"><figcaption><b>Lid</b> · 200 × 125</figcaption></figure>
+      <figure><img src="panels/premium/front.svg" alt="Front panel"><figcaption><b>Front</b> · 200 × 75</figcaption></figure>
+      <figure><img src="panels/premium/back.svg" alt="Back panel"><figcaption><b>Back</b> · 200 × 75</figcaption></figure>
+      <figure><img src="panels/premium/side.svg" alt="End panel"><figcaption><b>Ends ×2</b> · 125 × 75</figcaption></figure>
+      <figure><img src="panels/premium/base.svg" alt="Base panel"><figcaption><b>Base</b> · 200 × 125</figcaption></figure>
+      <figure><img src="panels/inside/lid_under.svg" alt="Inside lid panel"><figcaption><b>Inside lid</b> · 200 × 125</figcaption></figure>
+      <figure><img src="panels/inside/base_in.svg" alt="Inside base panel"><figcaption><b>Inside base</b> · 200 × 125</figcaption></figure>
+      <figure><img src="panels/premium/inner_front.svg" alt="Inner front wall"><figcaption><b>Inner front wall</b> · 200 × 72</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap two">
+    <div style="display:grid;gap:1rem;align-content:start"><span class="lab acc">Before it goes to print</span><h2>Checks for production.</h2></div>
+    <ul class="notes">
+      <li><span>The dieline is drawn to FEFCO 0427 conventions for artwork placement and this 3D proof. Ask the converter for their production dieline for this size and board calliper, then place the panel artwork onto it.</span></li>
+      <li><span>Fill in the registered address on the base and the UK and EU registration details if you want them shown. The trade mark notice names URBN SPLY CO LTD.</span></li>
+      <li><span>Replace the QR placeholder with a code linking to the real wiring-diagram page, and test it on the printed board.</span></li>
+      <li><span>Only use the FSC mark if the board is certified and you hold a licence for the claim. Otherwise remove the placeholder.</span></li>
+      <li><span>Ask for a printed proof on the actual board. A black flood on corrugate can show flute marks, so check the varnish and any rub-off before the full run.</span></li>
+      <li><span>Check the 75 mm depth against your tallest product plus its insert, especially framed multi-gang sets.</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap">OLDE WORLDE is a registered trade mark of URBN SPLY CO LTD in the United Kingdom and the European Union. · Packaging ref OW-PK-0427-01 · Proposal for review</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+  const L=200, W=125, D=75, T=1.5, TF=D-10, SF=D-12, DI=D-2*T;
+  const C={kiln:'#141312', porc:'#F4F3EF', kraft:'#B48E66', flute:'#B89466', kraftIn:'#C8A57D'};
+  const status=document.getElementById('status');
+  const canvas=document.getElementById('view');
+  let renderer;
+  try{ renderer=new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, preserveDrawingBuffer:true}); renderer.setClearColor(0x000000, 0); }
+  catch(e){ status.textContent='3D needs WebGL, which this browser has turned off. The flat artwork is below.'; return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.NoToneMapping;
+
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(32, 1, 1, 5000);
+  const controls=new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping=true; controls.dampingFactor=.08; controls.minDistance=260; controls.maxDistance=1100;
+  controls.target.set(0, 40, 0); controls.maxPolarAngle=Math.PI*.49;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b2a6, .75));
+  const key=new THREE.DirectionalLight(0xfff4e6, 1.15); key.position.set(-260, 420, 260);
+  key.castShadow=true; key.shadow.mapSize.set(2048,2048);
+  Object.assign(key.shadow.camera,{left:-320,right:320,top:320,bottom:-320,near:50,far:1400}); key.shadow.bias=-.0004; key.shadow.radius=4;
+  scene.add(key);
+  const fill=new THREE.DirectionalLight(0xe8eef5, .35); fill.position.set(300, 160, -200); scene.add(fill);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000), new THREE.ShadowMaterial({opacity:.22}));
+  floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+
+  // ---- textures from the panel SVGs ----
+  const loader=(src)=>new Promise((res)=>{const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src;});
+  function noiseCanvas(w,h,base,amount){
+    const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d');
+    x.fillStyle=base; x.fillRect(0,0,w,h);
+    const id=x.getImageData(0,0,w,h), d=id.data;
+    for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*amount; d[i]+=n; d[i+1]+=n*.9; d[i+2]+=n*.8;}
+    x.putImageData(id,0,0);
+    for(let i=0;i<w;i+=3){x.fillStyle='rgba(90,60,30,'+(Math.random()*.05)+')'; x.fillRect(i,0,1,h);}
+    return c;
+  }
+  async function tex(src, wmm, hmm, kraft){
+    const ppm=5, w=Math.round(wmm*ppm), h=Math.round(hmm*ppm);
+    const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d');
+    const im=src?await loader(src):null;
+    if(im) x.drawImage(im,0,0,w,h); else { x.fillStyle=kraft?C.kraft:C.kiln; x.fillRect(0,0,w,h); }
+    if(kraft){ x.globalCompositeOperation='multiply'; x.globalAlpha=.55; x.drawImage(noiseCanvas(w,h,'#ffffff',38),0,0); x.globalAlpha=1; x.globalCompositeOperation='source-over'; }
+    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); return t;
+  }
+  const mat=(map,color)=>new THREE.MeshStandardMaterial(map?{map,roughness:.82,metalness:0}:{color:new THREE.Color(color),roughness:.86,metalness:0});
+
+  async function buildMats(fin){
+    const k=fin==='kraft', P='panels/'+fin+'/', I='panels/inside/';
+    const plainOut=k?mat(await tex(null,40,40,true)):mat(null,C.kiln);
+    const plainIn=k?mat(await tex(null,40,40,true)):mat(null,C.porc);
+    const m={
+      lid:mat(await tex(P+'lid.svg',L,W,k)), front:mat(await tex(P+'front.svg',L,D,k)), back:mat(await tex(P+'back.svg',L,D,k)),
+      side:mat(await tex(P+'side.svg',W,D,k)), base:mat(await tex(P+'base.svg',L,W,k)),
+      innerFront:mat(await tex(P+'inner_front.svg',L,DI,k)), innerSide:mat(await tex(P+'inner_side.svg',W,DI,k)),
+      lidUnder:k?plainIn:mat(await tex(I+'lid_under.svg',L,W,false)), baseIn:k?plainIn:mat(await tex(I+'base_in.svg',L,W,false)),
+      backIn:k?plainIn:mat(await tex(I+'back_in.svg',L,D,false)),
+      out:plainOut, inn:plainIn, edge:mat(null,C.flute)
+    };
+    return m;
+  }
+
+  // ---- geometry ----
+  // BoxGeometry face order: +x, -x, +y, -y, +z, -z
+  function slab(w,h,d,faces,m){
+    const arr=['px','nx','py','ny','pz','nz'].map(f=>faces[f]?m[faces[f]]:m.edge);
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), arr); mesh.castShadow=true; mesh.receiveShadow=true; return mesh;
+  }
+  const box=new THREE.Group(); scene.add(box);
+  let lidPivot, tuckPivot, flapL, flapR, current=null;
+
+  function build(m){
+    while(box.children.length) box.remove(box.children[0]);
+    const H=D+T;
+    // base
+    const base=slab(L+4*T, T, W+2*T, {py:'baseIn', ny:'base'}, m); base.position.set(0, T/2, 0); box.add(base);
+    // back wall
+    const back=slab(L+4*T, D, T, {nz:'back', pz:'backIn', py:'out'}, m); back.position.set(0, T+D/2, -W/2-T/2); box.add(back);
+    // front wall: outer + rolled inner + fold
+    const front=slab(L+4*T, D, T, {pz:'front', nz:'out'}, m); front.position.set(0, T+D/2, W/2+T/2); box.add(front);
+    const frontIn=slab(L, DI, T, {nz:'innerFront', pz:'out'}, m); frontIn.position.set(0, T+DI/2, W/2-T/2); box.add(frontIn);
+    const fold=new THREE.Mesh(new THREE.CylinderGeometry(T, T, L+4*T, 16, 1, false, 0, Math.PI), m.out);
+    fold.geometry.rotateZ(Math.PI/2); fold.position.set(0, T+D, W/2); fold.castShadow=true; box.add(fold);
+    // ends: outer + rolled inner
+    [-1,1].forEach(s=>{
+      const o=slab(T, D, W, s>0?{px:'side', nx:'out'}:{nx:'side', px:'out'}, m); o.position.set(s*(L/2+1.5*T), T+D/2, 0); box.add(o);
+      const i=slab(T, DI, W, s>0?{nx:'innerSide', px:'out'}:{px:'innerSide', nx:'out'}, m); i.position.set(s*(L/2-T/2+T*.5), T+DI/2, 0); box.add(i);
+      const f=new THREE.Mesh(new THREE.CylinderGeometry(T*1.25, T*1.25, W, 16, 1, false, 0, Math.PI), m.out);
+      f.geometry.rotateZ(Math.PI/2); f.geometry.rotateY(Math.PI/2); f.position.set(s*(L/2+T*.75), T+DI, 0); f.castShadow=true; box.add(f);
+    });
+    // lid, hinged at the top of the back wall
+    lidPivot=new THREE.Group(); lidPivot.position.set(0, T+D+T/2, -W/2-T); box.add(lidPivot);
+    const lid=slab(L+4*T, T, W+2*T, {py:'lid', ny:'lidUnder'}, m); lid.position.set(0, 0, (W+2*T)/2); lidPivot.add(lid);
+    tuckPivot=new THREE.Group(); tuckPivot.position.set(0, -T, W-T); lidPivot.add(tuckPivot);
+    const tuck=slab(L-2*T, T, TF, {py:'out', ny:'inn'}, m); tuck.position.set(0, 0, TF/2); tuckPivot.add(tuck);
+    flapL=new THREE.Group(); flapL.position.set(-(L/2-T), -T, (W+2*T)/2); lidPivot.add(flapL);
+    flapR=new THREE.Group(); flapR.position.set( (L/2-T), -T, (W+2*T)/2); lidPivot.add(flapR);
+    const fl=slab(SF, T, W-6, {py:'out', ny:'inn'}, m); fl.position.set(-SF/2, 0, 0); flapL.add(fl);
+    const fr=slab(SF, T, W-6, {py:'out', ny:'inn'}, m); fr.position.set( SF/2, 0, 0); flapR.add(fr);
+    pose(openVal);
+  }
+
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  let openVal=0, openTarget=0;
+  function pose(a){
+    if(!lidPivot) return;
+    const e=ease(a);
+    lidPivot.rotation.x=-e*THREE.MathUtils.degToRad(112);
+    const f=Math.min(1, e*1.6);
+    tuckPivot.rotation.x=(1-f)*Math.PI/2;
+    flapL.rotation.z= (1-f)*Math.PI/2;
+    flapR.rotation.z=-(1-f)*Math.PI/2;
+  }
+
+  const views={
+    front:{p:[250,190,400], t:[0,35,0]},
+    top:{p:[0,470,190], t:[0,30,0]},
+    open:{p:[40,420,620], t:[0,95,-40]}
+  };
+  let fly=null;
+  function go(v){ const s=views[v]; fly={from:camera.position.clone(), to:new THREE.Vector3(...s.p), tf:controls.target.clone(), tt:new THREE.Vector3(...s.t), t:0}; }
+  camera.position.set(...views.front.p);
+
+  // ---- UI ----
+  const openEl=document.getElementById('open');
+  openEl.addEventListener('input',()=>{openTarget=openEl.value/100;});
+  const vSpin=document.getElementById('vSpin');
+  document.getElementById('vFront').onclick=()=>{openTarget=0;openEl.value=0;go('front');};
+  document.getElementById('vTop').onclick=()=>{openTarget=0;openEl.value=0;go('top');};
+  document.getElementById('vOpen').onclick=()=>{openTarget=1;openEl.value=100;go('open');};
+  vSpin.onclick=()=>{controls.autoRotate=!controls.autoRotate;vSpin.setAttribute('aria-pressed',controls.autoRotate);};
+  controls.autoRotateSpeed=1.2;
+  const fp=document.getElementById('finPremium'), fk=document.getElementById('finKraft');
+  const cache={};
+  async function setFinish(fin){
+    if(current===fin) return; current=fin;
+    fp.setAttribute('aria-pressed',fin==='premium'); fk.setAttribute('aria-pressed',fin==='kraft');
+    status.textContent='Loading artwork…';
+    cache[fin]=cache[fin]||await buildMats(fin);
+    build(cache[fin]);
+    status.textContent=fin==='premium'?'Premium · Kiln flood + brass · white inside':'Kraft · one colour Kiln · unprinted inside';
+  }
+  fp.onclick=()=>setFinish('premium'); fk.onclick=()=>setFinish('kraft');
+
+  function resize(){ const w=canvas.clientWidth, h=canvas.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(canvas); resize();
+
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(){
+    requestAnimationFrame(loop);
+    openVal+= (openTarget-openVal)*(reduce?1:.08); pose(openVal);
+    if(fly){ fly.t=Math.min(1,fly.t+(reduce?1:.035)); const k=ease(fly.t); camera.position.lerpVectors(fly.from,fly.to,k); controls.target.lerpVectors(fly.tf,fly.tt,k); if(fly.t>=1) fly=null; }
+    controls.update(); renderer.render(scene,camera);
+  }
+  // Allow a deep link like #open for screenshots and sharing
+  if(location.hash==='#open'){ openTarget=1; openVal=1; openEl.value=100; camera.position.set(...views.open.p); controls.target.set(...views.open.t); }
+  if(location.hash==='#kraft'){ setFinish('kraft'); } else { setFinish('premium'); }
+  loop();
+})();
+</script>
