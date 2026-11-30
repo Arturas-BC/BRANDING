@@ -66,6 +66,11 @@ figcaption b{color:var(--porcelain);font-weight:500}
 .notes li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:.8rem;font-size:15px}
 .notes li::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--brass-lt);margin-top:.45em;background:radial-gradient(circle,var(--brass-lt) 0 1.6px,transparent 2px)}
 footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;color:var(--ash)}
+.film header.top,.film section.blk,.film footer,.film .hud,.film .status,.film .hint{display:none!important}
+.film .stage{position:fixed;inset:0}
+.film #view{height:100vh!important;min-height:0}
+#filmOverlay{display:none}
+.film #filmOverlay{display:grid;position:fixed;inset:0;z-index:5;pointer-events:none}
 </style>
 
 <header class="top">
@@ -82,6 +87,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
   </div>
 </header>
 
+<div id="filmOverlay" aria-hidden="true"></div>
 <div class="stage">
   <canvas id="view" aria-label="3D model of the Olde Worlde mailer box. Drag to rotate, scroll or pinch to zoom."></canvas>
   <span class="status" id="status">Loading artwork…</span>
@@ -310,9 +316,9 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     return grp;
   }
 
-  async function build(fin){
-    while(root.children.length) root.remove(root.children[0]);
-    for(const k in nodes) delete nodes[k];
+  async function build(fin, R=root, N=nodes){
+    while(R.children.length) R.remove(R.children[0]);
+    for(const k in N) delete N[k];
     const tex={};
     for(const pc of M.pieces){ tex[pc.name]=[await pieceTexture(pc,false,fin), await pieceTexture(pc,true,fin)]; }
     // base is the root; every other piece hangs off its parent's pivot
@@ -321,29 +327,29 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     for(const n of order){
       const pc=byName[n]; const pivot=new THREE.Group();
       const [hx,hy]=hingePoint(n), o=map(hx,hy);
-      if(n==='base'){ root.add(pivot); pivot.position.copy(o); }
+      if(n==='base'){ R.add(pivot); pivot.position.copy(o); }
       else{
-        const h=HINGE[n], par=nodes[h.parent]; const [px,py]=hingePoint(h.parent), po=map(px,py);
+        const h=HINGE[n], par=N[h.parent]; const [px,py]=hingePoint(h.parent), po=map(px,py);
         pivot.position.copy(o.clone().sub(po)); if(h.shift) pivot.position.add(new THREE.Vector3(...h.shift));
         par.add(pivot);
       }
       pivot.add(makePiece(pc, tex[n][0], tex[n][1]));
-      nodes[n]=pivot;
+      N[n]=pivot;
     }
-    root.position.y=.6;
-    pose();
+    R.position.y=.6;
+    pose(N);
   }
 
   let fold=1, foldTarget=1, open=0, openTarget=0;
-  function pose(){
+  function pose(N=nodes, f=fold, o=open){
     for(const n in HINGE){
-      const h=HINGE[n], g=nodes[n]; if(!g) continue;
-      let a=h.ang*stageP(h.stage,fold);
-      if(fold>=.999){                                   // lid opening after assembly
-        if(n==='lid') a=90-118*open;
-        if(n==='earT'||n==='earB') a=h.ang*(1-.75*open);
-        if(n==='tuck') a=90*(1-.8*open);
-        if(n==='tuckEarT'||n==='tuckEarB') a=h.ang*(1-.85*open);
+      const h=HINGE[n], g=N[n]; if(!g) continue;
+      let a=h.ang*stageP(h.stage,f);
+      if(f>=.999){                                      // lid opening after assembly
+        if(n==='lid') a=90-118*o;
+        if(n==='earT'||n==='earB') a=h.ang*(1-.75*o);
+        if(n==='tuck') a=90*(1-.8*o);
+        if(n==='tuckEarT'||n==='tuckEarB') a=h.ang*(1-.85*o);
       }
       const r=THREE.MathUtils.degToRad(a);
       g.rotation.set(h.axis==='x'?r:0, 0, h.axis==='z'?r:0);
@@ -405,6 +411,25 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     if(h.includes('mid')){fold=foldTarget=.66; foldEl.value=66; v='open';}
     if(h.includes('open')){open=openTarget=1; v='open';}
     camera.position.set(...views[v].p); controls.target.set(...views[v].t);
+    if(h.includes('film')){
+      // Film mode: no UI, frames rendered on demand by the recorder (deterministic)
+      document.body.classList.add('film');
+      const root2=new THREE.Group(), nodes2={}; scene.add(root2); root2.visible=false;
+      window.__film={
+        finish:async fin=>{ current=null; await setFinish(fin); },
+        second:async fin=>{ await build(fin, root2, nodes2); },
+        frame:st=>{
+          root.position.x=st.x1||0; root2.position.x=st.x2||0; root2.visible=!!st.two; root.visible=st.one!==false;
+          root.rotation.y=st.r1||0; root2.rotation.y=st.r2||0;
+          pose(nodes, st.fold??1, st.open??0); if(st.two) pose(nodes2, st.fold2??1, st.open2??0);
+          camera.position.set(...st.cam); camera.lookAt(new THREE.Vector3(...st.tgt));
+          renderer.render(scene,camera);
+        }
+      };
+      await setFinish('premium');
+      window.__filmReady=true;
+      return;
+    }
     await setFinish(h.includes('kraft')?'kraft':'premium');
     loop();
   }).catch(()=>{status.textContent='Could not load the dieline data.';});
