@@ -24,7 +24,8 @@ L, W, D = 200.0, 125.0, 75.0      # internal length, width, depth
 T = 1.5                           # E-flute calliper
 BLEED = 3.0
 TF = 60.0                         # lid front tuck flap
-TE = 45.0                         # locking ears on both ends of the tuck flap
+TA = 3.0                          # front flap runs 3 mm past each lid end to clear the end walls
+TE = 45.0                         # ears on both ends of the front flap (wrap the front corners)
 TER = 30.0                        # ear outer corner radius
 E = D - 8                         # lid side flaps (fold down inside the rolled ends)
 DFL = min(D, W / 2 - 4)           # dust flaps on front and back walls
@@ -126,15 +127,18 @@ def panels(c, fin):
     P['lid'] = (L, W, seal(L / 2, W / 2 - 6, 78, acc, bg) +
                 caps('Made to be touched', 3.0, L / 2, W - 13, hi, track=.42))
     # Front: the wordmark
-    P['front'] = (L, D, wordmark(L / 2, D / 2 - 3, 128, hi) +
-                  caps('Porcelain switches & sockets', 2.5, L / 2, D / 2 + 13, mute, track=.42))
+    P['front'] = (L, D, wordmark(L / 2, D / 2 - 6, 128, hi) +
+                  caps('oldeworlde.eu', 2.5, L / 2, D - 6.5, acc, track=.42))
+    # Front flap: closes down over the outside of the front wall, so it is the face of the box
+    P['tuck'] = (L + 2 * TA, TF, wordmark((L + 2 * TA) / 2, TF / 2 - 5, 128, hi) +
+                 caps('Porcelain switches & sockets', 2.5, (L + 2 * TA) / 2, TF / 2 + 12, mute, track=.42))
     # Back: the brand idea
     P['back'] = (L, D, text(BODI, 'The old world, switched on.', 10.5, L / 2, D / 2 + 2, hi, 'middle') +
                  caps('oldeworlde.eu', 2.5, L / 2, D / 2 + 15, acc, track=.42))
     # Sides: the Dial and courier care line
-    side = (dial(W / 2, D / 2 - 9, 17, hi, bg) +
-            caps('Porcelain inside · handle with care', 2.3, W / 2, D / 2 + 13, hi, track=.3) +
-            twist(0, D - 11, W, 5, ba, bb, fin + 's', GAP[fin]))
+    side = (dial(W / 2, 26, 17, hi, bg) +
+            caps('Porcelain inside · handle with care', 2.3, W / 2, D - 11.5, hi, track=.3) +
+            twist(0, D - 7, W, 4, ba, bb, fin + 's', GAP[fin]))
     P['side'] = (W, D, side)
     # Base: legal and recycling
     base = wordmark(16, 18, 58, hi, 'start')
@@ -184,9 +188,9 @@ PIECES = [
     ('front',    -D, 0, D, L,                  'front', -90, 'tbr',  None, 0),
     ('back',     W, 0, D, L,                   'back', 90,   'tblr', 'back_in', -90),
     ('lid',      XL, 0, W, L,                  'lid', -90,   'tblr', 'lid_under', -90),
-    ('tuck',     XT, 0, TF, L,                 None, 0,      'ltb',  None, 0),
-    ('tuckEarT', XT, -TE, TF, TE,              None, 0,      'b',    None, 0),
-    ('tuckEarB', XT, L, TF, TE,                None, 0,      't',    None, 0),
+    ('tuck',     XT, -TA, TF, L + 2 * TA,      'tuck', -90,  'ltb',  None, 0),
+    ('tuckEarT', XT, -TA - TE, TF, TE,         None, 0,      'b',    None, 0),
+    ('tuckEarB', XT, L + TA, TF, TE,           None, 0,      't',    None, 0),
     ('earT',     XL, -E, W, E,                 None, 0,      'b',    None, 0),
     ('earB',     XL, L, W, E,                  None, 0,      't',    None, 0),
     ('dustFT',   -D, -DFL, D, DFL,             None, 0,      'b',    None, 0),
@@ -239,8 +243,10 @@ def outline(name):
         return [(a, y0), (a + c, y0 + s * (E - 4)), (a + c + 6, y0 + s * E), (b - c - 6, y0 + s * E), (b - c, y0 + s * (E - 4)), (b, y0)]
     if name in ('tuckEarT', 'tuckEarB'):
         if name == 'tuckEarT':
-            return [(XT, 0), (XT, -TE + q), (XT + q, -TE)] + _arc(XT + TF - r, -TE + r, r, -90, 0) + [(XT + TF, 0)]
-        return [(XT, L), (XT, L + TE - q), (XT + q, L + TE)] + _arc(XT + TF - r, L + TE - r, r, 90, 0) + [(XT + TF, L)]
+            y0 = -TA
+            return [(XT, y0), (XT, y0 - TE + q), (XT + q, y0 - TE)] + _arc(XT + TF - r, y0 - TE + r, r, -90, 0) + [(XT + TF, y0)]
+        y0 = L + TA
+        return [(XT, y0), (XT, y0 + TE - q), (XT + q, y0 + TE)] + _arc(XT + TF - r, y0 + TE - r, r, 90, 0) + [(XT + TF, y0)]
     if name.startswith('dust'):
         if name.endswith('T'):
             return [(x, y + h), (x, y + k), (x + k, y), (x + w - k, y), (x + w, y + k), (x + w, y + h)]
@@ -259,9 +265,9 @@ def extra_cuts():
     """Custom outlines in flat outside-view coordinates: rounded tuck, tapered ears,
     chamfered dust flaps, tabbed inner end walls and the base slots they lock into."""
     p = []
-    r, q = TER, 4                                             # tuck locking ears: rounded outer corner
-    p.append(f'M{XT} 0 L{XT} {-TE + q} Q{XT} {-TE} {XT + q} {-TE} L{XT + TF - r} {-TE} A{r} {r} 0 0 1 {XT + TF} {-TE + r} L{XT + TF} 0')
-    p.append(f'M{XT} {L} L{XT} {L + TE - q} Q{XT} {L + TE} {XT + q} {L + TE} L{XT + TF - r} {L + TE} A{r} {r} 0 0 0 {XT + TF} {L + TE - r} L{XT + TF} {L}')
+    for pts in (outline('tuckEarT'), outline('tuckEarB')):    # front flap ears: rounded outer corner
+        p.append('M' + ' L'.join(f'{a:.2f} {b:.2f}' for a, b in pts))
+    p.append(f'M{XT} {-TA} L{XT} 0 M{XT} {L} L{XT} {L + TA}')    # short cuts where the flap runs past the lid
     for pts in (outline('earT'), outline('earB')):            # lid side flaps: tapered, set back from the tuck
         p.append('M' + ' L'.join(f'{a:.2f} {b:.2f}' for a, b in pts))
     k = 8                                                     # dust flaps: chamfered outer corners
@@ -321,7 +327,7 @@ def dieline(art, side, finish):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    meta = {'L': L, 'W': W, 'D': D, 'T': T, 'TF': TF, 'TE': TE, 'TER': TER, 'E': E, 'DFL': DFL, 'DI': DI, 'sheet': [round(SHEET_W, 1), round(SHEET_H, 1)]}
+    meta = {'L': L, 'W': W, 'D': D, 'T': T, 'TF': TF, 'TA': TA, 'TE': TE, 'TER': TER, 'E': E, 'DFL': DFL, 'DI': DI, 'sheet': [round(SHEET_W, 1), round(SHEET_H, 1)]}
     ins, _ = inside_panels()
     (OUT / 'panels/inside').mkdir(parents=True, exist_ok=True)
     for k, v in ins.items(): (OUT / f'panels/inside/{k}.svg').write_text(v)

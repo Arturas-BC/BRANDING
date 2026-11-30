@@ -112,9 +112,10 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
       <thead><tr><th>Panel</th><th>Premium</th><th>Kraft</th></tr></thead>
       <tbody>
         <tr><td>Lid</td><td>Seal in brass, 78 mm. "Made to be touched" in Plex Mono, reading from the front.</td><td>Seal in Kiln.</td></tr>
-        <tr><td>Front</td><td>The front wall carries the wordmark with ® (128 mm wide) and the "Porcelain switches &amp; sockets" descriptor. The lid's front tuck flap and its ears go inside, behind this wall, so they carry only the black flood.</td><td>Kiln.</td></tr>
+        <tr><td>Front flap</td><td>The lid's front flap closes down over the outside of the front wall, so it is the face of the box. It carries the wordmark with ® (128 mm wide) and "Porcelain switches &amp; sockets". Its rounded ears wrap round the front corners onto the ends.</td><td>Kiln.</td></tr>
+        <tr><td>Front wall</td><td>The wordmark again, for when the lid is open, and oldeworlde.eu in the 14 mm strip the flap leaves showing when closed.</td><td>Kiln.</td></tr>
         <tr><td>Back</td><td>"The old world, switched on." in Bodoni italic, with oldeworlde.eu in brass.</td><td>Kiln.</td></tr>
-        <tr><td>Ends</td><td>The Dial, "Porcelain inside · handle with care", and a Twist band in porcelain and brass.</td><td>Kiln Twist on kraft.</td></tr>
+        <tr><td>Ends</td><td>The Dial, "Porcelain inside · handle with care" and a Twist band, all kept clear of the area the flap ears cover.</td><td>Kiln Twist on kraft.</td></tr>
         <tr><td>Base</td><td>Wordmark, the trade mark notice for URBN SPLY CO LTD, address, "Please recycle this box", pack reference and an FSC placeholder.</td><td>Same, in Kiln.</td></tr>
         <tr><td>Inside lid</td><td>"Made to be touched." in Bodoni italic, a Twist band, and a QR code placeholder for wiring diagrams.</td><td>Unprinted.</td></tr>
         <tr><td>Inside base</td><td>The Dial and "Fitted it? We'd love to see the wall.", revealed when the product is lifted out.</td><td>Unprinted.</td></tr>
@@ -134,7 +135,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     <div class="tw"><table>
       <thead><tr><th>Item</th><th>Premium</th><th>Kraft</th></tr></thead>
       <tbody>
-        <tr><td>Style</td><td colspan="2">FEFCO 0427 roll-end tuck-front mailer, internal 200 × 125 × 75 mm. Lid hinged on the long back edge, rolled double end walls with locking tabs, dust flaps on the front and back walls, lid side flaps, and a front tuck flap that tucks inside the front wall, with rounded locking ears that slide into the rolled end walls.</td></tr>
+        <tr><td>Style</td><td colspan="2">FEFCO 0427 roll-end tuck-front mailer, internal 200 × 125 × 75 mm. Lid hinged on the long back edge, rolled double end walls with locking tabs, dust flaps on the front and back walls, lid side flaps, and a front flap that closes over the outside of the front wall, with rounded ears that wrap round the front corners.</td></tr>
         <tr><td>Board</td><td>E-flute, white-top liner outside, white inside liner</td><td>E-flute, kraft both sides</td></tr>
         <tr><td>Outside</td><td>2 colours: Kiln flood (Black 6 C) with Porcelain knock-outs, plus Brass PMS 7562 C. Optional matte gold foil on the seal.</td><td>1 colour: Kiln (Black 6 C)</td></tr>
         <tr><td>Inside</td><td>1 colour: Kiln and Brass details (2nd colour optional) on the white liner</td><td>None</td></tr>
@@ -162,6 +163,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     <div style="display:grid;gap:.6rem"><span class="lab acc">Panels</span><h2>Every face, the right way up.</h2></div>
     <div class="panels">
       <figure><img src="panels/premium/lid.svg" alt="Lid panel"><figcaption><b>Lid</b> · 200 × 125</figcaption></figure>
+      <figure><img src="panels/premium/tuck.svg" alt="Front flap"><figcaption><b>Front flap</b> · 206 × 60</figcaption></figure>
       <figure><img src="panels/premium/front.svg" alt="Front wall"><figcaption><b>Front wall</b> · 200 × 75</figcaption></figure>
       <figure><img src="panels/premium/back.svg" alt="Back panel"><figcaption><b>Back</b> · 200 × 75</figcaption></figure>
       <figure><img src="panels/premium/side.svg" alt="End panel"><figcaption><b>Ends ×2</b> · 125 × 75</figcaption></figure>
@@ -239,21 +241,23 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     lid:     {parent:'back', at:['XL',0], axis:'x', ang: 90, stage:'lid', shift:[0,0,-1.2]},
     earT:    {parent:'lid', at:['XL',0], axis:'z', ang: 90, stage:'lidflaps', shift:[-3,0,0]},
     earB:    {parent:'lid', at:['XL','L'],axis:'z', ang:-90, stage:'lidflaps', shift:[3,0,0]},
-    tuck:    {parent:'lid', at:['XT',0], axis:'x', ang: 90, stage:'tuck', shift:[0,0,1.2]},
-    tuckEarT:{parent:'tuck', at:['XT',0], axis:'z', ang: 90, stage:'tuckears', shift:[-.9,0,0]},
-    tuckEarB:{parent:'tuck', at:['XT','L'],axis:'z', ang:-90, stage:'tuckears', shift:[.9,0,0]},
+    // front flap closes OVER the outside of the front wall: hinge sits just past the wall's thickness
+    tuck:    {parent:'lid', at:['XT',0], axis:'x', ang: 90, stage:'tuck', shift:[0,0,-1.2]},
+    // its ears wrap round the front corners onto the outside of the end walls
+    tuckEarT:{parent:'tuck', at:['XT','-TA'], axis:'z', ang: 90, stage:'tuckears'},
+    tuckEarB:{parent:'tuck', at:['XT','LTA'], axis:'z', ang:-90, stage:'tuckears'},
   };
   // Real assembly order: walls up, dust flaps in, ends up and rolled over (tabs lock in the base),
   // then the lid comes over: side flaps and the tuck (with its ears) fold in and go inside the box.
-  const STAGE={walls:[0,.16], dust:[.12,.26], ends:[.24,.38], roll:[.36,.56], lidflaps:[.6,.72], tuckears:[.62,.72], tuck:[.62,.76], lid:[.58,.96]};
+  const STAGE={walls:[0,.16], dust:[.12,.26], ends:[.24,.38], roll:[.36,.56], lidflaps:[.6,.72], tuck:[.62,.76], lid:[.58,.9], tuckears:[.9,.99]};
   const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
   const stageP=(st,p)=>sm((p-STAGE[st][0])/(STAGE[st][1]-STAGE[st][0]));
 
   const loader=(src)=>new Promise(res=>{const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src;});
   function noise(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h);
     const id=x.getImageData(0,0,w,h), d=id.data; for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*38; d[i]+=n; d[i+1]+=n*.9; d[i+2]+=n*.8;} x.putImageData(id,0,0); return c; }
-  const PANEL={lid:['L','W'], front:['L','D'], back:['L','D'], side:['W','D'], base:['L','W'], inner_side:['W','DI'], lid_under:['L','W'], base_in:['L','W'], back_in:['L','D']};
-  const dim=k=>({L,W,D,DI:M.DI})[k];
+  const PANEL={tuck:['LT','TF'], lid:['L','W'], front:['L','D'], back:['L','D'], side:['W','D'], base:['L','W'], inner_side:['W','DI'], lid_under:['L','W'], base_in:['L','W'], back_in:['L','D']};
+  const dim=k=>({L,W,D,DI:M.DI,LT:L+2*M.TA,TF:M.TF})[k];
   async function pieceTexture(pc, inside, fin){
     const ppm=4, cw=Math.round(pc.w*ppm), ch=Math.round(pc.h*ppm);
     const c=document.createElement('canvas'); c.width=cw; c.height=ch; const x=c.getContext('2d');
@@ -275,7 +279,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
 
   const root=new THREE.Group(); scene.add(root);
   const nodes={};
-  function resolve(v){ return typeof v==='number'?v:({W, L, XL, XT, '-D':-D, '-D2T':-D-2*T, LD:L+D, LD2T:L+D+2*T})[v]; }
+  function resolve(v){ return typeof v==='number'?v:({W, L, XL, XT, '-D':-D, '-D2T':-D-2*T, LD:L+D, LD2T:L+D+2*T, '-TA':-M.TA, LTA:L+M.TA})[v]; }
   function hingePoint(name){
     if(name==='base') return [0,0];
     const h=HINGE[name]; const at=h.at.map(resolve);
