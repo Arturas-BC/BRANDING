@@ -21,7 +21,7 @@ const orbit = (tgt, r, h, deg) => [tgt[0] + r * Math.sin(deg * Math.PI / 180), h
 
 const FRONT = {cam: [255, 200, 400], tgt: [0, 38, 0]};
 const FLAT = {cam: [40, 980, 380], tgt: [0, 0, -95]};
-const OPEN = {cam: [-380, 410, 510], tgt: [0, 85, -40]};
+const OPEN = {cam: [-430, 470, 600], tgt: [0, 75, -35]};
 
 function state(t) {
   const s = {fold: 1, open: 0, two: false, one: true, overlay: null};
@@ -71,7 +71,7 @@ function state(t) {
     const k = ease(seg(t, T.both));
     s.two = true; s.x1 = -150; s.x2 = 150; s.r1 = -.12; s.r2 = .12;
     s.open = 0; s.open2 = 0;
-    s.cam = [lerp(-120, 140, k), lerp(330, 260, k), lerp(820, 760, k)]; s.tgt = [0, 30, 0];
+    s.cam = [lerp(-110, 130, k), lerp(270, 220, k), lerp(640, 600, k)]; s.tgt = [0, 35, 0];
     s.overlay = {kind: 'cap', label: 'Premium and kraft', line: 'Two finishes, one dieline.', a: seg(t, [T.both[0] + .4, T.both[0] + 1.1]) * (1 - seg(t, [T.both[1] - .5, T.both[1]]))};
     return s;
   }
