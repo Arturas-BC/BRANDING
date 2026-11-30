@@ -224,6 +224,37 @@ def edges(x, y, w, h, crease, skip=''):
 SHAPED = {'tuckEarT': 'tlr', 'tuckEarB': 'blr', 'earT': 'tlr', 'earB': 'blr', 'dustFT': 'tlr', 'dustFB': 'blr', 'dustBT': 'tlr', 'dustBB': 'blr',
           'endTIn': 't', 'endBIn': 'b'}
 
+def _arc(cx, cy, r, a0, a1, n=10):
+    return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+
+def outline(name):
+    """Exact cut outline of a piece as a point list, in flat outside-view coordinates."""
+    pc = {p[0]: p for p in PIECES}[name]
+    x, y, w, h = pc[1:5]
+    c, k, q, r = 16, 8, 4, TER
+    if name in ('earT', 'earB'):
+        s = -1 if name == 'earT' else 1
+        y0 = 0 if name == 'earT' else L
+        a, b = XL + 1, XT - 4                     # set back from the hinge and the tuck crease
+        return [(a, y0), (a + c, y0 + s * (E - 4)), (a + c + 6, y0 + s * E), (b - c - 6, y0 + s * E), (b - c, y0 + s * (E - 4)), (b, y0)]
+    if name in ('tuckEarT', 'tuckEarB'):
+        if name == 'tuckEarT':
+            return [(XT, 0), (XT, -TE + q), (XT + q, -TE)] + _arc(XT + TF - r, -TE + r, r, -90, 0) + [(XT + TF, 0)]
+        return [(XT, L), (XT, L + TE - q), (XT + q, L + TE)] + _arc(XT + TF - r, L + TE - r, r, 90, 0) + [(XT + TF, L)]
+    if name.startswith('dust'):
+        if name.endswith('T'):
+            return [(x, y + h), (x, y + k), (x + k, y), (x + w - k, y), (x + w, y + k), (x + w, y + h)]
+        return [(x, y), (x, y + h - k), (x + k, y + h), (x + w - k, y + h), (x + w, y + h - k), (x + w, y)]
+    if name in ('endTIn', 'endBIn'):
+        top = name == 'endTIn'
+        edge, near = (YT, y + h) if top else (YB, y)
+        s = -1 if top else 1
+        pts = [(0, near), (0, edge)]
+        for cx in (W * .3, W * .7):
+            pts += [(cx - 12, edge), (cx - 10, edge + s * TAB), (cx + 10, edge + s * TAB), (cx + 12, edge)]
+        return pts + [(W, edge), (W, near)]
+    return [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
+
 def extra_cuts():
     """Custom outlines in flat outside-view coordinates: rounded tuck, tapered ears,
     chamfered dust flaps, tabbed inner end walls and the base slots they lock into."""
@@ -231,9 +262,8 @@ def extra_cuts():
     r, q = TER, 4                                             # tuck locking ears: rounded outer corner
     p.append(f'M{XT} 0 L{XT} {-TE + q} Q{XT} {-TE} {XT + q} {-TE} L{XT + TF - r} {-TE} A{r} {r} 0 0 1 {XT + TF} {-TE + r} L{XT + TF} 0')
     p.append(f'M{XT} {L} L{XT} {L + TE - q} Q{XT} {L + TE} {XT + q} {L + TE} L{XT + TF - r} {L + TE} A{r} {r} 0 0 0 {XT + TF} {L + TE - r} L{XT + TF} {L}')
-    c = 16                                                    # ears: tapered with soft corners
-    p.append(f'M{XL} 0 L{XL + c} {-E + 4} Q{XL + c + 1} {-E} {XL + c + 6} {-E} L{XL + W - c - 6} {-E} Q{XL + W - c - 1} {-E} {XL + W - c} {-E + 4} L{XL + W} 0')
-    p.append(f'M{XL} {L} L{XL + c} {L + E - 4} Q{XL + c + 1} {L + E} {XL + c + 6} {L + E} L{XL + W - c - 6} {L + E} Q{XL + W - c - 1} {L + E} {XL + W - c} {L + E - 4} L{XL + W} {L}')
+    for pts in (outline('earT'), outline('earB')):            # lid side flaps: tapered, set back from the tuck
+        p.append('M' + ' L'.join(f'{a:.2f} {b:.2f}' for a, b in pts))
     k = 8                                                     # dust flaps: chamfered outer corners
     for x0 in (-D, W):
         p.append(f'M{x0} 0 L{x0} {-DFL + k} L{x0 + k} {-DFL} L{x0 + D - k} {-DFL} L{x0 + D} {-DFL + k} L{x0 + D} 0')
@@ -301,6 +331,10 @@ def main():
         for k, v in art.items(): (OUT / f'panels/{fin}/{k}.svg').write_text(v)
         (OUT / f'dieline-outside-{fin}.svg').write_text(dieline(art, 'outside', fin))
     (OUT / 'dieline-inside.svg').write_text(dieline(ins, 'inside', 'premium'))
+    meta['XL'], meta['XT'], meta['YT'], meta['YB'], meta['TAB'] = XL, XT, YT, YB, TAB
+    meta['pieces'] = [dict(name=n, x=x, y=y, w=w, h=h, art=a, rot=r, iart=ia, irot=ir,
+                           pts=[[round(px, 2), round(py, 2)] for px, py in outline(n)])
+                      for n, x, y, w, h, a, r, cr, ia, ir in PIECES]
     (OUT / 'mailer.json').write_text(json.dumps(meta))
     print('sheet', meta['sheet'])
 

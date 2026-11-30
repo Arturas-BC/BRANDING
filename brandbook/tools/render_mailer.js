@@ -12,7 +12,8 @@ const types = {'.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'applicat
   const shots = [
     ['mailer-closed-premium.png', '', null],
     ['mailer-open-premium.png', '#open', null],
-    ['mailer-lid-premium.png', '', 'vTop'],
+    ['mailer-flat-premium.png', '#flat', null],
+    ['mailer-folding-premium.png', '#mid', null],
     ['mailer-closed-kraft.png', '#kraft', null],
   ];
   for (const [name, hash, button] of shots) {

@@ -85,7 +85,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
 <div class="stage">
   <canvas id="view" aria-label="3D model of the Olde Worlde mailer box. Drag to rotate, scroll or pinch to zoom."></canvas>
   <span class="status" id="status">Loading artwork…</span>
-  <span class="hint">Drag to turn · scroll to zoom</span>
+  <span class="hint">Folded from the real dieline · drag to turn</span>
   <div class="hud">
     <div class="pill" role="group" aria-label="Finish">
       <button type="button" id="finPremium" aria-pressed="true">Premium · black</button>
@@ -112,7 +112,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
       <thead><tr><th>Panel</th><th>Premium</th><th>Kraft</th></tr></thead>
       <tbody>
         <tr><td>Lid</td><td>Seal in brass, 78 mm. "Made to be touched" in Plex Mono, reading from the front.</td><td>Seal in Kiln.</td></tr>
-        <tr><td>Front</td><td>Wordmark with ® in Porcelain, 128 mm wide, and the "Porcelain switches &amp; sockets" descriptor.</td><td>Kiln.</td></tr>
+        <tr><td>Front</td><td>The front wall carries the wordmark with ® (128 mm wide) and the "Porcelain switches &amp; sockets" descriptor. The lid's front tuck flap and its ears go inside, behind this wall, so they carry only the black flood.</td><td>Kiln.</td></tr>
         <tr><td>Back</td><td>"The old world, switched on." in Bodoni italic, with oldeworlde.eu in brass.</td><td>Kiln.</td></tr>
         <tr><td>Ends</td><td>The Dial, "Porcelain inside · handle with care", and a Twist band in porcelain and brass.</td><td>Kiln Twist on kraft.</td></tr>
         <tr><td>Base</td><td>Wordmark, the trade mark notice for URBN SPLY CO LTD, address, "Please recycle this box", pack reference and an FSC placeholder.</td><td>Same, in Kiln.</td></tr>
@@ -134,7 +134,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     <div class="tw"><table>
       <thead><tr><th>Item</th><th>Premium</th><th>Kraft</th></tr></thead>
       <tbody>
-        <tr><td>Style</td><td colspan="2">FEFCO 0427 roll-end tuck-front mailer, internal 200 × 125 × 75 mm. Lid hinged on the long back edge, rolled double end walls with locking tabs, dust flaps on the front and back walls, lid side flaps, and a front tuck flap with rounded locking ears that fold into the rolled ends.</td></tr>
+        <tr><td>Style</td><td colspan="2">FEFCO 0427 roll-end tuck-front mailer, internal 200 × 125 × 75 mm. Lid hinged on the long back edge, rolled double end walls with locking tabs, dust flaps on the front and back walls, lid side flaps, and a front tuck flap that tucks inside the front wall, with rounded locking ears that slide into the rolled end walls.</td></tr>
         <tr><td>Board</td><td>E-flute, white-top liner outside, white inside liner</td><td>E-flute, kraft both sides</td></tr>
         <tr><td>Outside</td><td>2 colours: Kiln flood (Black 6 C) with Porcelain knock-outs, plus Brass PMS 7562 C. Optional matte gold foil on the seal.</td><td>1 colour: Kiln (Black 6 C)</td></tr>
         <tr><td>Inside</td><td>1 colour: Kiln and Brass details (2nd colour optional) on the white liner</td><td>None</td></tr>
@@ -162,7 +162,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     <div style="display:grid;gap:.6rem"><span class="lab acc">Panels</span><h2>Every face, the right way up.</h2></div>
     <div class="panels">
       <figure><img src="panels/premium/lid.svg" alt="Lid panel"><figcaption><b>Lid</b> · 200 × 125</figcaption></figure>
-      <figure><img src="panels/premium/front.svg" alt="Front panel"><figcaption><b>Front</b> · 200 × 75</figcaption></figure>
+      <figure><img src="panels/premium/front.svg" alt="Front wall"><figcaption><b>Front wall</b> · 200 × 75</figcaption></figure>
       <figure><img src="panels/premium/back.svg" alt="Back panel"><figcaption><b>Back</b> · 200 × 75</figcaption></figure>
       <figure><img src="panels/premium/side.svg" alt="End panel"><figcaption><b>Ends ×2</b> · 125 × 75</figcaption></figure>
       <figure><img src="panels/premium/base.svg" alt="Base panel"><figcaption><b>Base</b> · 200 × 125</figcaption></figure>
@@ -193,194 +193,215 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (function(){
-  const L=200, W=125, D=75, T=1.5, TF=60, TE=45, TER=30, E=D-8, DI=D-2*T;
-  const C={kiln:'#141312', porc:'#F4F3EF', kraft:'#B48E66', flute:'#B89466', kraftIn:'#C8A57D'};
+  // Physical fold model. Every piece is the exact cut outline from the dieline (mailer.json),
+  // hinged on its real crease and folded in the real assembly order. Nothing is placed by hand:
+  // whatever ends up outside is exactly the printed face that will be outside.
   const status=document.getElementById('status');
   const canvas=document.getElementById('view');
+  const C={kiln:'#141312', porc:'#F4F3EF', kraft:'#B48E66', flute:'#B89466'};
   let renderer;
-  try{ renderer=new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, preserveDrawingBuffer:true}); renderer.setClearColor(0x000000, 0); }
+  try{ renderer=new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, preserveDrawingBuffer:true}); renderer.setClearColor(0x000000,0); }
   catch(e){ status.textContent='3D needs WebGL, which this browser has turned off. The flat artwork is below.'; return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
-  renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.NoToneMapping;
   renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  renderer.toneMapping=THREE.NoToneMapping;
 
   const scene=new THREE.Scene();
-  const camera=new THREE.PerspectiveCamera(32, 1, 1, 5000);
-  const controls=new THREE.OrbitControls(camera, canvas);
-  controls.enableDamping=true; controls.dampingFactor=.08; controls.minDistance=260; controls.maxDistance=1100;
-  controls.target.set(0, 40, 0); controls.maxPolarAngle=Math.PI*.49;
-
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b2a6, .75));
-  const key=new THREE.DirectionalLight(0xfff4e6, 1.15); key.position.set(-260, 420, 260);
-  key.castShadow=true; key.shadow.mapSize.set(2048,2048);
-  Object.assign(key.shadow.camera,{left:-320,right:320,top:320,bottom:-320,near:50,far:1400}); key.shadow.bias=-.0004; key.shadow.radius=4;
+  const camera=new THREE.PerspectiveCamera(32,1,1,6000);
+  const controls=new THREE.OrbitControls(camera,canvas);
+  controls.enableDamping=true; controls.dampingFactor=.08; controls.minDistance=220; controls.maxDistance=1800; controls.maxPolarAngle=Math.PI*.49;
+  scene.add(new THREE.HemisphereLight(0xffffff,0xb9b2a6,.75));
+  const key=new THREE.DirectionalLight(0xfff4e6,1.1); key.position.set(-300,520,320); key.castShadow=true;
+  key.shadow.mapSize.set(2048,2048); Object.assign(key.shadow.camera,{left:-450,right:450,top:450,bottom:-450,near:50,far:1800}); key.shadow.bias=-.0005; key.shadow.radius=4;
   scene.add(key);
-  const fill=new THREE.DirectionalLight(0xe8eef5, .35); fill.position.set(300, 160, -200); scene.add(fill);
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000), new THREE.ShadowMaterial({opacity:.22}));
-  floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+  const fill=new THREE.DirectionalLight(0xe8eef5,.35); fill.position.set(320,180,-260); scene.add(fill);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000), new THREE.ShadowMaterial({opacity:.2}));
+  floor.rotation.x=-Math.PI/2; floor.position.y=-.2; floor.receiveShadow=true; scene.add(floor);
 
-  // ---- textures from the panel SVGs ----
-  const loader=(src)=>new Promise((res)=>{const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src;});
-  function noiseCanvas(w,h,base,amount){
-    const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d');
-    x.fillStyle=base; x.fillRect(0,0,w,h);
-    const id=x.getImageData(0,0,w,h), d=id.data;
-    for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*amount; d[i]+=n; d[i+1]+=n*.9; d[i+2]+=n*.8;}
-    x.putImageData(id,0,0);
-    for(let i=0;i<w;i+=3){x.fillStyle='rgba(90,60,30,'+(Math.random()*.05)+')'; x.fillRect(i,0,1,h);}
-    return c;
-  }
-  async function tex(src, wmm, hmm, kraft){
-    const ppm=5, w=Math.round(wmm*ppm), h=Math.round(hmm*ppm);
-    const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d');
-    const im=src?await loader(src):null;
-    if(im) x.drawImage(im,0,0,w,h); else { x.fillStyle=kraft?C.kraft:C.kiln; x.fillRect(0,0,w,h); }
-    if(kraft){ x.globalCompositeOperation='multiply'; x.globalAlpha=.55; x.drawImage(noiseCanvas(w,h,'#ffffff',38),0,0); x.globalAlpha=1; x.globalCompositeOperation='source-over'; }
+  let M, L, W, D, T, XL, XT;
+  // Sheet (x,y) on the dieline -> 3D, before folding. The outside print faces down, as when you fold it.
+  const map=(x,y)=>new THREE.Vector3(L/2-y, 0, W/2-x);
+
+  // Hinges: parent piece, crease point on the sheet, axis, closed angle (deg), stage, small board-thickness allowance
+  const HINGE={
+    front:   {parent:'base', at:[0,0],   axis:'x', ang:-90, stage:'walls'},
+    back:    {parent:'base', at:[0,0],   axis:'x', ang: 90, stage:'walls', atX:'W'},
+    dustFT:  {parent:'front', at:[0,0],  axis:'z', ang: 90, stage:'dust'},
+    dustFB:  {parent:'front', at:[0,'L'],axis:'z', ang:-90, stage:'dust'},
+    dustBT:  {parent:'back', at:['W',0], axis:'z', ang: 90, stage:'dust'},
+    dustBB:  {parent:'back', at:['W','L'],axis:'z', ang:-90, stage:'dust'},
+    endT:    {parent:'base', at:[0,0],   axis:'z', ang: 90, stage:'ends', shift:[1.2,0,0]},
+    endTFold:{parent:'endT', at:[0,'-D'],axis:'z', ang: 90, stage:'roll'},
+    endTIn:  {parent:'endTFold', at:[0,'-D2T'], axis:'z', ang: 90, stage:'roll'},
+    endB:    {parent:'base', at:[0,'L'], axis:'z', ang:-90, stage:'ends', shift:[-1.2,0,0]},
+    endBFold:{parent:'endB', at:[0,'LD'],axis:'z', ang:-90, stage:'roll'},
+    endBIn:  {parent:'endBFold', at:[0,'LD2T'], axis:'z', ang:-90, stage:'roll'},
+    lid:     {parent:'back', at:['XL',0], axis:'x', ang: 90, stage:'lid', shift:[0,0,-1.2]},
+    earT:    {parent:'lid', at:['XL',0], axis:'z', ang: 90, stage:'lidflaps', shift:[-3,0,0]},
+    earB:    {parent:'lid', at:['XL','L'],axis:'z', ang:-90, stage:'lidflaps', shift:[3,0,0]},
+    tuck:    {parent:'lid', at:['XT',0], axis:'x', ang: 90, stage:'tuck', shift:[0,0,1.2]},
+    tuckEarT:{parent:'tuck', at:['XT',0], axis:'z', ang: 90, stage:'tuckears', shift:[-.9,0,0]},
+    tuckEarB:{parent:'tuck', at:['XT','L'],axis:'z', ang:-90, stage:'tuckears', shift:[.9,0,0]},
+  };
+  // Real assembly order: walls up, dust flaps in, ends up and rolled over (tabs lock in the base),
+  // then the lid comes over: side flaps and the tuck (with its ears) fold in and go inside the box.
+  const STAGE={walls:[0,.16], dust:[.12,.26], ends:[.24,.38], roll:[.36,.56], lidflaps:[.6,.72], tuckears:[.62,.72], tuck:[.62,.76], lid:[.58,.96]};
+  const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+  const stageP=(st,p)=>sm((p-STAGE[st][0])/(STAGE[st][1]-STAGE[st][0]));
+
+  const loader=(src)=>new Promise(res=>{const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src;});
+  function noise(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h);
+    const id=x.getImageData(0,0,w,h), d=id.data; for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*38; d[i]+=n; d[i+1]+=n*.9; d[i+2]+=n*.8;} x.putImageData(id,0,0); return c; }
+  const PANEL={lid:['L','W'], front:['L','D'], back:['L','D'], side:['W','D'], base:['L','W'], inner_side:['W','DI'], lid_under:['L','W'], base_in:['L','W'], back_in:['L','D']};
+  const dim=k=>({L,W,D,DI:M.DI})[k];
+  async function pieceTexture(pc, inside, fin){
+    const ppm=4, cw=Math.round(pc.w*ppm), ch=Math.round(pc.h*ppm);
+    const c=document.createElement('canvas'); c.width=cw; c.height=ch; const x=c.getContext('2d');
+    const kraft=fin==='kraft';
+    x.fillStyle=kraft?C.kraft:(inside?C.porc:C.kiln); x.fillRect(0,0,cw,ch);
+    const key=inside?(kraft?null:pc.iart):pc.art, rot=inside?pc.irot:pc.rot;
+    if(key){
+      const im=await loader((inside?'panels/inside/':'panels/'+fin+'/')+key+'.svg');
+      if(im){
+        const [aw,ah]=PANEL[key].map(k=>dim(k)*ppm);
+        x.save();
+        if(rot===-90){x.translate(0,ch); x.rotate(-Math.PI/2);} else if(rot===90){x.translate(cw,0); x.rotate(Math.PI/2);} else if(rot===180){x.translate(cw,ch); x.rotate(Math.PI);}
+        x.drawImage(im,0,0,aw,ah); x.restore();
+      }
+    }
+    if(kraft){ x.globalCompositeOperation='multiply'; x.globalAlpha=.5; x.drawImage(noise(cw,ch),0,0); x.globalAlpha=1; x.globalCompositeOperation='source-over'; }
     const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); return t;
   }
-  const mat=(map,color)=>new THREE.MeshStandardMaterial(map?{map,roughness:.82,metalness:0}:{color:new THREE.Color(color),roughness:.86,metalness:0});
 
-  async function buildMats(fin){
-    const k=fin==='kraft', P='panels/'+fin+'/', I='panels/inside/';
-    const plainOut=k?mat(await tex(null,40,40,true)):mat(null,C.kiln);
-    const plainIn=k?mat(await tex(null,40,40,true)):mat(null,C.porc);
-    const m={
-      lid:mat(await tex(P+'lid.svg',L,W,k)), front:mat(await tex(P+'front.svg',L,D,k)), back:mat(await tex(P+'back.svg',L,D,k)),
-      side:mat(await tex(P+'side.svg',W,D,k)), base:mat(await tex(P+'base.svg',L,W,k)),
-      innerSide:mat(await tex(P+'inner_side.svg',W,DI,k)),
-      lidUnder:k?plainIn:mat(await tex(I+'lid_under.svg',L,W,false)), baseIn:k?plainIn:mat(await tex(I+'base_in.svg',L,W,false)),
-      backIn:k?plainIn:mat(await tex(I+'back_in.svg',L,D,false)),
-      out:plainOut, inn:plainIn, edge:mat(null,C.flute)
+  const root=new THREE.Group(); scene.add(root);
+  const nodes={};
+  function resolve(v){ return typeof v==='number'?v:({W, L, XL, XT, '-D':-D, '-D2T':-D-2*T, LD:L+D, LD2T:L+D+2*T})[v]; }
+  function hingePoint(name){
+    if(name==='base') return [0,0];
+    const h=HINGE[name]; const at=h.at.map(resolve);
+    if(name==='back') return [W,0];
+    return at;
+  }
+  function makePiece(pc, outTex, inTex){
+    const [hx,hy]=hingePoint(pc.name), o=map(hx,hy);
+    const shape=new THREE.Shape(pc.pts.map(([x,y])=>{const v=map(x,y).sub(o); return new THREE.Vector2(v.x, v.z);}));
+    const mk=(inside)=>{
+      const g=new THREE.ShapeGeometry(shape, 24); g.rotateX(Math.PI/2);         // (sx,sy) -> (X, 0, Z), face points down (outside)
+      const pos=g.attributes.position, uv=g.attributes.uv;
+      for(let i=0;i<pos.count;i++){
+        const X=pos.getX(i)+o.x, Z=pos.getZ(i)+o.z;
+        const xf=W/2-Z, yf=L/2-X;                                                 // back to sheet coordinates
+        let u=(xf-pc.x)/pc.w; const v=1-(yf-pc.y)/pc.h;
+        if(inside) u=1-u;                                                         // inside face is the mirror view
+        uv.setXY(i,u,v);
+      }
+      uv.needsUpdate=true;
+      const mat=new THREE.MeshStandardMaterial({map:inside?inTex:outTex, roughness:.85, metalness:0, side:inside?THREE.BackSide:THREE.FrontSide});
+      const mesh=new THREE.Mesh(g,mat); mesh.castShadow=true; mesh.receiveShadow=true;
+      if(inside) mesh.position.y=.6;                                            // board thickness, inside face above
+      return mesh;
     };
-    return m;
+    const grp=new THREE.Group(); grp.add(mk(false)); grp.add(mk(true));
+    return grp;
   }
 
-  // ---- geometry ----
-  // BoxGeometry face order: +x, -x, +y, -y, +z, -z
-  function slab(w,h,d,faces,m){
-    const arr=['px','nx','py','ny','pz','nz'].map(f=>faces[f]?m[faces[f]]:m.edge);
-    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), arr); mesh.castShadow=true; mesh.receiveShadow=true; return mesh;
-  }
-  const box=new THREE.Group(); scene.add(box);
-  let lidPivot, tuckPivot, flapL, flapR, tEarL, tEarR, current=null;
-
-  // A flap with a custom outline: two half-thickness layers so the top shows the outside
-  // print and the underside shows the inside print. Shape x -> world x, shape y -> world z.
-  function flap(shape, mTop, mBot, m){
-    const g=new THREE.Group();
-    [[mTop, T/2],[mBot, 0]].forEach(([mm, dy])=>{
-      const geo=new THREE.ExtrudeGeometry(shape,{depth:T/2, bevelEnabled:false, curveSegments:24});
-      geo.rotateX(Math.PI/2); geo.translate(0, dy, 0);
-      const mesh=new THREE.Mesh(geo,[mm, m.edge]); mesh.castShadow=true; mesh.receiveShadow=true; g.add(mesh);
-    });
-    return g;
-  }
-  const TW=L-2*T;                       // tuck body length, ears hinge at its ends
-  function tuckShape(){
-    const hw=TW/2, s=new THREE.Shape();
-    s.moveTo(-hw,0); s.lineTo(hw,0); s.lineTo(hw,TF); s.lineTo(-hw,TF); s.lineTo(-hw,0); return s;
-  }
-  // Locking ear on the tuck: hinged on the tuck end, rounded outer corner (as on the dieline)
-  function tuckEarShape(dir){
-    const r=TER, q=4, s=new THREE.Shape();
-    s.moveTo(0,0); s.lineTo(dir*(TE-q),0); s.quadraticCurveTo(dir*TE,0,dir*TE,q);
-    s.lineTo(dir*TE,TF-r); s.quadraticCurveTo(dir*TE,TF,dir*(TE-r),TF); s.lineTo(0,TF); s.lineTo(0,0); return s;
-  }
-  function earShape(dir){
-    const hw=(W-4)/2, c=16, s=new THREE.Shape();
-    s.moveTo(0,-hw); s.lineTo(dir*(E-4),-hw+c); s.quadraticCurveTo(dir*E,-hw+c+1,dir*E,-hw+c+6);
-    s.lineTo(dir*E,hw-c-6); s.quadraticCurveTo(dir*E,hw-c-1,dir*(E-4),hw-c); s.lineTo(0,hw); s.lineTo(0,-hw); return s;
+  async function build(fin){
+    while(root.children.length) root.remove(root.children[0]);
+    for(const k in nodes) delete nodes[k];
+    const tex={};
+    for(const pc of M.pieces){ tex[pc.name]=[await pieceTexture(pc,false,fin), await pieceTexture(pc,true,fin)]; }
+    // base is the root; every other piece hangs off its parent's pivot
+    const order=['base','front','back','dustFT','dustFB','dustBT','dustBB','endT','endTFold','endTIn','endB','endBFold','endBIn','lid','earT','earB','tuck','tuckEarT','tuckEarB'];
+    const byName=Object.fromEntries(M.pieces.map(p=>[p.name,p]));
+    for(const n of order){
+      const pc=byName[n]; const pivot=new THREE.Group();
+      const [hx,hy]=hingePoint(n), o=map(hx,hy);
+      if(n==='base'){ root.add(pivot); pivot.position.copy(o); }
+      else{
+        const h=HINGE[n], par=nodes[h.parent]; const [px,py]=hingePoint(h.parent), po=map(px,py);
+        pivot.position.copy(o.clone().sub(po)); if(h.shift) pivot.position.add(new THREE.Vector3(...h.shift));
+        par.add(pivot);
+      }
+      pivot.add(makePiece(pc, tex[n][0], tex[n][1]));
+      nodes[n]=pivot;
+    }
+    root.position.y=.6;
+    pose();
   }
 
-  function build(m){
-    while(box.children.length) box.remove(box.children[0]);
-    // base
-    const base=slab(L+2*T, T, W+2*T, {py:'baseIn', ny:'base'}, m); base.position.set(0, T/2, 0); box.add(base);
-    // long walls: single thickness (front and back), dust flaps hidden inside the rolled ends
-    const back=slab(L, D, T, {nz:'back', pz:'backIn', py:'out'}, m); back.position.set(0, T+D/2, -W/2-T/2); box.add(back);
-    const front=slab(L, D, T, {pz:'front', nz:'inn', py:'out'}, m); front.position.set(0, T+D/2, W/2+T/2); box.add(front);
-    // short ends: rolled double walls (outer, rounded fold, inner)
-    [-1,1].forEach(s=>{
-      const o=slab(T, D, W+2*T, s>0?{px:'side', nx:'out'}:{nx:'side', px:'out'}, m); o.position.set(s*(L/2+T/2), T+D/2, 0); box.add(o);
-      const i=slab(T, DI, W, s>0?{nx:'innerSide', px:'out'}:{px:'innerSide', nx:'out'}, m); i.position.set(s*(L/2-1.5*T), T+DI/2, 0); box.add(i);
-      const f=new THREE.Mesh(new THREE.CylinderGeometry(T, T, W+2*T, 20, 1, false, 0, Math.PI), m.out);
-      f.geometry.rotateZ(Math.PI/2); f.geometry.rotateY(Math.PI/2); f.position.set(s*(L/2-T/2), D, 0); f.castShadow=true; box.add(f);
-    });
-    // lid, hinged along the top of the back wall
-    lidPivot=new THREE.Group(); lidPivot.position.set(0, T+D+T/2, -W/2-T); box.add(lidPivot);
-    const lid=slab(L+2*T, T, W+2*T, {py:'lid', ny:'lidUnder'}, m); lid.position.set(0, 0, (W+2*T)/2); lidPivot.add(lid);
-    // rounded front tuck flap: closes down inside the front wall
-    tuckPivot=new THREE.Group(); tuckPivot.position.set(0, -T, W+T/2); lidPivot.add(tuckPivot);
-    tuckPivot.add(flap(tuckShape(), m.out, m.inn, m));
-    // the tuck's locking ears fold back into the pockets of the rolled end walls
-    tEarL=new THREE.Group(); tEarL.position.set(-TW/2, 0, 0); tuckPivot.add(tEarL); tEarL.add(flap(tuckEarShape(-1), m.out, m.inn, m));
-    tEarR=new THREE.Group(); tEarR.position.set( TW/2, 0, 0); tuckPivot.add(tEarR); tEarR.add(flap(tuckEarShape(1), m.out, m.inn, m));
-    // lid ears on the short ends: close down inside the rolled end walls
-    flapL=new THREE.Group(); flapL.position.set(-(L/2-2.5*T), -T, (W+2*T)/2); lidPivot.add(flapL);
-    flapR=new THREE.Group(); flapR.position.set( (L/2-2.5*T), -T, (W+2*T)/2); lidPivot.add(flapR);
-    flapL.add(flap(earShape(-1), m.out, m.inn, m)); flapR.add(flap(earShape(1), m.out, m.inn, m));
-    pose(openVal);
-  }
-
-  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-  let openVal=0, openTarget=0;
-  function pose(a){
-    if(!lidPivot) return;
-    const e=ease(a);
-    lidPivot.rotation.x=-e*THREE.MathUtils.degToRad(112);
-    const f=Math.min(1, e*1.6);
-    tuckPivot.rotation.x=(1-f)*Math.PI/2;
-    flapL.rotation.z= (1-f)*Math.PI/2;
-    flapR.rotation.z=-(1-f)*Math.PI/2;
-    const g=Math.min(1, e*2.2);                       // ears release first when opening
-    tEarL.rotation.z= (1-g)*Math.PI/2;
-    tEarR.rotation.z=-(1-g)*Math.PI/2;
+  let fold=1, foldTarget=1, open=0, openTarget=0;
+  function pose(){
+    for(const n in HINGE){
+      const h=HINGE[n], g=nodes[n]; if(!g) continue;
+      let a=h.ang*stageP(h.stage,fold);
+      if(fold>=.999){                                   // lid opening after assembly
+        if(n==='lid') a=90-118*open;
+        if(n==='earT'||n==='earB') a=h.ang*(1-.75*open);
+        if(n==='tuck') a=90*(1-.8*open);
+        if(n==='tuckEarT'||n==='tuckEarB') a=h.ang*(1-.85*open);
+      }
+      const r=THREE.MathUtils.degToRad(a);
+      g.rotation.set(h.axis==='x'?r:0, 0, h.axis==='z'?r:0);
+    }
   }
 
   const views={
-    front:{p:[250,190,400], t:[0,35,0]},
-    top:{p:[0,470,190], t:[0,30,0]},
-    open:{p:[-420,430,540], t:[0,80,-30]}
+    front:{p:[260,200,420], t:[0,35,0]},
+    open:{p:[-430,440,560], t:[0,85,-40]},
+    flat:{p:[60,1050,320], t:[0,0,-90]},
+    top:{p:[0,480,200], t:[0,30,0]}
   };
   let fly=null;
-  function go(v){ const s=views[v]; fly={from:camera.position.clone(), to:new THREE.Vector3(...s.p), tf:controls.target.clone(), tt:new THREE.Vector3(...s.t), t:0}; }
-  camera.position.set(...views.front.p);
+  function go(v){const s=views[v]; fly={from:camera.position.clone(), to:new THREE.Vector3(...s.p), tf:controls.target.clone(), tt:new THREE.Vector3(...s.t), t:0};}
 
-  // ---- UI ----
-  const openEl=document.getElementById('open');
-  openEl.addEventListener('input',()=>{openTarget=openEl.value/100;});
+  const foldEl=document.getElementById('open');
+  foldEl.min=0; foldEl.max=100; foldEl.value=100;
+  document.querySelector('label[for=open]').textContent='Fold';
+  foldEl.addEventListener('input',()=>{foldTarget=foldEl.value/100; openTarget=0;});
+  const btn=(id,label,fn)=>{const b=document.getElementById(id); b.textContent=label; b.onclick=fn; return b;};
+  btn('vFront','Flat sheet',()=>{openTarget=0; foldTarget=0; foldEl.value=0; go('flat');});
+  btn('vTop','Fold it',()=>{openTarget=0; fold=0; foldTarget=1; foldEl.value=100; slow=true; go('front');});
+  btn('vOpen','Open lid',()=>{foldTarget=1; fold=1; foldEl.value=100; openTarget=1; go('open');});
   const vSpin=document.getElementById('vSpin');
-  document.getElementById('vFront').onclick=()=>{openTarget=0;openEl.value=0;go('front');};
-  document.getElementById('vTop').onclick=()=>{openTarget=0;openEl.value=0;go('top');};
-  document.getElementById('vOpen').onclick=()=>{openTarget=1;openEl.value=100;go('open');};
-  vSpin.onclick=()=>{controls.autoRotate=!controls.autoRotate;vSpin.setAttribute('aria-pressed',controls.autoRotate);};
+  vSpin.onclick=()=>{controls.autoRotate=!controls.autoRotate; vSpin.setAttribute('aria-pressed',controls.autoRotate);};
   controls.autoRotateSpeed=1.2;
+  let slow=false;
+
   const fp=document.getElementById('finPremium'), fk=document.getElementById('finKraft');
-  const cache={};
+  let current=null;
   async function setFinish(fin){
     if(current===fin) return; current=fin;
     fp.setAttribute('aria-pressed',fin==='premium'); fk.setAttribute('aria-pressed',fin==='kraft');
     status.textContent='Loading artwork…';
-    cache[fin]=cache[fin]||await buildMats(fin);
-    build(cache[fin]);
-    status.textContent=fin==='premium'?'Premium · Kiln flood + brass · white inside':'Kraft · one colour Kiln · unprinted inside';
+    await build(fin);
+    status.textContent=fin==='premium'?'Premium · folded from the real dieline':'Kraft · folded from the real dieline';
   }
   fp.onclick=()=>setFinish('premium'); fk.onclick=()=>setFinish('kraft');
 
-  function resize(){ const w=canvas.clientWidth, h=canvas.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();}
   new ResizeObserver(resize).observe(canvas); resize();
-
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function loop(){
     requestAnimationFrame(loop);
-    openVal+= (openTarget-openVal)*(reduce?1:.08); pose(openVal);
-    if(fly){ fly.t=Math.min(1,fly.t+(reduce?1:.035)); const k=ease(fly.t); camera.position.lerpVectors(fly.from,fly.to,k); controls.target.lerpVectors(fly.tf,fly.tt,k); if(fly.t>=1) fly=null; }
+    const k=reduce?1:(slow?.012:.08);
+    fold+= Math.sign(foldTarget-fold)*Math.min(Math.abs(foldTarget-fold), slow?k:Math.abs(foldTarget-fold)*k+.001);
+    if(Math.abs(foldTarget-fold)<.0005){fold=foldTarget; slow=false;}
+    open+=(openTarget-open)*(reduce?1:.07);
+    pose();
+    if(fly){fly.t=Math.min(1,fly.t+(reduce?1:.03)); const e=sm(fly.t); camera.position.lerpVectors(fly.from,fly.to,e); controls.target.lerpVectors(fly.tf,fly.tt,e); if(fly.t>=1) fly=null;}
     controls.update(); renderer.render(scene,camera);
   }
-  // Allow a deep link like #open for screenshots and sharing
-  if(location.hash==='#open'){ openTarget=1; openVal=1; openEl.value=100; camera.position.set(...views.open.p); controls.target.set(...views.open.t); }
-  if(location.hash==='#kraft'){ setFinish('kraft'); } else { setFinish('premium'); }
-  loop();
+
+  fetch('mailer.json').then(r=>r.json()).then(async m=>{
+    M=m; ({L,W,D,T,XL,XT}=m);
+    const h=location.hash;
+    let v='front';
+    if(h.includes('flat')){fold=foldTarget=0; foldEl.value=0; v='flat';}
+    if(h.includes('mid')){fold=foldTarget=.66; foldEl.value=66; v='open';}
+    if(h.includes('open')){open=openTarget=1; v='open';}
+    camera.position.set(...views[v].p); controls.target.set(...views[v].t);
+    await setFinish(h.includes('kraft')?'kraft':'premium');
+    loop();
+  }).catch(()=>{status.textContent='Could not load the dieline data.';});
 })();
 </script>
