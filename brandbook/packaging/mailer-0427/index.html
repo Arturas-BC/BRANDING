@@ -134,7 +134,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     <div class="tw"><table>
       <thead><tr><th>Item</th><th>Premium</th><th>Kraft</th></tr></thead>
       <tbody>
-        <tr><td>Style</td><td colspan="2">FEFCO 0427 roll-end tuck-front mailer, internal 200 × 125 × 75 mm. Lid hinged on the long back edge, rolled double end walls with locking tabs, dust flaps on the front and back walls, lid ears and a rounded front tuck.</td></tr>
+        <tr><td>Style</td><td colspan="2">FEFCO 0427 roll-end tuck-front mailer, internal 200 × 125 × 75 mm. Lid hinged on the long back edge, rolled double end walls with locking tabs, dust flaps on the front and back walls, lid side flaps, and a front tuck flap with rounded locking ears that fold into the rolled ends.</td></tr>
         <tr><td>Board</td><td>E-flute, white-top liner outside, white inside liner</td><td>E-flute, kraft both sides</td></tr>
         <tr><td>Outside</td><td>2 colours: Kiln flood (Black 6 C) with Porcelain knock-outs, plus Brass PMS 7562 C. Optional matte gold foil on the seal.</td><td>1 colour: Kiln (Black 6 C)</td></tr>
         <tr><td>Inside</td><td>1 colour: Kiln and Brass details (2nd colour optional) on the white liner</td><td>None</td></tr>
@@ -193,7 +193,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (function(){
-  const L=200, W=125, D=75, T=1.5, TF=60, TFR=24, E=D-8, DI=D-2*T;
+  const L=200, W=125, D=75, T=1.5, TF=60, TE=45, TER=30, E=D-8, DI=D-2*T;
   const C={kiln:'#141312', porc:'#F4F3EF', kraft:'#B48E66', flute:'#B89466', kraftIn:'#C8A57D'};
   const status=document.getElementById('status');
   const canvas=document.getElementById('view');
@@ -263,7 +263,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), arr); mesh.castShadow=true; mesh.receiveShadow=true; return mesh;
   }
   const box=new THREE.Group(); scene.add(box);
-  let lidPivot, tuckPivot, flapL, flapR, current=null;
+  let lidPivot, tuckPivot, flapL, flapR, tEarL, tEarR, current=null;
 
   // A flap with a custom outline: two half-thickness layers so the top shows the outside
   // print and the underside shows the inside print. Shape x -> world x, shape y -> world z.
@@ -276,10 +276,16 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     });
     return g;
   }
+  const TW=L-2*T;                       // tuck body length, ears hinge at its ends
   function tuckShape(){
-    const hw=(L-4*T)/2, r=TFR, s=new THREE.Shape();
-    s.moveTo(-hw,0); s.lineTo(hw,0); s.lineTo(hw,TF-r); s.quadraticCurveTo(hw,TF,hw-r,TF);
-    s.lineTo(-hw+r,TF); s.quadraticCurveTo(-hw,TF,-hw,TF-r); s.lineTo(-hw,0); return s;
+    const hw=TW/2, s=new THREE.Shape();
+    s.moveTo(-hw,0); s.lineTo(hw,0); s.lineTo(hw,TF); s.lineTo(-hw,TF); s.lineTo(-hw,0); return s;
+  }
+  // Locking ear on the tuck: hinged on the tuck end, rounded outer corner (as on the dieline)
+  function tuckEarShape(dir){
+    const r=TER, q=4, s=new THREE.Shape();
+    s.moveTo(0,0); s.lineTo(dir*(TE-q),0); s.quadraticCurveTo(dir*TE,0,dir*TE,q);
+    s.lineTo(dir*TE,TF-r); s.quadraticCurveTo(dir*TE,TF,dir*(TE-r),TF); s.lineTo(0,TF); s.lineTo(0,0); return s;
   }
   function earShape(dir){
     const hw=(W-4)/2, c=16, s=new THREE.Shape();
@@ -307,6 +313,9 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     // rounded front tuck flap: closes down inside the front wall
     tuckPivot=new THREE.Group(); tuckPivot.position.set(0, -T, W+T/2); lidPivot.add(tuckPivot);
     tuckPivot.add(flap(tuckShape(), m.out, m.inn, m));
+    // the tuck's locking ears fold back into the pockets of the rolled end walls
+    tEarL=new THREE.Group(); tEarL.position.set(-TW/2, 0, 0); tuckPivot.add(tEarL); tEarL.add(flap(tuckEarShape(-1), m.out, m.inn, m));
+    tEarR=new THREE.Group(); tEarR.position.set( TW/2, 0, 0); tuckPivot.add(tEarR); tEarR.add(flap(tuckEarShape(1), m.out, m.inn, m));
     // lid ears on the short ends: close down inside the rolled end walls
     flapL=new THREE.Group(); flapL.position.set(-(L/2-2.5*T), -T, (W+2*T)/2); lidPivot.add(flapL);
     flapR=new THREE.Group(); flapR.position.set( (L/2-2.5*T), -T, (W+2*T)/2); lidPivot.add(flapR);
@@ -324,6 +333,9 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     tuckPivot.rotation.x=(1-f)*Math.PI/2;
     flapL.rotation.z= (1-f)*Math.PI/2;
     flapR.rotation.z=-(1-f)*Math.PI/2;
+    const g=Math.min(1, e*2.2);                       // ears release first when opening
+    tEarL.rotation.z= (1-g)*Math.PI/2;
+    tEarR.rotation.z=-(1-g)*Math.PI/2;
   }
 
   const views={

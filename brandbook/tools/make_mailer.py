@@ -23,9 +23,10 @@ SYM = json.loads((ROOT / 'assets/logo/_symbols.json').read_text())
 L, W, D = 200.0, 125.0, 75.0      # internal length, width, depth
 T = 1.5                           # E-flute calliper
 BLEED = 3.0
-TF = 60.0                         # lid front tuck flap (rounded corners)
-TFR = 24.0                        # tuck corner radius
-E = D - 8                         # lid ears (fold into the rolled ends)
+TF = 60.0                         # lid front tuck flap
+TE = 45.0                         # locking ears on both ends of the tuck flap
+TER = 30.0                        # ear outer corner radius
+E = D - 8                         # lid side flaps (fold down inside the rolled ends)
 DFL = min(D, W / 2 - 4)           # dust flaps on front and back walls
 DI = D - 2 * T                    # inner (rolled) end wall height
 TAB = 6.0                         # locking tab depth
@@ -183,7 +184,9 @@ PIECES = [
     ('front',    -D, 0, D, L,                  'front', -90, 'tbr',  None, 0),
     ('back',     W, 0, D, L,                   'back', 90,   'tblr', 'back_in', -90),
     ('lid',      XL, 0, W, L,                  'lid', -90,   'tblr', 'lid_under', -90),
-    ('tuck',     XT, 0, TF, L,                 None, 0,      'l',    None, 0),
+    ('tuck',     XT, 0, TF, L,                 None, 0,      'ltb',  None, 0),
+    ('tuckEarT', XT, -TE, TF, TE,              None, 0,      'b',    None, 0),
+    ('tuckEarB', XT, L, TF, TE,                None, 0,      't',    None, 0),
     ('earT',     XL, -E, W, E,                 None, 0,      'b',    None, 0),
     ('earB',     XL, L, W, E,                  None, 0,      't',    None, 0),
     ('dustFT',   -D, -DFL, D, DFL,             None, 0,      'b',    None, 0),
@@ -218,15 +221,16 @@ def edges(x, y, w, h, crease, skip=''):
     return cut, cr
 
 # Pieces whose free edges are a custom outline (drawn in extra_cuts), and inner walls whose far edge carries tabs
-SHAPED = {'tuck': 'tbr', 'earT': 'tlr', 'earB': 'blr', 'dustFT': 'tlr', 'dustFB': 'blr', 'dustBT': 'tlr', 'dustBB': 'blr',
+SHAPED = {'tuckEarT': 'tlr', 'tuckEarB': 'blr', 'earT': 'tlr', 'earB': 'blr', 'dustFT': 'tlr', 'dustFB': 'blr', 'dustBT': 'tlr', 'dustBB': 'blr',
           'endTIn': 't', 'endBIn': 'b'}
 
 def extra_cuts():
     """Custom outlines in flat outside-view coordinates: rounded tuck, tapered ears,
     chamfered dust flaps, tabbed inner end walls and the base slots they lock into."""
     p = []
-    r = TFR                                                   # tuck: rounded far corners
-    p.append(f'M{XT} 0 L{XT + TF - r} 0 A{r} {r} 0 0 1 {XT + TF} {r} L{XT + TF} {L - r} A{r} {r} 0 0 1 {XT + TF - r} {L} L{XT} {L}')
+    r, q = TER, 4                                             # tuck locking ears: rounded outer corner
+    p.append(f'M{XT} 0 L{XT} {-TE + q} Q{XT} {-TE} {XT + q} {-TE} L{XT + TF - r} {-TE} A{r} {r} 0 0 1 {XT + TF} {-TE + r} L{XT + TF} 0')
+    p.append(f'M{XT} {L} L{XT} {L + TE - q} Q{XT} {L + TE} {XT + q} {L + TE} L{XT + TF - r} {L + TE} A{r} {r} 0 0 0 {XT + TF} {L + TE - r} L{XT + TF} {L}')
     c = 16                                                    # ears: tapered with soft corners
     p.append(f'M{XL} 0 L{XL + c} {-E + 4} Q{XL + c + 1} {-E} {XL + c + 6} {-E} L{XL + W - c - 6} {-E} Q{XL + W - c - 1} {-E} {XL + W - c} {-E + 4} L{XL + W} 0')
     p.append(f'M{XL} {L} L{XL + c} {L + E - 4} Q{XL + c + 1} {L + E} {XL + c + 6} {L + E} L{XL + W - c - 6} {L + E} Q{XL + W - c - 1} {L + E} {XL + W - c} {L + E - 4} L{XL + W} {L}')
@@ -275,7 +279,7 @@ def dieline(art, side, finish):
            f'<rect x="{ox + 90}" y="{YMAX + 15}" width="10" height="6" fill="{flood}" stroke="{GRAPH}" stroke-width=".2"/>' + text(MONO, 'BLEED 3 MM', 2.8, ox + 103, YMAX + 19, GRAPH))
     labels = ''
     for name, x, y, w, h, key, *_ in PIECES:
-        if name in ('base', 'lid', 'front', 'back', 'tuck', 'endT', 'endB', 'endTIn', 'endBIn', 'earT', 'earB'):
+        if name in ('base', 'lid', 'front', 'back', 'tuck', 'tuckEarT', 'tuckEarB', 'endT', 'endB', 'endTIn', 'endBIn', 'earT', 'earB'):
             labels += text(MONO, name.upper(), 2.2, fx(x, w) + 2, y + 4, '#E0303A', opacity='.85')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{SHEET_W + 2 * pad}mm" height="{SHEET_H + 2 * pad}mm">'
             f'<rect x="{ox - pad}" y="{YMIN - pad}" width="{SHEET_W + 2 * pad}" height="{SHEET_H + 2 * pad}" fill="#FFFFFF"/>'
@@ -287,7 +291,7 @@ def dieline(art, side, finish):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    meta = {'L': L, 'W': W, 'D': D, 'T': T, 'TF': TF, 'TFR': TFR, 'E': E, 'DFL': DFL, 'DI': DI, 'sheet': [round(SHEET_W, 1), round(SHEET_H, 1)]}
+    meta = {'L': L, 'W': W, 'D': D, 'T': T, 'TF': TF, 'TE': TE, 'TER': TER, 'E': E, 'DFL': DFL, 'DI': DI, 'sheet': [round(SHEET_W, 1), round(SHEET_H, 1)]}
     ins, _ = inside_panels()
     (OUT / 'panels/inside').mkdir(parents=True, exist_ok=True)
     for k, v in ins.items(): (OUT / f'panels/inside/{k}.svg').write_text(v)
