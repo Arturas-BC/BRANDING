@@ -24,8 +24,9 @@ L, W, D = 200.0, 125.0, 75.0      # internal length, width, depth
 T = 1.5                           # E-flute calliper
 BLEED = 3.0
 TF = 75.0 + 1.5                   # front flap drops the full outside height (wall + base board)
-TA = 3 * 1.5                      # flap runs past each end by the rolled end's 3 board layers
-TE = 45.0                         # ears on both ends of the front flap (wrap the front corners)
+TA = 0.6                          # flap ends sit in the gap between the outer end wall and the dust flap
+TE = 45.0                         # front flap ears: fold back and slide into the rolled end walls
+ET, EB = 4.0, 3.0                 # ear trimmed at top (clears the rolled fold) and bottom (clears the base)
 TER = 30.0                        # ear outer corner radius
 E = D - 8                         # lid side flaps (fold down inside the rolled ends)
 DFL = min(D, W / 2 - 4)           # dust flaps on front and back walls
@@ -139,10 +140,9 @@ def panels(c, fin):
     def side(cx, uid):                                  # cx: centre of the area the ears leave visible
         return (dial(cx, D / 2 - 10, 18, hi, bg) +
                 caps('Porcelain inside · handle with care', 2.3, cx, D / 2 + 14, hi, track=.3) +
-                twist(cx - 37, D - 12, 74, 4, ba, bb, fin + uid, GAP[fin]))
-    vis = TE + (W - TE) / 2                             # 85 mm from the front edge
-    P['sideT'] = (W, D, side(vis, 'sT'))                # top end: front edge on the left in reading view
-    P['sideB'] = (W, D, side(W - vis, 'sB'))            # bottom end: front edge on the right
+                twist(0, D - 11, W, 5, ba, bb, fin + uid, GAP[fin]))
+    P['sideT'] = (W, D, side(W / 2, 'sT'))              # ends are fully visible: the ears go inside
+    P['sideB'] = (W, D, side(W / 2, 'sB'))
     # Base: legal and recycling
     base = wordmark(16, 18, 58, hi, 'start')
     yy = 34
@@ -193,8 +193,8 @@ PIECES = [
     ('back',     W, 0, D, L,                   'back', 90,   'tblr', 'back_in', -90),
     ('lid',      XL, 0, LD_, L,                'lid', -90,   'tblr', 'lid_under', -90),
     ('tuck',     XT, -TA, TF, L + 2 * TA,      'tuck', -90,  'ltb',  None, 0),
-    ('tuckEarT', XT, -TA - TE, TF, TE,         None, 0,      'b',    None, 0),
-    ('tuckEarB', XT, L + TA, TF, TE,           None, 0,      't',    None, 0),
+    ('tuckEarT', XT + ET, -TA - TE, TF - ET - EB, TE, None, 0, 'b', None, 0),
+    ('tuckEarB', XT + ET, L + TA, TF - ET - EB, TE,   None, 0, 't', None, 0),
     ('earT',     XL, -E, W, E,                 None, 0,      'b',    None, 0),
     ('earB',     XL, L, W, E,                  None, 0,      't',    None, 0),
     ('dustFT',   -D, -DFL, D, DFL,             None, 0,      'b',    None, 0),
@@ -246,11 +246,12 @@ def outline(name):
         a, b = XL + 1, XT - 4                     # set back from the hinge and the tuck crease
         return [(a, y0), (a + c, y0 + s * (E - 4)), (a + c + 6, y0 + s * E), (b - c - 6, y0 + s * E), (b - c, y0 + s * (E - 4)), (b, y0)]
     if name in ('tuckEarT', 'tuckEarB'):
+        a, b = XT + ET, XT + TF - EB
         if name == 'tuckEarT':
             y0 = -TA
-            return [(XT, y0), (XT, y0 - TE + q), (XT + q, y0 - TE)] + _arc(XT + TF - r, y0 - TE + r, r, -90, 0) + [(XT + TF, y0)]
+            return [(a, y0), (a, y0 - TE + q), (a + q, y0 - TE)] + _arc(b - r, y0 - TE + r, r, -90, 0) + [(b, y0)]
         y0 = L + TA
-        return [(XT, y0), (XT, y0 + TE - q), (XT + q, y0 + TE)] + _arc(XT + TF - r, y0 + TE - r, r, 90, 0) + [(XT + TF, y0)]
+        return [(a, y0), (a, y0 + TE - q), (a + q, y0 + TE)] + _arc(b - r, y0 + TE - r, r, 90, 0) + [(b, y0)]
     if name.startswith('dust'):
         if name.endswith('T'):
             return [(x, y + h), (x, y + k), (x + k, y), (x + w - k, y), (x + w, y + k), (x + w, y + h)]
@@ -272,6 +273,7 @@ def extra_cuts():
     for pts in (outline('tuckEarT'), outline('tuckEarB')):    # front flap ears: rounded outer corner
         p.append('M' + ' L'.join(f'{a:.2f} {b:.2f}' for a, b in pts))
     p.append(f'M{XT} {-TA} L{XT} 0 M{XT} {L} L{XT} {L + TA}')    # short cuts where the flap runs past the lid
+    p.append(f'M{XT} {-TA} L{XT + ET} {-TA} M{XT + TF - EB} {-TA} L{XT + TF} {-TA} M{XT} {L + TA} L{XT + ET} {L + TA} M{XT + TF - EB} {L + TA} L{XT + TF} {L + TA}')
     for pts in (outline('earT'), outline('earB')):            # lid side flaps: tapered, set back from the tuck
         p.append('M' + ' L'.join(f'{a:.2f} {b:.2f}' for a, b in pts))
     k = 8                                                     # dust flaps: chamfered outer corners
