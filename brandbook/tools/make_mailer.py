@@ -23,8 +23,8 @@ SYM = json.loads((ROOT / 'assets/logo/_symbols.json').read_text())
 L, W, D = 200.0, 125.0, 75.0      # internal length, width, depth
 T = 1.5                           # E-flute calliper
 BLEED = 3.0
-TF = 60.0                         # lid front tuck flap
-TA = 3.0                          # front flap runs 3 mm past each lid end to clear the end walls
+TF = 75.0 + 1.5                   # front flap drops the full outside height (wall + base board)
+TA = 3 * 1.5                      # flap runs past each end by the rolled end's 3 board layers
 TE = 45.0                         # ears on both ends of the front flap (wrap the front corners)
 TER = 30.0                        # ear outer corner radius
 E = D - 8                         # lid side flaps (fold down inside the rolled ends)
@@ -127,8 +127,8 @@ def panels(c, fin):
     P['lid'] = (L, W, seal(L / 2, W / 2 - 6, 78, acc, bg) +
                 caps('Made to be touched', 3.0, L / 2, W - 13, hi, track=.42))
     # Front: the wordmark
-    P['front'] = (L, D, wordmark(L / 2, D / 2 - 6, 128, hi) +
-                  caps('oldeworlde.eu', 2.5, L / 2, D - 6.5, acc, track=.42))
+    P['front'] = (L, D, wordmark(L / 2, D / 2 - 4, 128, hi) +
+                  caps('oldeworlde.eu', 2.5, L / 2, D / 2 + 13, acc, track=.42))
     # Front flap: closes down over the outside of the front wall, so it is the face of the box
     P['tuck'] = (L + 2 * TA, TF, wordmark((L + 2 * TA) / 2, TF / 2 - 5, 128, hi) +
                  caps('Porcelain switches & sockets', 2.5, (L + 2 * TA) / 2, TF / 2 + 12, mute, track=.42))
@@ -136,10 +136,13 @@ def panels(c, fin):
     P['back'] = (L, D, text(BODI, 'The old world, switched on.', 10.5, L / 2, D / 2 + 2, hi, 'middle') +
                  caps('oldeworlde.eu', 2.5, L / 2, D / 2 + 15, acc, track=.42))
     # Sides: the Dial and courier care line
-    side = (dial(W / 2, 26, 17, hi, bg) +
-            caps('Porcelain inside · handle with care', 2.3, W / 2, D - 11.5, hi, track=.3) +
-            twist(0, D - 7, W, 4, ba, bb, fin + 's', GAP[fin]))
-    P['side'] = (W, D, side)
+    def side(cx, uid):                                  # cx: centre of the area the ears leave visible
+        return (dial(cx, D / 2 - 10, 18, hi, bg) +
+                caps('Porcelain inside · handle with care', 2.3, cx, D / 2 + 14, hi, track=.3) +
+                twist(cx - 37, D - 12, 74, 4, ba, bb, fin + uid, GAP[fin]))
+    vis = TE + (W - TE) / 2                             # 85 mm from the front edge
+    P['sideT'] = (W, D, side(vis, 'sT'))                # top end: front edge on the left in reading view
+    P['sideB'] = (W, D, side(W - vis, 'sB'))            # bottom end: front edge on the right
     # Base: legal and recycling
     base = wordmark(16, 18, 58, hi, 'start')
     yy = 34
@@ -180,14 +183,15 @@ def inside_panels():
 # Rotation rule: the top of the artwork points away from the base (the top edge of each wall);
 # the lid reads from the front, so its top points to the hinge.
 XL = W + D                       # lid left edge (hinge)
-XT = 2 * W + D                   # tuck crease
+LD_ = W + 2 * T                  # lid depth: internal width + front and back wall boards
+XT = XL + LD_                    # front flap crease
 YT = -D - 2 * T - DI             # far edge of the top inner end wall
 YB = L + D + 2 * T + DI          # far edge of the bottom inner end wall
 PIECES = [
     ('base',     0, 0, W, L,                   'base', -90,  'tblr', 'base_in', -90),
     ('front',    -D, 0, D, L,                  'front', -90, 'tbr',  None, 0),
     ('back',     W, 0, D, L,                   'back', 90,   'tblr', 'back_in', -90),
-    ('lid',      XL, 0, W, L,                  'lid', -90,   'tblr', 'lid_under', -90),
+    ('lid',      XL, 0, LD_, L,                'lid', -90,   'tblr', 'lid_under', -90),
     ('tuck',     XT, -TA, TF, L + 2 * TA,      'tuck', -90,  'ltb',  None, 0),
     ('tuckEarT', XT, -TA - TE, TF, TE,         None, 0,      'b',    None, 0),
     ('tuckEarB', XT, L + TA, TF, TE,           None, 0,      't',    None, 0),
@@ -197,10 +201,10 @@ PIECES = [
     ('dustFB',   -D, L, D, DFL,                None, 0,      't',    None, 0),
     ('dustBT',   W, -DFL, D, DFL,              None, 0,      'b',    None, 0),
     ('dustBB',   W, L, D, DFL,                 None, 0,      't',    None, 0),
-    ('endT',     0, -D, W, D,                  'side', 0,    'tb',   None, 0),
+    ('endT',     0, -D, W, D,                  'sideT', 0,   'tb',   None, 0),
     ('endTFold', 0, -D - 2 * T, W, 2 * T,      None, 0,      'tb',   None, 0),
     ('endTIn',   0, YT, W, DI,                 'inner_side', 180, 'b', None, 0),
-    ('endB',     0, L, W, D,                   'side', 180,  'tb',   None, 0),
+    ('endB',     0, L, W, D,                   'sideB', 180, 'tb',   None, 0),
     ('endBFold', 0, L + D, W, 2 * T,           None, 0,      'tb',   None, 0),
     ('endBIn',   0, L + D + 2 * T, W, DI,      'inner_side', 0, 't', None, 0),
 ]
@@ -327,7 +331,7 @@ def dieline(art, side, finish):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    meta = {'L': L, 'W': W, 'D': D, 'T': T, 'TF': TF, 'TA': TA, 'TE': TE, 'TER': TER, 'E': E, 'DFL': DFL, 'DI': DI, 'sheet': [round(SHEET_W, 1), round(SHEET_H, 1)]}
+    meta = {'L': L, 'W': W, 'D': D, 'T': T, 'TF': TF, 'TA': TA, 'TE': TE, 'LD': LD_, 'TER': TER, 'E': E, 'DFL': DFL, 'DI': DI, 'sheet': [round(SHEET_W, 1), round(SHEET_H, 1)]}
     ins, _ = inside_panels()
     (OUT / 'panels/inside').mkdir(parents=True, exist_ok=True)
     for k, v in ins.items(): (OUT / f'panels/inside/{k}.svg').write_text(v)
