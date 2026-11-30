@@ -23,10 +23,11 @@ SYM = json.loads((ROOT / 'assets/logo/_symbols.json').read_text())
 L, W, D = 200.0, 125.0, 75.0      # internal length, width, depth
 T = 1.5                           # E-flute calliper
 BLEED = 3.0
-TF = D - 10                       # lid front tuck flap
-SF = D - 12                       # lid side flaps
-DF = 50.0                         # dust flaps on back and front walls
-DI = D - 2 * T                    # inner (rolled) wall height
+TF = 60.0                         # lid front tuck flap (rounded corners)
+TFR = 24.0                        # tuck corner radius
+E = D - 8                         # lid ears (fold into the rolled ends)
+DFL = min(D, W / 2 - 4)           # dust flaps on front and back walls
+DI = D - 2 * T                    # inner (rolled) end wall height
 TAB = 6.0                         # locking tab depth
 
 # ---------------- colours ----------------
@@ -145,11 +146,9 @@ def panels(c, fin):
     base += (f'<rect x="{L - 44}" y="{W - 44}" width="28" height="28" fill="none" stroke="{mute}" stroke-width=".35" stroke-dasharray="1.2 1"/>' +
              text(MONO, 'FSC MARK', 1.9, L - 30, W - 31, mute, 'middle') + text(MONO, 'IF CERTIFIED', 1.9, L - 30, W - 27.5, mute, 'middle'))
     P['base'] = (L, W, base)
-    # Rolled inner walls, seen inside the box (printed with the outside colour)
-    P['inner_front'] = (L, DI, caps('Turn gently the first time', 2.6, L / 2, DI / 2 + 1, acc, track=.42))
-    P['inner_side'] = (W, DI, twist(12, DI / 2 - 2.5, W - 24, 5, ba, bb, fin + 'i', GAP[fin]))
-    for k in ('tuck', 'lid_flap', 'dust'):
-        P[k] = {'tuck': (L, TF), 'lid_flap': (W, SF), 'dust': (DF, D)}[k] + ('',)
+    # Rolled inner end walls, seen inside the box (they carry the outside print)
+    P['inner_side'] = (W, DI, caps('Turn gently the first time', 2.4, W / 2, DI / 2 - 6, acc, track=.36) +
+                       twist(14, DI / 2 + 2, W - 28, 5, ba, bb, fin + 'i', GAP[fin]))
     return {k: svg(w, h, body, bg) for k, (w, h, body) in P.items()}, P
 
 def inside_panels():
@@ -167,36 +166,38 @@ def inside_panels():
     P['base_in'] = (L, W, dial(L / 2, W / 2 - 8, 20, hi, bg) +
                     caps("Fitted it? We'd love to see the wall.", 2.5, L / 2, W / 2 + 14, mute, track=.3))
     P['back_in'] = (L, D, caps('Olde Worlde® · packed with care', 2.4, L / 2, D / 2 + 1, mute, track=.42))
-    for k in ('tuck_in', 'flap_in', 'dust_in', 'wall_in'):
-        P[k] = {'tuck_in': (L, TF), 'flap_in': (W, SF), 'dust_in': (DF, D), 'wall_in': (L, D)}[k] + ('',)
     return {k: svg(w, h, body, bg) for k, (w, h, body) in P.items()}, P
 
-# ---------------- flat layout ----------------
-# Each piece: name, x, y, w, h (flat, outside view), art key, rotation, crease sides, art key inside
-# crease sides use t/b/l/r; rotation follows "text top points away from the base".
-X0 = -2 * D + T            # left edge of rolled left side
+# ---------------- flat layout (FEFCO 0427) ----------------
+# Outside (print) view. Columns left to right: front wall | base | back wall | lid | tuck flap.
+# The base column runs on at both ends into the rolled end walls (outer, fold, inner + tabs).
+# Each piece: name, x, y, w, h, art key, rotation, crease sides (t/b/l/r), inside art key, inside rotation.
+# Rotation rule: the top of the artwork points away from the base (the top edge of each wall);
+# the lid reads from the front, so its top points to the hinge.
+XL = W + D                       # lid left edge (hinge)
+XT = 2 * W + D                   # tuck crease
+YT = -D - 2 * T - DI             # far edge of the top inner end wall
+YB = L + D + 2 * T + DI          # far edge of the bottom inner end wall
 PIECES = [
-    ('base',      0, 0, L, W,                     'base', 0,    'tblr', 'base_in', 0),
-    ('back',      0, -D, L, D,                    'back', 0,    'tblr', 'back_in', 0),
-    ('lid',       0, -D - W, L, W,                'lid', 180,   'tblr', 'lid_under', 0),
-    ('tuck',      0, -D - W - TF, L, TF,          None, 0,      'b',    None, 0),
-    ('flapL',     -SF, -D - W, SF, W,             None, 0,      'r',    None, 0),
-    ('flapR',     L, -D - W, SF, W,               None, 0,      'l',    None, 0),
-    ('dustBL',    -DF, -D, DF, D,                 None, 0,      'r',    None, 0),
-    ('dustBR',    L, -D, DF, D,                   None, 0,      'l',    None, 0),
-    ('front',     0, W, L, D,                     'front', 180, 'tblr', None, 0),
-    ('frontFold', 0, W + D, L, 2 * T,             None, 0,      'tb',   None, 0),
-    ('frontIn',   0, W + D + 2 * T, L, DI,        'inner_front', 0, 't', None, 0),
-    ('dustFL',    -DF, W, DF, D,                  None, 0,      'r',    None, 0),
-    ('dustFR',    L, W, DF, D,                    None, 0,      'l',    None, 0),
-    ('sideL',     -D, 0, D, W,                    'side', -90,  'lr',   None, 0),
-    ('sideLFold', -D - 2 * T, 0, 2 * T, W,        None, 0,      'lr',   None, 0),
-    ('sideLIn',   X0, 0, DI, W,                   'inner_side', 90, 'r', None, 0),
-    ('sideR',     L, 0, D, W,                     'side', 90,   'lr',   None, 0),
-    ('sideRFold', L + D, 0, 2 * T, W,             None, 0,      'lr',   None, 0),
-    ('sideRIn',   L + D + 2 * T, 0, DI, W,        'inner_side', -90, 'l', None, 0),
+    ('base',     0, 0, W, L,                   'base', -90,  'tblr', 'base_in', -90),
+    ('front',    -D, 0, D, L,                  'front', -90, 'tbr',  None, 0),
+    ('back',     W, 0, D, L,                   'back', 90,   'tblr', 'back_in', -90),
+    ('lid',      XL, 0, W, L,                  'lid', -90,   'tblr', 'lid_under', -90),
+    ('tuck',     XT, 0, TF, L,                 None, 0,      'l',    None, 0),
+    ('earT',     XL, -E, W, E,                 None, 0,      'b',    None, 0),
+    ('earB',     XL, L, W, E,                  None, 0,      't',    None, 0),
+    ('dustFT',   -D, -DFL, D, DFL,             None, 0,      'b',    None, 0),
+    ('dustFB',   -D, L, D, DFL,                None, 0,      't',    None, 0),
+    ('dustBT',   W, -DFL, D, DFL,              None, 0,      'b',    None, 0),
+    ('dustBB',   W, L, D, DFL,                 None, 0,      't',    None, 0),
+    ('endT',     0, -D, W, D,                  'side', 0,    'tb',   None, 0),
+    ('endTFold', 0, -D - 2 * T, W, 2 * T,      None, 0,      'tb',   None, 0),
+    ('endTIn',   0, YT, W, DI,                 'inner_side', 180, 'b', None, 0),
+    ('endB',     0, L, W, D,                   'side', 180,  'tb',   None, 0),
+    ('endBFold', 0, L + D, W, 2 * T,           None, 0,      'tb',   None, 0),
+    ('endBIn',   0, L + D + 2 * T, W, DI,      'inner_side', 0, 't', None, 0),
 ]
-XMIN = X0 - TAB; XMAX = L + D + 2 * T + DI + TAB; YMIN = -D - W - TF; YMAX = W + D + 2 * T + DI + TAB
+XMIN = -D; XMAX = XT + TF; YMIN = YT - TAB; YMAX = YB + TAB
 SHEET_W, SHEET_H = XMAX - XMIN, YMAX - YMIN
 
 def place(key, x, y, w, h, rot, art):
@@ -216,36 +217,38 @@ def edges(x, y, w, h, crease, skip=''):
         (cr if k in crease else cut).append(f'M{a:.2f} {b:.2f}L{c2:.2f} {d:.2f}')
     return cut, cr
 
-FAR = {'frontIn': 'b', 'sideLIn': 'l', 'sideRIn': 'r'}   # far edges that carry locking tabs
+# Pieces whose free edges are a custom outline (drawn in extra_cuts), and inner walls whose far edge carries tabs
+SHAPED = {'tuck': 'tbr', 'earT': 'tlr', 'earB': 'blr', 'dustFT': 'tlr', 'dustFB': 'blr', 'dustBT': 'tlr', 'dustBB': 'blr',
+          'endTIn': 't', 'endBIn': 'b'}
 
 def extra_cuts():
-    """Tabbed far edges, base slots and the thumb notch, in flat outside-view coordinates."""
+    """Custom outlines in flat outside-view coordinates: rounded tuck, tapered ears,
+    chamfered dust flaps, tabbed inner end walls and the base slots they lock into."""
     p = []
-    yb = W + D + 2 * T + DI
-    d = f'M0 {yb}'
-    for cx in (L * .25, L * .75):
-        d += f' L{cx - 15} {yb} L{cx - 13} {yb + TAB} L{cx + 13} {yb + TAB} L{cx + 15} {yb}'
-    p.append(d + f' L{L} {yb}')
-    xl = X0; xr = L + D + 2 * T + DI
-    dl = f'M{xl} 0'; dr = f'M{xr} 0'
-    for cy in (W * .3, W * .7):
-        dl += f' L{xl} {cy - 12} L{xl - TAB} {cy - 10} L{xl - TAB} {cy + 10} L{xl} {cy + 12}'
-        dr += f' L{xr} {cy - 12} L{xr + TAB} {cy - 10} L{xr + TAB} {cy + 10} L{xr} {cy + 12}'
-    p += [dl + f' L{xl} {W}', dr + f' L{xr} {W}']
-    for cx in (L * .25, L * .75):                       # slots for the front tabs
-        p.append(f'M{cx - 15} {W - T - 3.6} h30 v2.4 h-30 Z')
-    for cy in (W * .3, W * .7):                         # slots for the side tabs
-        p.append(f'M{T + 1.2} {cy - 12} h2.4 v24 h-2.4 Z')
-        p.append(f'M{L - T - 3.6} {cy - 12} h2.4 v24 h-2.4 Z')
-    fy = W + D + T                                      # thumb notch across the front fold
-    p.append(f'M{L / 2 - 14} {fy} a14 8 0 1 0 28 0 a14 8 0 1 0 -28 0')
+    r = TFR                                                   # tuck: rounded far corners
+    p.append(f'M{XT} 0 L{XT + TF - r} 0 A{r} {r} 0 0 1 {XT + TF} {r} L{XT + TF} {L - r} A{r} {r} 0 0 1 {XT + TF - r} {L} L{XT} {L}')
+    c = 16                                                    # ears: tapered with soft corners
+    p.append(f'M{XL} 0 L{XL + c} {-E + 4} Q{XL + c + 1} {-E} {XL + c + 6} {-E} L{XL + W - c - 6} {-E} Q{XL + W - c - 1} {-E} {XL + W - c} {-E + 4} L{XL + W} 0')
+    p.append(f'M{XL} {L} L{XL + c} {L + E - 4} Q{XL + c + 1} {L + E} {XL + c + 6} {L + E} L{XL + W - c - 6} {L + E} Q{XL + W - c - 1} {L + E} {XL + W - c} {L + E - 4} L{XL + W} {L}')
+    k = 8                                                     # dust flaps: chamfered outer corners
+    for x0 in (-D, W):
+        p.append(f'M{x0} 0 L{x0} {-DFL + k} L{x0 + k} {-DFL} L{x0 + D - k} {-DFL} L{x0 + D} {-DFL + k} L{x0 + D} 0')
+        p.append(f'M{x0} {L} L{x0} {L + DFL - k} L{x0 + k} {L + DFL} L{x0 + D - k} {L + DFL} L{x0 + D} {L + DFL - k} L{x0 + D} {L}')
+    dt, db = f'M0 {YT}', f'M0 {YB}'                           # inner end walls: two locking tabs each
+    for cx in (W * .3, W * .7):
+        dt += f' L{cx - 12} {YT} L{cx - 10} {YT - TAB} L{cx + 10} {YT - TAB} L{cx + 12} {YT}'
+        db += f' L{cx - 12} {YB} L{cx - 10} {YB + TAB} L{cx + 10} {YB + TAB} L{cx + 12} {YB}'
+    p += [dt + f' L{W} {YT}', db + f' L{W} {YB}']
+    for cx in (W * .3, W * .7):                               # slots in the base for the tabs
+        p.append(f'M{cx - 12} {T + 1.2} h24 v2.4 h-24 Z')
+        p.append(f'M{cx - 12} {L - T - 3.6} h24 v2.4 h-24 Z')
     return p
 
 def dieline(art, side, finish):
     """side='outside' uses the printed-face view; 'inside' mirrors it left-right."""
     flood = FIN[finish]['bg'] if side == 'outside' else INSIDE['bg']
     m = 1 if side == 'outside' else -1
-    def fx(x, w): return x if m == 1 else (L - x - w)          # mirror about base centre
+    def fx(x, w): return x if m == 1 else (W - x - w)          # mirror about base centre
     body, cuts, creases, bleed = [], [], [], []
     for name, x, y, w, h, key, rot, crease, ikey, irot in PIECES:
         xx = fx(x, w)
@@ -256,15 +259,15 @@ def dieline(art, side, finish):
             body.append(place(k, xx, y, w, h, r, art))
         sw = str.maketrans('lr', 'rl')
         cr = crease if m == 1 else crease.translate(sw)
-        sk = FAR.get(name, '')
+        sk = SHAPED.get(name, '')
         sk = sk if m == 1 else sk.translate(sw)
         c1, c2 = edges(xx, y, w, h, cr, sk)
         cuts += c1; creases += c2
     ex = extra_cuts()
     pad = 40
-    vb = f'{(XMIN if m == 1 else L - XMAX) - pad} {YMIN - pad} {SHEET_W + 2 * pad} {SHEET_H + 2 * pad}'
+    vb = f'{(XMIN if m == 1 else W - XMAX) - pad} {YMIN - pad} {SHEET_W + 2 * pad} {SHEET_H + 2 * pad}'
     title = f'OLDE WORLDE® MAILER · FEFCO 0427 · 200 × 125 × 75 MM INTERNAL · {side.upper()} · {finish.upper()}'
-    ox = (XMIN if m == 1 else L - XMAX)
+    ox = (XMIN if m == 1 else W - XMAX)
     ann = (text(MONOM, title, 4, ox, YMIN - pad + 14, KILN) +
            text(MONO, f'FLAT SHEET {SHEET_W:.1f} × {SHEET_H:.1f} MM · E-FLUTE {T} MM · BLEED {BLEED} MM · INDICATIVE: USE THE CONVERTER\'S DIELINE FOR PRODUCTION', 2.8, ox, YMIN - pad + 21, GRAPH) +
            f'<path d="M{ox} {YMAX + 18} h12" stroke="#E0303A" stroke-width=".6"/>' + text(MONO, 'CUT', 2.8, ox + 15, YMAX + 19, GRAPH) +
@@ -272,19 +275,19 @@ def dieline(art, side, finish):
            f'<rect x="{ox + 90}" y="{YMAX + 15}" width="10" height="6" fill="{flood}" stroke="{GRAPH}" stroke-width=".2"/>' + text(MONO, 'BLEED 3 MM', 2.8, ox + 103, YMAX + 19, GRAPH))
     labels = ''
     for name, x, y, w, h, key, *_ in PIECES:
-        if name in ('base', 'lid', 'front', 'back', 'tuck', 'sideL', 'sideR', 'frontIn', 'sideLIn', 'sideRIn'):
+        if name in ('base', 'lid', 'front', 'back', 'tuck', 'endT', 'endB', 'endTIn', 'endBIn', 'earT', 'earB'):
             labels += text(MONO, name.upper(), 2.2, fx(x, w) + 2, y + 4, '#E0303A', opacity='.85')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{SHEET_W + 2 * pad}mm" height="{SHEET_H + 2 * pad}mm">'
             f'<rect x="{ox - pad}" y="{YMIN - pad}" width="{SHEET_W + 2 * pad}" height="{SHEET_H + 2 * pad}" fill="#FFFFFF"/>'
             f'<g id="bleed">{"".join(bleed)}</g><g id="artwork">{"".join(body)}</g>'
             f'<g id="cut" fill="none" stroke="#E0303A" stroke-width=".5"><path d="{"".join(cuts)}"/>'
-            + ''.join(f'<path d="{p}" transform="{"" if m == 1 else f"translate({L} 0) scale(-1 1)"}"/>' for p in ex) +
+            + ''.join(f'<path d="{p}" transform="{"" if m == 1 else f"translate({W} 0) scale(-1 1)"}"/>' for p in ex) +
             f'</g><g id="crease" fill="none" stroke="#2A6FDB" stroke-width=".5" stroke-dasharray="2.5 1.5"><path d="{"".join(creases)}"/></g>'
             f'<g id="labels">{labels}</g>{ann}</svg>')
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    meta = {'L': L, 'W': W, 'D': D, 'T': T, 'TF': TF, 'SF': SF, 'DF': DF, 'DI': DI, 'sheet': [round(SHEET_W, 1), round(SHEET_H, 1)]}
+    meta = {'L': L, 'W': W, 'D': D, 'T': T, 'TF': TF, 'TFR': TFR, 'E': E, 'DFL': DFL, 'DI': DI, 'sheet': [round(SHEET_W, 1), round(SHEET_H, 1)]}
     ins, _ = inside_panels()
     (OUT / 'panels/inside').mkdir(parents=True, exist_ok=True)
     for k, v in ins.items(): (OUT / f'panels/inside/{k}.svg').write_text(v)

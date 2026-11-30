@@ -77,7 +77,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     <div class="meta">
       <span class="lab">Internal 200 × 125 × 75 mm</span>
       <span class="lab">E-flute · white-top board</span>
-      <span class="lab">Flat sheet <span id="sheetSize">510.5 × 546.0</span> mm</span>
+      <span class="lab">Flat sheet <span id="sheetSize">460 × 512</span> mm</span>
     </div>
   </div>
 </header>
@@ -118,7 +118,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
         <tr><td>Base</td><td>Wordmark, the trade mark notice for URBN SPLY CO LTD, address, "Please recycle this box", pack reference and an FSC placeholder.</td><td>Same, in Kiln.</td></tr>
         <tr><td>Inside lid</td><td>"Made to be touched." in Bodoni italic, a Twist band, and a QR code placeholder for wiring diagrams.</td><td>Unprinted.</td></tr>
         <tr><td>Inside base</td><td>The Dial and "Fitted it? We'd love to see the wall.", revealed when the product is lifted out.</td><td>Unprinted.</td></tr>
-        <tr><td>Rolled walls</td><td>Black inside the box, from the outside print, with a Twist band and "Turn gently the first time".</td><td>Kraft.</td></tr>
+        <tr><td>Rolled ends</td><td>The two short ends are double walls. Their inner faces carry the outside print, so they show black inside the box, with a Twist band and "Turn gently the first time".</td><td>Kraft.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -134,7 +134,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     <div class="tw"><table>
       <thead><tr><th>Item</th><th>Premium</th><th>Kraft</th></tr></thead>
       <tbody>
-        <tr><td>Style</td><td colspan="2">FEFCO 0427 roll-end tuck-front mailer, internal 200 × 125 × 75 mm</td></tr>
+        <tr><td>Style</td><td colspan="2">FEFCO 0427 roll-end tuck-front mailer, internal 200 × 125 × 75 mm. Lid hinged on the long back edge, rolled double end walls with locking tabs, dust flaps on the front and back walls, lid ears and a rounded front tuck.</td></tr>
         <tr><td>Board</td><td>E-flute, white-top liner outside, white inside liner</td><td>E-flute, kraft both sides</td></tr>
         <tr><td>Outside</td><td>2 colours: Kiln flood (Black 6 C) with Porcelain knock-outs, plus Brass PMS 7562 C. Optional matte gold foil on the seal.</td><td>1 colour: Kiln (Black 6 C)</td></tr>
         <tr><td>Inside</td><td>1 colour: Kiln and Brass details (2nd colour optional) on the white liner</td><td>None</td></tr>
@@ -168,7 +168,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
       <figure><img src="panels/premium/base.svg" alt="Base panel"><figcaption><b>Base</b> · 200 × 125</figcaption></figure>
       <figure><img src="panels/inside/lid_under.svg" alt="Inside lid panel"><figcaption><b>Inside lid</b> · 200 × 125</figcaption></figure>
       <figure><img src="panels/inside/base_in.svg" alt="Inside base panel"><figcaption><b>Inside base</b> · 200 × 125</figcaption></figure>
-      <figure><img src="panels/premium/inner_front.svg" alt="Inner front wall"><figcaption><b>Inner front wall</b> · 200 × 72</figcaption></figure>
+      <figure><img src="panels/premium/inner_side.svg" alt="Inner end wall"><figcaption><b>Inner end walls ×2</b> · 125 × 72</figcaption></figure>
     </div>
   </div>
 </section>
@@ -193,7 +193,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (function(){
-  const L=200, W=125, D=75, T=1.5, TF=D-10, SF=D-12, DI=D-2*T;
+  const L=200, W=125, D=75, T=1.5, TF=60, TFR=24, E=D-8, DI=D-2*T;
   const C={kiln:'#141312', porc:'#F4F3EF', kraft:'#B48E66', flute:'#B89466', kraftIn:'#C8A57D'};
   const status=document.getElementById('status');
   const canvas=document.getElementById('view');
@@ -248,7 +248,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
     const m={
       lid:mat(await tex(P+'lid.svg',L,W,k)), front:mat(await tex(P+'front.svg',L,D,k)), back:mat(await tex(P+'back.svg',L,D,k)),
       side:mat(await tex(P+'side.svg',W,D,k)), base:mat(await tex(P+'base.svg',L,W,k)),
-      innerFront:mat(await tex(P+'inner_front.svg',L,DI,k)), innerSide:mat(await tex(P+'inner_side.svg',W,DI,k)),
+      innerSide:mat(await tex(P+'inner_side.svg',W,DI,k)),
       lidUnder:k?plainIn:mat(await tex(I+'lid_under.svg',L,W,false)), baseIn:k?plainIn:mat(await tex(I+'base_in.svg',L,W,false)),
       backIn:k?plainIn:mat(await tex(I+'back_in.svg',L,D,false)),
       out:plainOut, inn:plainIn, edge:mat(null,C.flute)
@@ -265,34 +265,52 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
   const box=new THREE.Group(); scene.add(box);
   let lidPivot, tuckPivot, flapL, flapR, current=null;
 
+  // A flap with a custom outline: two half-thickness layers so the top shows the outside
+  // print and the underside shows the inside print. Shape x -> world x, shape y -> world z.
+  function flap(shape, mTop, mBot, m){
+    const g=new THREE.Group();
+    [[mTop, T/2],[mBot, 0]].forEach(([mm, dy])=>{
+      const geo=new THREE.ExtrudeGeometry(shape,{depth:T/2, bevelEnabled:false, curveSegments:24});
+      geo.rotateX(Math.PI/2); geo.translate(0, dy, 0);
+      const mesh=new THREE.Mesh(geo,[mm, m.edge]); mesh.castShadow=true; mesh.receiveShadow=true; g.add(mesh);
+    });
+    return g;
+  }
+  function tuckShape(){
+    const hw=(L-4*T)/2, r=TFR, s=new THREE.Shape();
+    s.moveTo(-hw,0); s.lineTo(hw,0); s.lineTo(hw,TF-r); s.quadraticCurveTo(hw,TF,hw-r,TF);
+    s.lineTo(-hw+r,TF); s.quadraticCurveTo(-hw,TF,-hw,TF-r); s.lineTo(-hw,0); return s;
+  }
+  function earShape(dir){
+    const hw=(W-4)/2, c=16, s=new THREE.Shape();
+    s.moveTo(0,-hw); s.lineTo(dir*(E-4),-hw+c); s.quadraticCurveTo(dir*E,-hw+c+1,dir*E,-hw+c+6);
+    s.lineTo(dir*E,hw-c-6); s.quadraticCurveTo(dir*E,hw-c-1,dir*(E-4),hw-c); s.lineTo(0,hw); s.lineTo(0,-hw); return s;
+  }
+
   function build(m){
     while(box.children.length) box.remove(box.children[0]);
-    const H=D+T;
     // base
-    const base=slab(L+4*T, T, W+2*T, {py:'baseIn', ny:'base'}, m); base.position.set(0, T/2, 0); box.add(base);
-    // back wall
-    const back=slab(L+4*T, D, T, {nz:'back', pz:'backIn', py:'out'}, m); back.position.set(0, T+D/2, -W/2-T/2); box.add(back);
-    // front wall: outer + rolled inner + fold
-    const front=slab(L+4*T, D, T, {pz:'front', nz:'out'}, m); front.position.set(0, T+D/2, W/2+T/2); box.add(front);
-    const frontIn=slab(L, DI, T, {nz:'innerFront', pz:'out'}, m); frontIn.position.set(0, T+DI/2, W/2-T/2); box.add(frontIn);
-    const fold=new THREE.Mesh(new THREE.CylinderGeometry(T, T, L+4*T, 16, 1, false, 0, Math.PI), m.out);
-    fold.geometry.rotateZ(Math.PI/2); fold.position.set(0, T+D, W/2); fold.castShadow=true; box.add(fold);
-    // ends: outer + rolled inner
+    const base=slab(L+2*T, T, W+2*T, {py:'baseIn', ny:'base'}, m); base.position.set(0, T/2, 0); box.add(base);
+    // long walls: single thickness (front and back), dust flaps hidden inside the rolled ends
+    const back=slab(L, D, T, {nz:'back', pz:'backIn', py:'out'}, m); back.position.set(0, T+D/2, -W/2-T/2); box.add(back);
+    const front=slab(L, D, T, {pz:'front', nz:'inn', py:'out'}, m); front.position.set(0, T+D/2, W/2+T/2); box.add(front);
+    // short ends: rolled double walls (outer, rounded fold, inner)
     [-1,1].forEach(s=>{
-      const o=slab(T, D, W, s>0?{px:'side', nx:'out'}:{nx:'side', px:'out'}, m); o.position.set(s*(L/2+1.5*T), T+D/2, 0); box.add(o);
-      const i=slab(T, DI, W, s>0?{nx:'innerSide', px:'out'}:{px:'innerSide', nx:'out'}, m); i.position.set(s*(L/2-T/2+T*.5), T+DI/2, 0); box.add(i);
-      const f=new THREE.Mesh(new THREE.CylinderGeometry(T*1.25, T*1.25, W, 16, 1, false, 0, Math.PI), m.out);
-      f.geometry.rotateZ(Math.PI/2); f.geometry.rotateY(Math.PI/2); f.position.set(s*(L/2+T*.75), T+DI, 0); f.castShadow=true; box.add(f);
+      const o=slab(T, D, W+2*T, s>0?{px:'side', nx:'out'}:{nx:'side', px:'out'}, m); o.position.set(s*(L/2+T/2), T+D/2, 0); box.add(o);
+      const i=slab(T, DI, W, s>0?{nx:'innerSide', px:'out'}:{px:'innerSide', nx:'out'}, m); i.position.set(s*(L/2-1.5*T), T+DI/2, 0); box.add(i);
+      const f=new THREE.Mesh(new THREE.CylinderGeometry(T, T, W+2*T, 20, 1, false, 0, Math.PI), m.out);
+      f.geometry.rotateZ(Math.PI/2); f.geometry.rotateY(Math.PI/2); f.position.set(s*(L/2-T/2), D, 0); f.castShadow=true; box.add(f);
     });
-    // lid, hinged at the top of the back wall
+    // lid, hinged along the top of the back wall
     lidPivot=new THREE.Group(); lidPivot.position.set(0, T+D+T/2, -W/2-T); box.add(lidPivot);
-    const lid=slab(L+4*T, T, W+2*T, {py:'lid', ny:'lidUnder'}, m); lid.position.set(0, 0, (W+2*T)/2); lidPivot.add(lid);
-    tuckPivot=new THREE.Group(); tuckPivot.position.set(0, -T, W-T); lidPivot.add(tuckPivot);
-    const tuck=slab(L-2*T, T, TF, {py:'out', ny:'inn'}, m); tuck.position.set(0, 0, TF/2); tuckPivot.add(tuck);
-    flapL=new THREE.Group(); flapL.position.set(-(L/2-T), -T, (W+2*T)/2); lidPivot.add(flapL);
-    flapR=new THREE.Group(); flapR.position.set( (L/2-T), -T, (W+2*T)/2); lidPivot.add(flapR);
-    const fl=slab(SF, T, W-6, {py:'out', ny:'inn'}, m); fl.position.set(-SF/2, 0, 0); flapL.add(fl);
-    const fr=slab(SF, T, W-6, {py:'out', ny:'inn'}, m); fr.position.set( SF/2, 0, 0); flapR.add(fr);
+    const lid=slab(L+2*T, T, W+2*T, {py:'lid', ny:'lidUnder'}, m); lid.position.set(0, 0, (W+2*T)/2); lidPivot.add(lid);
+    // rounded front tuck flap: closes down inside the front wall
+    tuckPivot=new THREE.Group(); tuckPivot.position.set(0, -T, W+T/2); lidPivot.add(tuckPivot);
+    tuckPivot.add(flap(tuckShape(), m.out, m.inn, m));
+    // lid ears on the short ends: close down inside the rolled end walls
+    flapL=new THREE.Group(); flapL.position.set(-(L/2-2.5*T), -T, (W+2*T)/2); lidPivot.add(flapL);
+    flapR=new THREE.Group(); flapR.position.set( (L/2-2.5*T), -T, (W+2*T)/2); lidPivot.add(flapR);
+    flapL.add(flap(earShape(-1), m.out, m.inn, m)); flapR.add(flap(earShape(1), m.out, m.inn, m));
     pose(openVal);
   }
 
@@ -311,7 +329,7 @@ footer .wrap{padding-block:32px 48px;font:11px var(--mono);letter-spacing:.08em;
   const views={
     front:{p:[250,190,400], t:[0,35,0]},
     top:{p:[0,470,190], t:[0,30,0]},
-    open:{p:[40,420,620], t:[0,95,-40]}
+    open:{p:[-420,430,540], t:[0,80,-30]}
   };
   let fly=null;
   function go(v){ const s=views[v]; fly={from:camera.position.clone(), to:new THREE.Vector3(...s.p), tf:controls.target.clone(), tt:new THREE.Vector3(...s.t), t:0}; }
